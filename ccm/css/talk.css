@@ -1,0 +1,1035 @@
+:root {
+  --bg: #f7f6f3;
+  --fg: #1c1b19;
+  --muted: #6a6760;
+  --edge-dim: #c8c2b6;
+  --edge-hi: #1c1b19;
+  --accent: #2c4a6e;
+  --dot: #1c1b19;
+  --strand-s: #2a9a93;
+  --strand-f: #c4782e;
+  --strand-p: #3d6aad;
+}
+
+.reveal-viewport {
+  background: var(--bg);
+}
+
+.reveal {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color: var(--fg);
+  font-size: 36px;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.reveal .slides section > h2 {
+  margin-bottom: 1.15em;
+}
+
+.reveal .subtitle,
+.reveal .quarto-title-author,
+.reveal .quarto-title-affiliation,
+.reveal .subtitle p {
+  color: var(--muted);
+  font-size: 0.7em;
+}
+
+.reveal .slides > section > h1 {
+  font-size: 1.8em;
+}
+
+.reveal ul,
+.reveal ol {
+  margin-left: 0.4em;
+}
+
+.reveal li {
+  margin: 0.45em 0;
+}
+
+.reveal .muted {
+  color: var(--muted);
+  font-size: 0.75em;
+}
+
+.reveal .eq-compact {
+  font-size: 0.72em;
+}
+
+.reveal .eq-compact .MathJax,
+.reveal .eq-compact mjx-container {
+  font-size: 0.95em !important;
+}
+
+.reveal .eq-compact p {
+  margin: 0.35em 0;
+}
+
+.reveal .slides section.compose-fit > h2 {
+  margin-bottom: 0.35em;
+}
+
+.reveal .slides section.compose-fit > p {
+  margin: 0.25em 0 0.55em;
+  font-size: 0.85em;
+}
+
+.reveal .slides section.compose-fit .eq-compact {
+  font-size: 0.78em;
+}
+
+.reveal .slides section.compose-fit .eq-compact .MathJax,
+.reveal .slides section.compose-fit .eq-compact mjx-container {
+  font-size: 0.9em !important;
+}
+
+.reveal .slides section.compose-fit pre {
+  font-size: 0.38em;
+  margin-top: 0.15em;
+}
+
+.reveal .slides section.compose-fit .muted {
+  margin-top: 0.45em;
+  font-size: 0.62em;
+}
+/* BSA: annotate unknowns vs data in MathJax */
+.reveal .unk,
+.reveal mjx-mstyle[style*="--unk"],
+.reveal .MathJax .unk {
+  color: var(--strand-s) !important;
+}
+
+.reveal .obs,
+.reveal .MathJax .obs {
+  color: var(--strand-p) !important;
+}
+
+.reveal .design-legend {
+  display: flex;
+  gap: 1.6em;
+  justify-content: center;
+  margin-top: 1.1em;
+  font-size: 0.78em;
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.reveal .design-legend .swatch {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 2px;
+  margin-right: 0.4em;
+  vertical-align: -0.05em;
+}
+
+.reveal .design-legend .swatch.unk {
+  background: var(--strand-s);
+}
+
+.reveal .design-legend .swatch.obs {
+  background: var(--strand-p);
+}
+
+.reveal .smc-algo {
+  width: 100%;
+  line-height: 0;
+}
+
+.reveal .smc-algo svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.reveal .smc-pseudo {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.72em;
+  line-height: 1.55;
+  padding: 0.75em 0.9em;
+  border: 1.5px solid var(--edge-dim);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.reveal .smc-pseudo p {
+  margin: 0.2em 0;
+}
+
+.reveal .smc-pseudo .tag-path,
+.reveal .smc-pseudo .tag-kern,
+.reveal .smc-pseudo .tag-wt {
+  display: inline-block;
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.85em;
+  font-weight: 600;
+  min-width: 4.6em;
+  margin-right: 0.35em;
+}
+
+.reveal .smc-pseudo .tag-path { color: var(--strand-s); }
+.reveal .smc-pseudo .tag-kern { color: var(--strand-p); }
+.reveal .smc-pseudo .tag-wt { color: var(--strand-f); }
+
+.reveal .design-legend .swatch.known {
+  background: var(--muted);
+}
+
+.reveal .eq-hero {
+  text-align: center;
+  margin: 0.6em 0 0.2em;
+}
+
+/* CSS underbrace (avoids MathJax stretchy-brace bugs) */
+.reveal .eq-brace-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.45em;
+  margin: 0.85em 0 0.35em;
+  font-size: 1.05em;
+}
+
+.reveal .eq-brace-row > p {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+}
+
+.reveal .eq-brace-row.eq-hero {
+  margin: 0.55em 0 0.7em;
+  font-size: 1.12em;
+  gap: 0.55em;
+}
+
+.reveal .math-underbrace {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.15;
+  color: var(--fg);
+}
+
+.reveal .math-underbrace > .MathJax,
+.reveal .math-underbrace > span.math {
+  display: inline-block;
+  padding: 0 0.2em;
+}
+
+.reveal .math-underbrace .ub-brace {
+  display: block;
+  align-self: stretch;
+  width: calc(100% + 0.4em);
+  height: 0.85em;
+  margin: 0.1em -0.2em 0;
+  overflow: visible;
+}
+
+.reveal .math-underbrace .ub-label {
+  margin-top: 0.15em;
+  font-size: 0.52em;
+  color: var(--muted);
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.reveal .eq-hero .MathJax,
+.reveal .eq-hero mjx-container {
+  font-size: 1.05em !important;
+}
+
+/* Shared layout for Finite-size → Observed → Bayes (keep eq in place) */
+.reveal .slides section.scaling-eq-slot > h2 {
+  margin-bottom: 0.55em;
+}
+
+.reveal .slides section.scaling-eq-slot .eq-scaling {
+  box-sizing: border-box;
+  min-height: 5.6em;
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+}
+
+.reveal .slides section.scaling-eq-slot .eq-below {
+  margin-top: 0.7em;
+  text-align: center;
+  font-size: 0.92em;
+}
+
+.reveal .edge-pair {
+  font-size: 0.78em;
+}
+
+.reveal .strand-s {
+  color: var(--strand-s);
+}
+
+.reveal .strand-f {
+  color: var(--strand-f);
+}
+
+.reveal .strand-p {
+  color: var(--strand-p);
+}
+
+.reveal .strand-mark {
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.85em;
+  margin-right: 0.35em;
+}
+
+.reveal .center-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.2rem;
+}
+
+/* Maths → code morph strip */
+.reveal .math-becomes-code {
+  --mbc-h: 200px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 820px);
+  height: var(--mbc-h);
+  margin: 0.55em auto 0.85em;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(28, 27, 25, 0.06);
+}
+
+.reveal .math-becomes-code .mbc-panel {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.reveal .math-becomes-code .mbc-panel p {
+  margin: 0;
+  height: 100%;
+}
+
+.reveal .math-becomes-code img {
+  display: block;
+  width: 100%;
+  height: var(--mbc-h);
+  object-fit: cover;
+  margin: 0;
+}
+
+.reveal .math-becomes-code .mbc-math {
+  clip-path: polygon(0 0, 92% 0, 78% 100%, 0 100%);
+  z-index: 1;
+}
+
+.reveal .math-becomes-code .mbc-code {
+  margin-left: -18%;
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 8% 100%);
+  z-index: 2;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35em 0.55em 0.35em 12%;
+  box-sizing: border-box;
+}
+
+.reveal .math-becomes-code .mbc-code > div.sourceCode,
+.reveal .math-becomes-code .mbc-code pre {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  background: #000 !important;
+  box-shadow: none;
+  border: none;
+}
+
+.reveal .math-becomes-code .mbc-code pre {
+  font-size: 0.52em;
+  line-height: 1.32;
+  padding: 0;
+  color: #f2f0ec !important;
+}
+
+.reveal .math-becomes-code .mbc-code pre code,
+.reveal .math-becomes-code .mbc-code code span {
+  padding: 0;
+  background: transparent !important;
+  color: #f2f0ec !important;
+}
+
+.reveal .math-becomes-code .mbc-code .code-copy-button {
+  display: none;
+}
+
+.research-triangle {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Full-size triangle */
+.triangle {
+  width: min(460px, 78vw);
+  height: auto;
+  overflow: visible;
+}
+
+.research-triangle.triangle-lg .triangle {
+  width: min(560px, 88vw);
+}
+
+.triangle .edge {
+  stroke: var(--edge-dim);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.triangle .edge.is-active {
+  stroke: var(--edge-hi);
+  stroke-width: 5.5;
+}
+
+.triangle[data-triangle="all"] .edge.is-active {
+  stroke: var(--edge-hi);
+  stroke-width: 3.25;
+}
+
+/* Summary: bold the physics–stats edge */
+#summary .triangle .edge[data-edge="stats-physics"].is-active {
+  stroke: var(--edge-hi);
+  stroke-width: 6.5;
+}
+
+.triangle .vtx-dot {
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+
+.triangle .vtx-dot.strand-s { fill: var(--strand-s); }
+.triangle .vtx-dot.strand-f { fill: var(--strand-f); }
+.triangle .vtx-dot.strand-p { fill: var(--strand-p); }
+
+.triangle .vtx-label text {
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.triangle .vtx-label.strand-s text { fill: var(--strand-s); }
+.triangle .vtx-label.strand-f text { fill: var(--strand-f); }
+.triangle .vtx-label.strand-p text { fill: var(--strand-p); }
+
+/* Corner motif */
+#corner-triangle {
+  position: fixed;
+  right: 72px;
+  bottom: 14px;
+  width: 92px;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  overflow: visible;
+}
+
+#corner-triangle.is-on {
+  opacity: 1;
+}
+
+#corner-triangle .edge {
+  stroke: var(--edge-dim);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  fill: none;
+}
+
+#corner-triangle .edge.is-active {
+  stroke: var(--edge-hi);
+  stroke-width: 3.75;
+}
+
+#corner-triangle .vtx-dot {
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+#corner-triangle .vtx-dot.strand-s { fill: var(--strand-s); }
+#corner-triangle .vtx-dot.strand-f { fill: var(--strand-f); }
+#corner-triangle .vtx-dot.strand-p { fill: var(--strand-p); }
+
+#corner-triangle .vtx-label {
+  font-family: "Avenir Next", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+#corner-triangle .vtx-label.strand-s { fill: var(--strand-s); }
+#corner-triangle .vtx-label.strand-f { fill: var(--strand-f); }
+#corner-triangle .vtx-label.strand-p { fill: var(--strand-p); }
+
+/* Progress bar follows active edge / overview */
+.reveal .progress {
+  color: var(--accent);
+  height: 3px;
+}
+
+html[data-edge="all"] .reveal .progress span,
+html[data-edge="none"] .reveal .progress span {
+  background: linear-gradient(
+    90deg,
+    var(--strand-s),
+    var(--strand-f),
+    var(--strand-p)
+  );
+}
+
+html[data-edge="stats-physics"] .reveal .progress span {
+  background: linear-gradient(90deg, var(--strand-s), var(--strand-p));
+}
+
+html[data-edge="stats-fp"] .reveal .progress span {
+  background: linear-gradient(90deg, var(--strand-s), var(--strand-f));
+}
+
+html[data-edge="fp-physics"] .reveal .progress span {
+  background: linear-gradient(90deg, var(--strand-f), var(--strand-p));
+}
+
+html[data-edge="off"] .reveal .progress span {
+  background: var(--muted);
+}
+
+/* Media demo */
+.media-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.media-card {
+  background: #fff;
+  border: 1px solid #ddd8cf;
+  border-radius: 8px;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.media-card .caption {
+  margin-top: 0.5rem;
+  font-size: 0.55em;
+  color: var(--muted);
+  font-family: "Avenir Next", Helvetica, Arial, sans-serif;
+}
+
+.spin-demo {
+  width: 160px;
+  height: 160px;
+  margin: 0.4rem auto;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 0deg, var(--strand-s), var(--strand-f), var(--strand-p), var(--strand-s));
+  animation: spin 2.4s linear infinite;
+  box-shadow: inset 0 0 0 18px var(--bg);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reveal video {
+  max-width: 100%;
+  border-radius: 6px;
+  background: #111;
+}
+
+.todo {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.85em;
+}
+
+/* Conceptual picture: prose left, type signature right */
+.concept-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  margin-top: 0.75rem;
+  max-width: 1000px;
+}
+
+.concept-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  align-items: baseline;
+}
+
+.concept-row .concept-desc {
+  font-size: 0.78em;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.concept-row .concept-type {
+  margin: 0;
+  font-size: 0.72em;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.concept-row .concept-type code {
+  color: var(--muted);
+  white-space: nowrap;
+  background: transparent;
+  padding: 0;
+  font-size: 1em;
+}
+
+/* Live FRP tracker: slot in the slide + fixed host iframe overlaid on it */
+.frp-demo-slot {
+  /* Width-driven 4:3 box. Prefer aspect-ratio; padding hack as fallback so
+     flex/reveal layouts cannot squash the slot into a wide strip. */
+  width: min(100%, 720px);
+  max-width: 720px;
+  height: 0;
+  padding: 0 0 75%; /* 3/4 → 4:3 */
+  aspect-ratio: 4 / 3;
+  margin: 0.35rem auto 0;
+  border: 1px solid #ddd8cf;
+  border-radius: 6px;
+  background: #fff;
+  box-sizing: border-box;
+  overflow: hidden;
+  flex: none;
+}
+
+.reveal .slides section.frp-hero > h2 {
+  margin-bottom: 0.3em;
+}
+
+.reveal .slides section.frp-hero .frp-demo-slot {
+  width: min(100%, 780px);
+  max-width: 780px;
+  max-height: min(52vh, 500px);
+  margin-top: 0.1rem;
+}
+
+@supports (aspect-ratio: 4 / 3) {
+  .reveal .slides section.frp-hero .frp-demo-slot {
+    /* Keep 4:3, but cap by height so the slot fits under the title */
+    width: min(100%, 780px, calc(min(52vh, 500px) * 4 / 3));
+    max-width: min(780px, calc(min(52vh, 500px) * 4 / 3));
+  }
+}
+
+.reveal .slides section.code-lg pre {
+  font-size: 0.58em;
+  width: 100%;
+  max-width: none;
+}
+
+.reveal .code-lang {
+  display: block;
+  margin: -0.15em 0 0;
+  padding-left: 0.15em;
+  font-size: 0.55em;
+  line-height: 1.2;
+}
+
+/* Pandoc comment spans — softer grey so they read as annotations */
+.reveal code span.co {
+  color: #9a9a9a !important;
+  font-style: italic;
+}
+
+.reveal .slides section.code-lg .column pre {
+  width: 100%;
+}
+
+.reveal .slides section.pf-messy > h2 {
+  margin-bottom: 0.7em;
+}
+
+.reveal .slides section.pf-messy .pf-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1em;
+  width: 100%;
+}
+
+/* No panel — just the code, so short lines don't leave empty box sides */
+.reveal .slides section.pf-messy .pf-row > div.sourceCode,
+.reveal .slides section.pf-messy.code-lg .pf-row > pre {
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.reveal .slides section.pf-messy.code-lg .pf-row > pre {
+  font-size: 0.72em;
+  line-height: 1.5;
+}
+
+.reveal .slides section.pf-messy .pf-row pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.reveal .slides section.pf-messy .code-copy-button {
+  display: none;
+}
+
+.reveal .slides section.pf-messy .pf-problems {
+  width: max-content;
+  max-width: 100%;
+  border-top: 1px solid #ddd8cf;
+  padding-top: 0.75em;
+}
+
+.reveal .slides section.pf-messy .pf-problems > p,
+.reveal .slides section.pf-messy .pf-problems > p strong {
+  font-size: 0.85em;
+  margin: 0 0 0.4em;
+}
+
+.reveal .slides section.pf-messy .pf-problems > ul {
+  font-size: 0.75em;
+  margin: 0;
+  padding-left: 1.05em;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.reveal .slides section.pf-messy .pf-problems > ul li {
+  margin: 0.4em 0;
+}
+.reveal .slides section.tf-examples > h2 {
+  margin-bottom: 0.35em;
+}
+
+.reveal .slides section.tf-examples > p {
+  font-size: 0.78em;
+  margin: 0.2em 0 0.35em;
+}
+
+.reveal .slides section.tf-examples .eq-brace-row {
+  margin: 0.35em 0 0.55em;
+  font-size: 0.92em;
+}
+
+.reveal .slides section.tf-examples .eq-compact {
+  font-size: 0.55em;
+  text-align: left;
+  margin-top: 0;
+}
+
+.reveal .slides section.tf-examples pre {
+  font-size: 0.42em;
+  margin: 0;
+}
+
+.reveal .slides section.tf-examples .muted {
+  margin-top: 0.45em;
+  font-size: 0.58em;
+}
+
+.reveal .slides section.frp-stack > h2 {
+  margin-bottom: 0.3em;
+}
+
+.reveal .slides section.frp-stack p,
+.reveal .slides section.frp-stack strong {
+  font-size: 0.72em;
+  margin: 0.25em 0 0.15em;
+}
+
+.reveal .slides section.frp-stack pre {
+  font-size: 0.42em;
+  margin: 0.15em 0 0.55em;
+}
+
+.reveal .slides section.frp-stack .frp-demo-slot {
+  max-width: 100%;
+  width: 100%;
+  margin-top: 0.4em;
+}
+
+.reveal .slides section.frp-stack .muted {
+  font-size: 0.58em;
+  margin-top: 0.4em;
+}
+
+.reveal .slides section.frp-stack > ul {
+  font-size: 0.62em;
+  margin: 0.25em 0 0;
+  padding-left: 1.1em;
+  list-style-position: outside;
+}
+
+.reveal .slides section.frp-stack > ul li {
+  margin: 0.12em 0;
+}
+@supports (aspect-ratio: 4 / 3) {
+  .frp-demo-slot {
+    height: auto;
+    padding: 0;
+  }
+}
+
+.columns .frp-demo-slot {
+  width: 100%;
+  max-width: 480px;
+}
+
+.frp-demo-caption {
+  margin-top: 0.35rem;
+  font-size: 0.55em;
+  color: var(--muted);
+  font-family: "Avenir Next", Helvetica, Arial, sans-serif;
+}
+
+#frp-demo-host {
+  position: fixed;
+  z-index: 40;
+  display: none;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: none;
+  pointer-events: auto;
+  background: #fff;
+}
+
+#frp-demo-host.is-active {
+  display: block;
+}
+
+#frp-demo-host iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #fff;
+}
+
+.reveal pre {
+  font-size: 0.42em;
+  margin: 0.2em 0;
+  width: 100%;
+  box-shadow: none;
+}
+
+.reveal pre code {
+  padding: 0.6em 0.75em;
+}
+
+.reveal table {
+  font-size: 0.72em;
+  border-collapse: collapse;
+  margin: 0.6em auto;
+}
+
+.reveal th,
+.reveal td {
+  border-bottom: 1px solid #ddd8cf;
+  padding: 0.35em 0.75em;
+  text-align: left;
+}
+
+.reveal th {
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-weight: 600;
+}
+
+.reveal img {
+  max-height: 420px;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.reveal img[src$=".gif"] {
+  max-height: 520px;
+}
+
+.reveal img[src*="hmc_trajectory"] {
+  max-height: 560px;
+  width: 100%;
+}
+
+.reveal img.results-compact,
+.reveal img[src*="panel_longrun"] {
+  max-height: 340px;
+}
+
+.reveal img[src*="stationary_distribution_step_size"] {
+  max-height: 480px;
+}
+
+.reveal img[src*="funnel"] {
+  max-height: 280px;
+}
+
+.reveal img[src*="ising_lattice"] {
+  max-height: min(52vh, 460px);
+  width: auto !important;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+}
+
+.reveal .hmc-cross {
+  width: min(100%, 440px);
+  margin: 0.6em auto 0;
+}
+
+.reveal .hmc-cross svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.reveal .sf-lattice {
+  width: min(100%, 420px);
+  margin: 0.2em auto 0;
+}
+
+.reveal .sf-lattice svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.reveal .sf-map {
+  width: 100%;
+  margin: 0.1em auto 0;
+}
+
+.reveal .sf-map img,
+.reveal .sf-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(58vh, 440px);
+}
+
+.reveal .slides section.bsa-split > h2 {
+  margin-bottom: 0.35em;
+}
+
+.reveal .slides section.bsa-split img,
+.reveal .slides section.bsa-split img[src$=".gif"] {
+  max-height: min(62vh, 560px);
+  width: 100%;
+  object-fit: contain;
+}
+
+.reveal .slides section.bsa-split .eq-compact {
+  font-size: 1em;
+  text-align: left;
+}
+
+.reveal .slides section.bsa-split .eq-compact .MathJax,
+.reveal .slides section.bsa-split .eq-compact mjx-container {
+  font-size: 1.05em !important;
+}
+
+.reveal .slides section.bsa-split .design-legend-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45em;
+  justify-content: flex-start;
+  margin-top: 0.9em;
+  font-size: 0.7em;
+}
+
+.reveal .slides section.bsa-split .muted {
+  margin-top: 0.35em;
+  text-align: center;
+}
+.reveal .columns p {
+  font-size: 0.78em;
+  line-height: 1.35;
+}
+
+.reveal .slides section ul,
+.reveal .slides section ol {
+  font-size: 0.85em;
+}
+
+/* Thanks slide */
+.thanks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem 1.4rem;
+  justify-items: center;
+  align-items: start;
+  max-width: 980px;
+  margin: 0.4rem auto 0;
+}
+
+.thanks-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 180px;
+}
+
+.thanks-person > p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.thanks-person img {
+  width: 148px;
+  height: 148px;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--edge-dim);
+  background: #fff;
+  box-shadow: none;
+}
+
+.thanks-person .name {
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.48em;
+  font-weight: 600;
+  color: var(--fg);
+  text-align: center;
+  line-height: 1.2;
+}

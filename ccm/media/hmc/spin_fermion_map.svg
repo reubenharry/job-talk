@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="2D quantum lattice maps to a 3D classical lattice via path integral">
+  <defs>
+    <marker id="sf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1c1b19"/>
+    </marker>
+    <marker id="sf-tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 2 L 8 8 M 8 2 L 2 8" stroke="#6a6760" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <text x="118" y="36" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#3d6aad">Quantum (2D)</text>
+  <g stroke="#1c1b19" stroke-width="2.2" stroke-linecap="round" fill="none">
+    <line x1="48" y1="90" x2="188" y2="90"/>
+    <line x1="48" y1="160" x2="188" y2="160"/>
+    <line x1="48" y1="230" x2="188" y2="230"/>
+    <line x1="48" y1="300" x2="188" y2="300"/>
+    <line x1="48" y1="90" x2="48" y2="300"/>
+    <line x1="118" y1="90" x2="118" y2="300"/>
+    <line x1="188" y1="90" x2="188" y2="300"/>
+  </g>
+  <g fill="#3d6aad">
+    <circle cx="48" cy="90" r="8"/>
+    <circle cx="118" cy="90" r="8"/>
+    <circle cx="188" cy="90" r="8"/>
+    <circle cx="48" cy="160" r="8"/>
+    <circle cx="118" cy="160" r="8"/>
+    <circle cx="188" cy="160" r="8"/>
+    <circle cx="48" cy="230" r="8"/>
+    <circle cx="118" cy="230" r="8"/>
+    <circle cx="188" cy="230" r="8"/>
+    <circle cx="48" cy="300" r="8"/>
+    <circle cx="118" cy="300" r="8"/>
+    <circle cx="188" cy="300" r="8"/>
+  </g>
+
+  <!-- L on 2D lattice (vertical extent) -->
+  <g stroke="#6a6760" stroke-width="1.6" fill="none">
+    <line x1="24" y1="90" x2="24" y2="300"/>
+    <line x1="18" y1="90" x2="30" y2="90"/>
+    <line x1="18" y1="300" x2="30" y2="300"/>
+  </g>
+  <text x="12" y="205" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="20" font-style="italic" fill="#3d6aad">L</text>
+  <text x="118" y="348" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="16" fill="#6a6760">spatial sites</text>
+
+  <line x1="230" y1="195" x2="300" y2="195" stroke="#1c1b19" stroke-width="3.2" marker-end="url(#sf-arrow)"/>
+  <text x="265" y="178" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1c1b19">path integral</text>
+
+  <text x="470" y="36" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#2a9a93">Classical (2+1)D</text>
+  <g fill="none" stroke="#1c1b19" stroke-width="1.8">
+    <path d="M 340 280 L 420 250 L 500 280 L 420 310 Z"/>
+    <path d="M 340 280 L 420 250 L 420 310 Z" fill="#3d6aad" fill-opacity="0.08"/>
+    <path d="M 340 220 L 420 190 L 500 220 L 420 250 Z"/>
+    <path d="M 340 220 L 420 190 L 420 250 Z" fill="#3d6aad" fill-opacity="0.10"/>
+    <path d="M 340 160 L 420 130 L 500 160 L 420 190 Z"/>
+    <path d="M 340 160 L 420 130 L 420 190 Z" fill="#3d6aad" fill-opacity="0.12"/>
+    <line x1="340" y1="160" x2="340" y2="280" stroke="#2a9a93" stroke-dasharray="4 4"/>
+    <line x1="500" y1="160" x2="500" y2="280" stroke="#2a9a93" stroke-dasharray="4 4"/>
+    <line x1="420" y1="130" x2="420" y2="190" stroke="#2a9a93" stroke-dasharray="4 4"/>
+  </g>
+  <g fill="#3d6aad">
+    <circle cx="340" cy="160" r="5"/>
+    <circle cx="420" cy="130" r="5"/>
+    <circle cx="500" cy="160" r="5"/>
+    <circle cx="420" cy="190" r="5"/>
+    <circle cx="340" cy="220" r="5"/>
+    <circle cx="500" cy="220" r="5"/>
+    <circle cx="340" cy="280" r="5"/>
+    <circle cx="420" cy="250" r="5"/>
+    <circle cx="500" cy="280" r="5"/>
+    <circle cx="420" cy="310" r="5"/>
+  </g>
+
+  <!-- L on spatial edge of 3D lattice (bottom diamond front-left to front-right-ish) -->
+  <g stroke="#6a6760" stroke-width="1.6" fill="none">
+    <line x1="340" y1="322" x2="500" y2="322"/>
+    <line x1="340" y1="316" x2="340" y2="328"/>
+    <line x1="500" y1="316" x2="500" y2="328"/>
+  </g>
+  <text x="420" y="348" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="20" font-style="italic" fill="#3d6aad">L</text>
+
+  <!-- N_tau along imaginary-time axis -->
+  <line x1="530" y1="290" x2="530" y2="140" stroke="#2a9a93" stroke-width="2.4" marker-end="url(#sf-arrow)"/>
+  <text x="575" y="215" text-anchor="start" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="20" font-style="italic" fill="#2a9a93">N<tspan baseline-shift="sub" font-size="14" font-style="normal">&#964;</tspan></text>
+</svg>

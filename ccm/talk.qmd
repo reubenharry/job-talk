@@ -1,0 +1,1066 @@
+---
+title: "Bayesian Inference, Physics, and Code"
+subtitle: "Postdoctoral Research Scientist, UC Berkeley"
+author: "Reuben Cohn-Gordon"
+format:
+  revealjs:
+    css: css/talk.css
+    include-after-body: include/after-body.html
+    slide-number: c/t
+    transition: fade
+    width: 1280
+    height: 720
+    margin: 0.08
+    theme: simple
+html-math-method:
+  method: mathjax
+  url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg-full.js"
+title-slide-attributes:
+  data-edge: "off"
+---
+
+## Background {data-edge="off"}
+
+:::: {.columns}
+::: {.column width="42%"}
+- [[S]{.strand-mark} Bayesian cognitive science / deep learning (Stanford)]{.strand-s}
+- [[F]{.strand-mark} Industry: functional programming (Analog Devices)]{.strand-f}
+- [[P]{.strand-mark} Current: Sampling for the physical sciences (UC Berkeley)]{.strand-p}
+:::
+::: {.column width="58%"}
+::: {.center-block}
+::: {.research-triangle .triangle-lg data-triangle="all"}
+:::
+:::
+:::
+::::
+
+## Roadmap {data-edge="off"}
+
+:::: {.columns}
+::: {.column width="42%"}
+1. Fast Hamiltonian Monte Carlo for superconductivity \
+   [[Statistics]{.strand-s} + [Physics]{.strand-p}]{.edge-pair}
+2. Counterdiabatic Hamiltonian Monte Carlo \
+   [[Statistics]{.strand-s} + [Physics]{.strand-p}]{.edge-pair}
+3. Bayesian Inference for Critical Exponents \
+   [[Statistics]{.strand-s} + [Physics]{.strand-p}]{.edge-pair}
+4. Functional Programming + Physics + Statistics
+:::
+::: {.column width="58%"}
+::: {.center-block}
+::: {.research-triangle .triangle-lg data-triangle="stats-physics"}
+:::
+:::
+:::
+::::
+
+## [Statistics]{.strand-s} + [Physics]{.strand-p} {data-edge="stats-physics"}
+::: {.center-block}
+::: {.research-triangle data-triangle="stats-physics"}
+:::
+:::
+
+## A common problem {data-edge="stats-physics"}
+
+:::: {.columns}
+::: {.column width="33%"}
+**Bayesian Statistics**
+
+$$
+\underbrace{p(\theta\mid y)}_{\text{posterior}}
+=
+\frac{
+\overbrace{p(y\mid\theta)}^{\text{likelihood}}
+\,
+\overbrace{p(\theta)}^{\text{prior}}
+}{p(y)}
+$$
+
+Need to calculate expectation with respect to the posterior.
+:::
+::: {.column width="33%"}
+**Statistical mechanics**
+
+$$
+p(x)
+=
+\frac{e^{-\beta H(x)}}{Z}
+$$
+
+Need to calculate expectation to predict chemical/material properties.
+:::
+::: {.column width="34%"}
+**Quantum (path integral)**
+
+$$
+\operatorname{Tr}(O\rho)
+\;\longrightarrow\;
+\mathbb{E}_{\text{paths}}[O]
+$$
+
+In $d{+}1$ dimensions, observables become expectations under a distribution over paths. The trace becomes an expectation.
+:::
+::::
+
+## Exchange of ideas is valuable  {data-edge="stats-physics"}
+
+:::: {.columns}
+::: {.column width="48%"}
+Occasionally ideas **cross** between fields:
+
+- Hybrid Monte Carlo (HMC) invented for **lattice gauge theory** (1980s)
+- Ported to **Bayesian statistics** as Hamiltonian Monte Carlo (1990s)
+- Now a workhorse in Stan / NumPyro / BlackJAX — with new innovations on the stats side
+:::
+::: {.column width="52%"}
+::: {.hmc-cross}
+<svg viewBox="0 0 420 200" role="img" aria-label="HMC crossed from physics to statistics; can cross back">
+  <defs>
+    <marker id="hmc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1c1b19"/>
+    </marker>
+    <marker id="hmc-arrow-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#6a6760"/>
+    </marker>
+  </defs>
+  <rect x="18" y="58" width="118" height="72" rx="10" fill="#3d6aad" fill-opacity="0.12" stroke="#3d6aad" stroke-width="2.5"/>
+  <text x="77" y="100" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#3d6aad">Physics</text>
+  <rect x="284" y="58" width="118" height="72" rx="10" fill="#2a9a93" fill-opacity="0.12" stroke="#2a9a93" stroke-width="2.5"/>
+  <text x="343" y="100" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#2a9a93">Stats</text>
+  <!-- forward: physics → stats -->
+  <path d="M 145 78 C 200 52, 220 52, 275 78" fill="none" stroke="#1c1b19" stroke-width="3.2" marker-end="url(#hmc-arrow)"/>
+  <text x="210" y="48" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1c1b19">HMC (1980s → 90s)</text>
+  <!-- back: stats → physics -->
+  <path d="M 275 118 C 220 148, 200 148, 145 118" fill="none" stroke="#6a6760" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#hmc-arrow-back)"/>
+  <text x="210" y="168" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#6a6760">cross back?</text>
+</svg>
+:::
+:::
+::::
+
+## HMC dynamics: Gaussian example {data-edge="stats-physics"}
+
+::: {.eq-hero}
+$$
+{\color{#2a9a93}{\pi(q)}}\propto e^{-q^{2}/2},
+\qquad
+{\color{#3d6aad}{H(q,p)}}=\tfrac{1}{2}q^{2}+\tfrac{1}{2}p^{2}
+$$
+:::
+
+![](media/hmc/hmc_trajectory.gif){fig-alt="HMC trajectory, energy conservation, and square of points thermalizing under Langevin dynamics" width="100%"}
+
+[Left: leapfrog trajectory. Middle: $H$ vs step. Right: a square of points under Langevin → stationary.]{.muted}
+
+## Motivating problem: spin–fermion model {data-edge="stats-physics"}
+
+Quantum electrons on a **2D** lattice $\;\longrightarrow\;$ (path integral) $\;\longrightarrow\;$ classical sampling on a **3D** lattice $(L\times L\times N_\tau)$.
+
+:::: {.columns}
+::: {.column width="54%"}
+::: {.sf-map}
+![](media/hmc/spin_fermion_map.png){fig-alt="2D quantum lattice maps to a 3D classical lattice via path integral"}
+:::
+:::
+::: {.column width="46%"}
+::: {.eq-compact}
+$$
+\begin{aligned}
+{\color{#3d6aad}{\phi}}
+&\;:\;
+L\times L\times N_\tau\times N_b
+\;\to\;
+{\color{#3d6aad}{\mathbb{R}}}
+\\[0.25em]
+{\color{#c4782e}{\psi}}
+&\;:\;
+L\times L\times N_\tau\times N_\sigma\times N_\alpha
+\;\to\;
+{\color{#c4782e}{\mathbb{C}}}
+\\[0.55em]
+p({\color{#3d6aad}{\phi}},{\color{#c4782e}{\psi}})
+&\;\propto\;
+e^{-S({\color{#3d6aad}{\phi}},{\color{#c4782e}{\psi}})}
+\\[0.55em]
+\mathbb{E}\!\bigl[f({\color{#3d6aad}{\phi}})\bigr]
+&=
+\int\!
+f({\color{#3d6aad}{\phi}})\,
+p({\color{#3d6aad}{\phi}},{\color{#c4782e}{\psi}})\,
+d{\color{#3d6aad}{\phi}}\,d{\color{#c4782e}{\psi}}
+\end{aligned}
+$$
+:::
+
+- Gibbs: alternate exact ${\color{#c4782e}{\psi}}\mid{\color{#3d6aad}{\phi}}$ with MCMC on ${\color{#3d6aad}{\phi}}\mid{\color{#c4782e}{\psi}}$
+- Challenge: sample ${\color{#3d6aad}{\phi}}$ at fixed ${\color{#c4782e}{\psi}}$ ($d\sim 10^{6}$–$10^{7}$)
+
+[With Peter Lunts (formerly CCQ).]{.muted}
+:::
+::::
+
+## Idea 1: Avoid Metropolis-Hastings {data-edge="stats-physics"}
+
+Skip the Metropolis–Hastings correction. Discretization bias is **controlled** by tuning step size to target energy error variance, trading a little bias for much lower variance in high dimension.
+
+:::: {.columns}
+::: {.column width="58%"}
+![](media/hmc/stationary_distribution_step_size.gif){fig-alt="Stationary distribution of discretized Gaussian HMC as step size increases"}
+
+[As $\varepsilon$ grows, the leapfrog stationary drifts from the target Gaussian.]{.muted}
+:::
+::: {.column width="42%"}
+::: {.eq-compact}
+$$
+\mathbb{E}_{\mathrm{MC}}\!\big[(\hat{\mu}_f-\mathbb{E}_\rho[f])^{2}\big]
+=
+\mathrm{Bias}[\hat{\mu}_f]^{2}
++
+\mathrm{Var}[\hat{\mu}_f]
+$$
+:::
+
+![](media/hmc/bias-variance-diagram.png){fig-alt="Bias–variance tradeoff for unadjusted HMC"}
+
+[Trade-off: gain bias but lose variance.]{.muted}
+:::
+::::
+
+[Robnik, Cohn-Gordon, Seljak, ICML 2026.]{.muted}
+
+## Idea 2: isokinetic dynamics {data-edge="stats-physics"}
+
+Target density ${\color{#2a9a93}{\pi(x)}} = \tfrac{1}{Z}\,e^{-{\color{#2a9a93}{L(x)}}}$ with unit velocity $u=p/\|p\|$ and $P(u)=I-uu^\top$:
+
+:::: {.columns}
+::: {.column width="48%"}
+Continuous (MCLMC):
+
+$$
+\begin{aligned}
+dx &= u\,dt \\[0.35em]
+du &=
+-\frac{P(u)\nabla {\color{#2a9a93}{L}}(x)}{d-1}\,dt
+\\&\quad
++\,\eta\,P(u)\,dW
+\end{aligned}
+$$
+
+[Langevin noise on the sphere; no friction.]{.muted}
+:::
+::: {.column width="52%"}
+Discrete update:
+
+$$
+\begin{aligned}
+x &\leftarrow x + \varepsilon\,u \\[0.45em]
+u &\leftarrow
+\frac{
+u+(\sinh\delta+(e\cdot u)(\cosh\delta-1))\,e
+}{
+\cosh\delta+(e\cdot u)\sinh\delta
+}
+\\[0.45em]
+u &\leftarrow
+\frac{u+\nu z}{\|u+\nu z\|}
+\end{aligned}
+$$
+
+[$\delta=\varepsilon\|\nabla L\|/(d{-}1)$,\; $e=-\nabla L/\|\nabla L\|$]{.muted}
+
+[$z\sim\mathrm{N}(0,I)$,\; $\nu^{2}=\tfrac{1}{d}(e^{2\varepsilon/L}-1)$]{.muted}
+:::
+::::
+
+[Robnik, Cohn-Gordon, Seljak, NeurIPS 2025.]{.muted}
+
+## MH for deterministic dynamics {data-edge="stats-physics"}
+
+For a deterministic reversible proposal $\dot{\boldsymbol{z}}=F(\boldsymbol{z})$, accept with $\min\!\bigl(1,\,e^{-W}\bigr)$:
+
+::: {.eq-hero}
+$$
+\underbrace{W(\boldsymbol{z}',\boldsymbol{z})}_{\text{Work}}
+=
+\underbrace{-\log\frac{p(\boldsymbol{z}')}{p(\boldsymbol{z})}}_{\Delta E\text{ (Energy change)}}
+\underbrace{-\int_{0}^{T}\nabla\cdot F(\boldsymbol{z}(s))\,ds}_{Q\text{ (Heat)}}
+$$
+:::
+
+::: {.fragment}
+**HMC:** $\nabla\cdot F=0$ (Liouville) ⇒ $Q=0$, so
+
+$$
+W=\Delta E=\Delta H
+$$
+:::
+
+::: {.fragment}
+**MCLMC:** $Q$ from the sphere velocity update,
+
+$$
+W
+=
+\Delta L
++
+(d-1)\log\!\bigl(\cosh\delta + e\cdot u\,\sinh\delta\bigr)
+$$
+:::
+
+[Robnik, Cohn-Gordon, Seljak, NeurIPS 2025.]{.muted}
+
+## Results {data-edge="stats-physics"}
+
+From [*Cohn-Gordon, Pescia, Robnik, Hearth, Seljak, Lunts*, NeurIPS 2026](https://arxiv.org/html/2611.10187v1):
+
+:::: {.columns}
+::: {.column width="52%"}
+![](media/hmc/results/panel_longrun.png){.results-compact fig-alt="Fermion occupation and efficiency ratio uMCLMC over aHMC"}
+
+[$n(\mathbf{k})$; efficiency ratio.]{.muted}
+:::
+::: {.column width="48%"}
+![](media/hmc/results/efficiency_plot.png){fig-alt="ESS per gradient vs lambda for uMCLMC, uLMC, aHMC"}
+
+Future directions:
+
+- parallel methods
+- systems with sign problem, DMFT, VMC
+
+:::
+::::
+
+## The hard case: multimodal targets {data-edge="stats-physics"}
+
+Standard HMC mixes poorly when $\pi$ has separated modes. Running example:
+
+::: {.eq-compact}
+$$
+\pi(q)
+=
+\frac{1}{2}\,\mathrm{N}(q;{-}1.5,\,0.35^{2})
++
+\frac{1}{2}\,\mathrm{N}(q;1.5,\,0.35^{2})
+$$
+:::
+
+:::: {.columns}
+::: {.column width="55%"}
+![](media/cdhmc/bimodal_target.png){fig-alt="Equal mixture of two Gaussians with means at plus/minus 1.5 and sigma 0.35" width="100%"}
+:::
+::: {.column width="45%"}
+Arises across fields:
+
+- **Chemistry** — metastable conformations
+- **Physics** — phase coexistence, glassy landscapes
+- **Statistics** — multimodal posteriors
+:::
+::::
+
+## Staying in equilibrium {data-edge="stats-physics"}
+
+HMC lifts the target to phase space $(q,p)$ via a Hamiltonian. With a **time-varying** schedule $\lambda(t)$:
+
+::: {.eq-compact}
+$$
+H\big(q(t),p(t);\lambda(t)\big)
+=
+\tfrac12\big|p(t)\big|^{2}+V\big(q(t);\lambda(t)\big)
+$$
+:::
+
+::: {.eq-compact}
+$$
+\rho_{H}\!\big(q(t),p(t);\lambda(t)\big)
+\propto
+\exp\!\Big(
+{-}H\big(q(t),p(t);\lambda(t)\big)
+\Big)
+$$
+:::
+
+Ideal: the law of $(q(t),p(t))$ equals $\rho_H(\,\cdot\,;\lambda(t))$ at every $t$.
+
+:::: {.columns}
+::: {.column width="58%"}
+![](media/cdhmc/moving_mean_lag.gif){fig-alt="Naive HMC lags a Gaussian whose mean moves with lambda" width="100%"}
+:::
+::: {.column width="42%"}
+Exactly solvable probe:
+$V(q;\lambda)=\tfrac12(q-\lambda)^{2}$, so
+$\pi(q;\lambda)=\mathrm{N}(q;\lambda,1)$.
+
+Naïve flow under $H(q,p;\lambda(t))$ **lags** $\rho_H(\,\cdot\,;\lambda(t))$.
+:::
+::::
+
+## Counterdiabatic HMC {data-edge="stats-physics"}
+
+Cancel the lag with a gauge potential $A(q,p;\lambda)$:
+
+::: {.eq-compact}
+$$
+H_c\big(q,p;\lambda\big)
+=
+H\big(q,p;\lambda\big)
++
+\dot\lambda\,A\big(q,p;\lambda\big)
+$$
+:::
+
+Exact $A$ solves $\{A,H\}=\partial_\lambda H-\langle\partial_\lambda H\rangle$, with Poisson bracket
+
+::: {.eq-compact}
+$$
+\{A,H\}(q,p)
+=
+\nabla_q A(q,p)\cdot\nabla_p H(q,p)
+-
+\nabla_p A(q,p)\cdot\nabla_q H(q,p).
+$$
+:::
+
+**Example:** moving mean $V(q;\lambda)=\tfrac12(q-\lambda)^{2}$ — closed form $A(q,p)=p$.
+
+:::: {.columns}
+::: {.column width="62%"}
+![](media/cdhmc/moving_mean.gif){fig-alt="Naive vs counterdiabatic HMC on a moving-mean Gaussian" width="100%"}
+:::
+::: {.column width="38%"}
+Naïve lags; with $H_c$, particles track $\rho_H(\,\cdot\,;\lambda(t))$.
+
+[Cohn-Gordon & Sels, NeurIPS Workshop 2025.]{.muted}
+:::
+::::
+
+## Learning the gauge potential {data-edge="stats-physics"}
+
+In general $A$ is unknown. From the previous slide we need
+$\{A,H\}=\partial_\lambda H-\langle\partial_\lambda H\rangle$.
+With $H=\tfrac12|p|^{2}+V(q;\lambda)$ this is
+$\{A,H\}=\partial_\lambda V$ (up to a $\lambda$-only constant).
+
+Parametrize $A_\phi$ and minimize the residual **online** on the current particles:
+
+::: {.eq-compact}
+$$
+L(\phi)
+=
+\sum_i w_i
+\Big(
+\{A_\phi,H(\,\cdot\,;\lambda)\}(q_i,p_i)
+-
+\partial_\lambda V(q_i;\lambda)
+\Big)^{2}
+$$
+:::
+
+:::: {.columns}
+::: {.column width="55%"}
+![](media/cdhmc/cd_mixture.gif){fig-alt="Learned counterdiabatic drive tracks a Gaussian mixture" width="92%"}
+:::
+::: {.column width="45%"}
+On the multimodal target: learned $A_\phi$ opens both wells, where naïve transport fails.
+
+Same ingredients as HMC: $\nabla\log\pi$ only.
+:::
+::::
+
+## Sequential Monte Carlo (SMC) {.compose-fit data-edge="stats-physics"}
+
+:::: {.columns}
+::: {.column width="42%"}
+![](media/cdhmc/smc_path_ridge.png){fig-alt="Ridge plot of an annealing path of distributions" width="100%"}
+:::
+::: {.column width="58%"}
+::: {.smc-pseudo}
+[input]{.tag-path} path ${\color{#2a9a93}{\{\pi_k\}_{k=0}^{L}}}$, kernels ${\color{#3d6aad}{\{K_k\}}}$, backward ${\color{#3d6aad}{\{L_k\}}}$
+
+[init]{.tag-path} $x_i\sim{\color{#2a9a93}{\pi_0}}$,\quad $w_i\leftarrow 1/N$
+
+**for** $k=1,\ldots,L$:
+
+&nbsp;&nbsp;[propose]{.tag-kern} $x_i'\leftarrow {\color{#3d6aad}{K_k}}(\,\cdot\mid x_i)$
+
+&nbsp;&nbsp;[weight]{.tag-wt} ${\color{#c4782e}{w_i\leftarrow w_i\,\dfrac{\pi_k(x_i')\,L_{k-1}(x_i\mid x_i')}{\pi_{k-1}(x_i)\,K_k(x_i'\mid x_i)}}}$
+
+&nbsp;&nbsp;$x_i\leftarrow x_i'$; normalize; optionally resample
+
+[return]{.tag-path} weighted particles $\approx{\color{#2a9a93}{\pi_L}}$
+:::
+:::
+::::
+
+## CHMC as an SMC proposal {.compose-fit data-edge="stats-physics"}
+
+Instantiate the SMC slots: ${\color{#3d6aad}{K_k}}=\mathrm{flow}(H_c)$, weights from **Crooks**.
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.eq-compact}
+$$
+{\color{#3d6aad}{K_k}}:\quad
+H_c(q,p;\lambda)=H(q,p;\lambda)+\dot\lambda\,A_\phi(q,p;\lambda)
+$$
+:::
+
+::: {.eq-compact}
+$$
+\frac{k(z_t\mid z_{t-1})}{k(z_{t-1}\mid z_t)}
+=
+e^{W-\Delta H}
+=
+e^{-Q}
+$$
+:::
+
+$W=\int\partial_t H\,dt$,\quad
+$\Delta H=H(z_t;\lambda_t)-H(z_{t-1};\lambda_{t-1})$.
+
+Hamiltonian / CD flow $\Rightarrow Q=0$ $\Rightarrow$
+${\color{#c4782e}{w_t\propto w_{t-1}\,e^{-\Delta H}}}$.
+
+[Cohn-Gordon & Sels, NeurIPS Workshop 2025.]{.muted}
+
+**Future:** learned flows / diffusion (NETS, CMCD, …) at CCM.
+:::
+::: {.column width="52%"}
+![](media/cdhmc/naive_vs_chmc.gif){fig-alt="Naive HMC proposal lags; CHMC proposal tracks the mixture path" width="100%"}
+:::
+::::
+
+## [Statistics]{.strand-s} + [Physics]{.strand-p} {data-edge="stats-physics"}
+
+::: {.center-block}
+::: {.research-triangle data-triangle="stats-physics"}
+:::
+:::
+
+## The 2D Ising model {.compose-fit data-edge="stats-physics"}
+
+:::: {.columns}
+::: {.column width="52%"}
+Spins $s_i=\pm 1$ on an $L\times L$ lattice. Distribution of interest:
+
+::: {.eq-compact}
+$$
+p(s)
+=
+\frac{e^{-H(s)/T}}{Z(T)},
+\qquad
+H(s)=-\sum_{\langle ij\rangle}s_is_j
+$$
+:::
+
+Magnetization $m=\bigl|\tfrac{1}{N}\sum_i s_i\bigr|$. 
+
+${\color{#2a9a93}{T_c}}$: critical temperature
+
+${\color{#2a9a93}{\beta}}, {\color{#2a9a93}{\nu}}$: critical exponents
+
+Finite-size scaling ($t=(T-{\color{#2a9a93}{T_c}})/{\color{#2a9a93}{T_c}}$):
+
+::: {.eq-compact}
+$$
+\mathbb{E}[m]
+\;\longrightarrow\;
+L^{-{\color{#2a9a93}{\beta}}/{\color{#2a9a93}{\nu}}}\,
+{\color{#2a9a93}{f}}\!\big(t\,L^{1/{\color{#2a9a93}{\nu}}}\big)
+\qquad
+(L\to\infty,\; t\to 0,\; tL^{1/{\color{#2a9a93}{\nu}}}\ \mathrm{fixed})
+$$
+:::
+
+[Unknowns ${\color{#2a9a93}{(T_c,\beta,\nu,f)}}$.]{.muted}
+:::
+::: {.column width="48%"}
+![](media/bsa/ising_lattice.png){fig-alt="2D Ising lattice configuration with up and down spins"}
+:::
+::::
+
+## Bayesian Scaling Analysis {.bsa-split data-edge="stats-physics"}
+
+:::: {.columns}
+::: {.column width="58%"}
+![](media/bsa/evolution_stepper.gif){fig-alt="Active learning loop: Tc-nu posterior, Binder grid, and GP fit over iterations"}
+
+[Active learning on $m, m^2, m^4$: posterior, design points, GP fit.]{.muted}
+:::
+::: {.column width="42%"}
+Same scaling, now as a **Bayes** model:
+
+::: {.eq-compact}
+$$
+m_i
+=
+L_i^{-\color{#2a9a93}{\beta}/\color{#2a9a93}{\nu}}\,
+\color{#2a9a93}{f}\!\Big(
+\tfrac{T_i-\color{#2a9a93}{T_c}}{\color{#2a9a93}{T_c}}\,
+L_i^{1/\color{#2a9a93}{\nu}}
+\Big)
++
+\varepsilon_i
+$$
+
+$$
+{\color{#2a9a93}{f}}\sim\mathrm{GaussianProcess}(0,\,k)
+$$
+:::
+
+::: {.design-legend .design-legend-stack}
+<span><span class="swatch unk"></span>unknown $\theta=({\color{#2a9a93}{T_c}},{\color{#2a9a93}{\nu}},{\color{#2a9a93}{\beta}},{\color{#2a9a93}{f}})$</span>\
+<span><span class="swatch known"></span>known $(L_i,T_i)$, noise $\sigma_i$; data $y=\{m_i\}$</span>
+:::
+:::
+::::
+
+## [Statistics]{.strand-s} + [Functional Programming]{.strand-f} {data-edge="stats-fp"}
+
+::: {.center-block}
+::: {.research-triangle data-triangle="stats-fp"}
+:::
+:::
+
+## The naïve workflow {data-edge="stats-fp"}
+
+The old way of doing computational statistics:
+
+1. Derive the model on a whiteboard (the Markov kernels you want: prior, likelihood, filter, …)
+2. Hand-write a program that implements those kernels
+
+The downsides:
+
+- Hard to read: model and inference tangled together in the code
+- No guarantee of a **link** between the mathematical model and the running program
+- Every change to the model reopens the derivation
+
+## Probabilistic programming {.code-lg data-edge="stats-fp"}
+
+**Idea:** specify the *model* as code; automate inference (e.g.\ Stan → HMC).
+
+Example — particle at unknown $x$, one noisy observation $y$:
+
+:::: {.columns}
+::: {.column width="55%"}
+```haskell
+prior :: Distribution m => m Float
+prior = normal 0 1
+
+likelihood :: Float -> Float -> Float
+likelihood x y = normalPdf x 0.5 y
+
+posterior :: Measure m => Float -> m Float
+posterior y = do
+  x <- prior               
+  condition (likelihood x y)     
+  return x
+
+sampler :: Float -> Sampler Float
+sampler y = hmc (posterior y) 
+```
+
+[Haskell]{.muted .code-lang}
+:::
+::: {.column width="45%"}
+$$
+\begin{aligned}
+\texttt{prior}&:\quad
+x \sim \mathrm{N}(0,1) \\[0.35em]
+\texttt{likelihood}&:\quad
+p(y\mid x)=\mathrm{N}(y;\,x,0.5^2) \\[0.35em]
+\texttt{posterior}&:\quad
+p(x\mid y)\propto p(x)\,p(y\mid x)
+\end{aligned}
+$$
+
+[Write the model; `hmc` turns the posterior into a sampler.]{.muted}
+:::
+::::
+
+## Dynamical systems {.frp-hero data-edge="stats-fp"}
+
+::: {.frp-demo-slot data-frp-stage="prior"}
+:::
+
+## Noisy observations {.frp-hero data-edge="stats-fp"}
+
+::: {.frp-demo-slot data-frp-stage="obs"}
+:::
+
+## Particle filter {.frp-hero data-edge="stats-fp"}
+
+::: {.frp-demo-slot data-frp-stage="particles"}
+:::
+
+## Naive implementation {.code-lg .pf-messy data-edge="stats-fp"}
+
+::: {.pf-row}
+```{.text code-line-numbers="false"}
+init x_i ~ N(0, I)
+for t = 1..T:
+  for each particle i:
+    x_i <- x_i + v_i dt + σ dW
+    w_i <- N(y_t; x_i, R)
+  resample {x_i} ~ w
+```
+
+::: {.pf-problems}
+**Problems**
+
+- scalability: control parameters, hierarchical variables, concurrent processes, feedback
+- doesn't unify algorithms (particle filter vs.\ Kalman filter)
+:::
+:::
+
+## The conceptual picture ($\cong$ Feynman–Kac) {data-edge="stats-fp"}
+
+::: {.concept-rows}
+:::: {.concept-row}
+::: {.concept-desc}
+**prior:** a distribution over trajectories (a stochastic process)
+:::
+::: {.concept-type}
+`Distribution(Time → Position)`
+:::
+::::
+
+:::: {.concept-row}
+::: {.concept-desc}
+**likelihood:** distribution over observation trajectories as a (causal) function of the true trajectory
+:::
+::: {.concept-type}
+`(Time → Position) → Distribution(Time → Obs)`
+:::
+::::
+
+:::: {.concept-row}
+::: {.concept-desc}
+**posterior:** true trajectory as a function of the observation trajectory
+:::
+::: {.concept-type}
+`(Time → Obs) → Distribution(Time → Position)`
+:::
+::::
+
+:::: {.concept-row}
+::: {.concept-desc}
+**particle filter:** transforms the posterior into a distribution over a population of particles
+:::
+::: {.concept-type}
+`Time → Distribution(List(Position))`
+:::
+::::
+:::
+
+## From prior to particle filter {.code-lg .frp-stack data-edge="stats-fp"}
+
+:::: {.columns}
+::: {.column width="62%"}
+**Prior** — simulation is a sample from distribution over trajectories:
+
+```haskell
+prior :: SignalFunction () Position
+prior = _ -> do
+  x <- stochasticOscillator
+  y <- stochasticOscillator
+  return (vec (x, y))
+```
+
+**Condition** — `observe` multiplies by $g(Y_{<t}\mid X_{<t})$:
+
+```haskell
+posterior :: SignalFunctionUnnormed Observation Position
+posterior = obs -> do
+  latent <- prior
+  observe (likelihood obs latent)
+  return -< latent
+```
+
+**Infer** — particle filter derived by the library:
+
+```haskell
+inference :: SignalFunction Observation [Position]
+inference = particleFilter posterior
+```
+:::
+::: {.column width="38%"}
+::: {.frp-demo-slot data-frp-stage="particles"}
+:::
+
+[Same model; filter like Stan automating HMC.]{.muted}
+:::
+::::
+
+**Advantages of this approach:**
+
+- simplifies and unifies algorithms (what is a particle filter, filtering vs. smoothing)
+- extensibility
+
+## [Functional Programming]{.strand-f} + [Physics]{.strand-p} {data-edge="fp-physics"}
+
+::: {.center-block}
+::: {.research-triangle data-triangle="fp-physics"}
+:::
+:::
+
+## Ideas from programming language theory {data-edge="fp-physics"}
+
+
+::: {.math-becomes-code}
+::: {.mbc-panel .mbc-math}
+![](media/icons/blackboard.jpg){fig-alt="Handwritten maths on a blackboard"}
+:::
+::: {.mbc-panel .mbc-code}
+```stan
+data {
+  real y;
+}
+parameters {
+  real x;
+}
+model {
+  x ~ normal(0, 1);
+  y ~ normal(x, 0.5);
+}
+```
+:::
+:::
+
+**Physics:** math and code still disjoint
+
+Programming language theory rarely intersects with computational physics. 
+
+Historically understandable: main bottleneck was **speed**.
+
+But code complexity is now also a bottleneck (e.g. success of ITensor)
+
+[Bernardy & Jansson, *Domain-Specific Tensor Languages*, JFP, 2025]{.muted}
+
+## Lean and Type-driven development {data-edge="fp-physics"}
+
+> There was a theorem I formalized, and there was a certain constant 12 that came out… and this 12 had to be carried all through the proof… a few weeks later someone said we can improve this 12 to 11… when this happens with pen and paper… there can be subtle things that you didn't realize about 12 that you didn't realize you were taking advantage of.
+>
+> [But once formalized], you change the 12 to 11, you run the compiler, and of the thousands of lines you have, 90% of them still work and there's a couple underlined in red… It immediately isolates which steps you need changed… If you program things correctly, most of your lines will not be red.
+>
+> — Terence Tao (on Lean formalization)
+
+## Type driven development in physics {.code-lg data-edge="fp-physics"}
+
+**Problem:** find $x$ solving $Ax=b$ ($A$ SPD) — conjugate gradient.
+
+Fixed size — $n{=}3$:
+
+```haskell
+conjugateGradient
+  :: Float -> Mat 3 3 -> Array 3 -> Array 3
+```
+
+Generalize: *polymorphic* over dimension:
+
+```haskell
+conjugateGradient
+  :: forall (n :: Nat) . Float -> Mat n n -> Array n -> Array n
+```
+
+Most abstract — any inner-product space $v$ (same algorithm):
+
+```haskell
+conjugateGradient
+  :: forall (v :: Type) . ( VectorSpace v, InnerSpace v, Rational (Scalar v) )
+  => Float -> (LinearMap v v) -> v -> v
+```
+
+This code is extensible to new representations of vectors and maps.
+
+
+## Linear algebra as code {.code-lg data-edge="fp-physics"}
+
+A matrix is just one way of representing a linear map $f\colon a\to b \;\cong\; a^{*}\otimes b$.
+
+:::: {.columns}
+::: {.column width="48%"}
+**Application** $f(v)$ — contraction along $a$:
+
+$$
+\begin{aligned}
+v\otimes f
+  &\in
+    a\otimes(a^{*}\otimes b) \\
+  &\xrightarrow{F^{-1}}
+    (a\otimes a^{*})\otimes b \\
+  &\xrightarrow{\varepsilon\otimes\mathrm{id}}
+    \mathbf{1}\otimes b \\
+  &\xrightarrow{\lambda}
+    b\,.
+\end{aligned}
+$$
+:::
+::: {.column width="52%"}
+```haskell
+apply
+  :: forall k a b .
+  (CompactClosed k ⊗, Obj k a, Obj k b)
+  => a -> (Dual a ⊗ b) -> b         
+apply v f =
+    lam                          
+  . (counit ⊗ id)                
+  . fInv                
+  . (v ⊗ f)                      
+```
+:::
+::::
+
+
+## Linear Maps and Symmetries {.code-lg .tf-examples data-edge="fp-physics"}
+
+Fix a group $G$ (e.g.\ $SU(2)$). Irreps $a,b,\ldots$ with carriers $V_a$:
+$V \;\cong\; \bigoplus_{a} m_a\, V_a$,\; $\rho_a: G\to\mathrm{GL}(V_a)$.
+
+::: {.eq-brace-row}
+$V_a \multimap V_b \;\cong\; \bigl(V_a^{*}\otimes V_b\bigr) \;\cong\;$
+
+<span class="math-underbrace">
+$\displaystyle\bigoplus_{c} m_c\, V_c$
+<svg class="ub-brace" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M 3 1 V 6 C 3 12, 12 12, 18 12 H 82 C 92 12, 96 12, 100 17 C 104 12, 108 12, 118 12 H 182 C 188 12, 197 12, 197 6 V 1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<span class="ub-label">Schur: keep $c{=}0$ only</span>
+</span>
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+```haskell
+x :: C 2 ⊗ C 3
+x = vec (1,2) ⊗ vec (4,5,6)
+
+-- ½ ⊗ ½ ≅ 0 ⊕ 1  (fused)
+t :: Fused SU2 (Irrep (Spin (1/2)) ⊗ Irrep (Spin (1/2)))
+t = (konst 1, vec (4,5,6))
+
+-- keep only the trivial sector (intertwiners)
+s :: Sym SU2 (Irrep (Spin (1/2)) ⊗ Irrep (Spin (1/2)))
+s = konst 2
+```
+:::
+::: {.column width="42%"}
+::: {.eq-compact}
+$$
+\begin{aligned}
+x &\in \mathbb{C}^{2}\otimes\mathbb{C}^{3} \\
+x &= \begin{pmatrix}1\\2\end{pmatrix}
+      \otimes
+      \begin{pmatrix}4\\5\\6\end{pmatrix}
+\\[0.35em]
+t &\in 0\oplus 1
+\;\cong\;
+\tfrac12\otimes\tfrac12 \\
+t &= \bigl(1,\;(4,5,6)\bigr)
+\\[0.35em]
+s &\in \bigl(\tfrac12\otimes\tfrac12\bigr)^{G} \\
+s &= 2
+\end{aligned}
+$$
+:::
+:::
+::::
+
+[Wrong lengths / wrong sectors fail to compile.]{.muted}
+
+## Summary {#summary data-edge="stats-physics"}
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.center-block}
+::: {.research-triangle data-triangle="stats-physics"}
+:::
+:::
+:::
+::: {.column width="52%"}
+1. **Fast HMC** for superconductivity \
+   [[S]{.strand-s}+[P]{.strand-p}]{.edge-pair}
+
+2. **Counterdiabatic** HMC \
+   [[S]{.strand-s}+[P]{.strand-p}]{.edge-pair}
+
+3. **Bayesian** inference for critical exponents \
+   [[S]{.strand-s}+[P]{.strand-p}]{.edge-pair}
+:::
+::::
+
+## Thanks {data-edge="all"}
+
+::: {.thanks-grid}
+::: {.thanks-person}
+![](media/thanks/peter-lunts.jpg){fig-alt="Peter Lunts"}
+[Peter Lunts]{.name}
+:::
+::: {.thanks-person}
+![](media/thanks/jakob-robnik.jpg){fig-alt="Jakob Robnik"}
+[Jakob Robnik]{.name}
+:::
+::: {.thanks-person}
+![](media/thanks/uros-seljak.jpg){fig-alt="Uroš Seljak"}
+[Uroš Seljak]{.name}
+:::
+::: {.thanks-person}
+![](media/thanks/dries-sels.jpg){fig-alt="Dries Sels"}
+[Dries Sels]{.name}
+:::
+::: {.thanks-person}
+![](media/thanks/gabriel-pescia.jpg){fig-alt="Gabriel Pescia"}
+[Gabriel Pescia]{.name}
+:::
+::: {.thanks-person}
+![](media/thanks/michael-lindsey.jpg){fig-alt="Michael Lindsey"}
+[Michael Lindsey]{.name}
+:::
+:::
+
+## Appendix: Hamiltonian Monte Carlo {data-edge="off"}
+
+:::: {.columns}
+::: {.column width="50%"}
+Density:
+
+$$
+{\color{#2a9a93}{\pi(q)}} = \frac{1}{Z}\,e^{-{\color{#2a9a93}{U(q)}}}
+$$
+
+Hamiltonian:
+
+$$
+{\color{#3d6aad}{H(q,p)}} = {\color{#2a9a93}{U(q)}} + \tfrac{1}{2}\,p^\top M^{-1}p
+$$
+
+$$
+\begin{aligned}
+p_{\mathrm{HMC}}(q,p)
+&\propto e^{-{\color{#3d6aad}{H(q,p)}}} \\
+\int p_{\mathrm{HMC}}(q,p)\,dp
+&= {\color{#2a9a93}{\pi(q)}}
+\end{aligned}
+$$
+:::
+::: {.column width="50%"}
+Dynamics:
+
+$$
+\begin{aligned}
+\dot q &= \nabla_p {\color{#3d6aad}{H}} = M^{-1}p \\
+\dot p &= -\nabla_q {\color{#3d6aad}{H}} = -\nabla {\color{#2a9a93}{U}}(q)
+\end{aligned}
+$$
+
+Leapfrog:
+
+$$
+\begin{aligned}
+p &\leftarrow p - \tfrac{\varepsilon}{2}\nabla {\color{#2a9a93}{U}}(q) \\
+q &\leftarrow q + \varepsilon\, M^{-1}p \\
+p &\leftarrow p - \tfrac{\varepsilon}{2}\nabla {\color{#2a9a93}{U}}(q)
+\end{aligned}
+$$
+:::
+::::
