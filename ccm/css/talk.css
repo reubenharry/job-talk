@@ -92,6 +92,15 @@
   font-size: 0.9em !important;
 }
 
+.reveal .slides section.compose-fit .eq-scaling {
+  margin: 0.25em 0 0.4em;
+}
+
+.reveal .slides section.compose-fit .eq-scaling .MathJax,
+.reveal .slides section.compose-fit .eq-scaling mjx-container {
+  font-size: 1.2em !important;
+}
+
 .reveal .slides section.compose-fit pre {
   font-size: 0.38em;
   margin-top: 0.15em;
@@ -100,6 +109,35 @@
 .reveal .slides section.compose-fit .muted {
   margin-top: 0.45em;
   font-size: 0.62em;
+}
+
+.reveal .slides section img.fig-compact,
+.reveal .slides section .fig-compact img {
+  max-height: 36vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.reveal .slides section.equilibrium-slide > p {
+  margin: 0.2em 0 0.4em;
+  font-size: 0.82em;
+}
+
+.reveal .slides section.equilibrium-slide .eq-compact {
+  margin: 0.25em 0 0.4em;
+}
+
+.reveal .slides section.equilibrium-slide .fig-compact img,
+.reveal .slides section.equilibrium-slide img[src*="moving_mean_lag"] {
+  max-height: min(34vh, 280px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
 /* BSA: annotate unknowns vs data in MathJax */
 .reveal .unk,
@@ -178,6 +216,41 @@
 .reveal .smc-pseudo .tag-path { color: var(--strand-s); }
 .reveal .smc-pseudo .tag-kern { color: var(--strand-p); }
 .reveal .smc-pseudo .tag-wt { color: var(--strand-f); }
+
+.reveal .smc-choice {
+  font-size: 0.78em;
+  line-height: 1.55;
+  padding: 0.7em 0.85em;
+  margin-bottom: 0.55em;
+  border: 1.5px solid var(--edge-dim);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.reveal .smc-choice p {
+  margin: 0.28em 0;
+}
+
+.reveal .smc-choice .tag-path,
+.reveal .smc-choice .tag-kern,
+.reveal .smc-choice .tag-wt {
+  display: inline-block;
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.9em;
+  font-weight: 600;
+  min-width: 3.6em;
+  margin-right: 0.35em;
+}
+
+.reveal .smc-choice .tag-path { color: var(--strand-s); }
+.reveal .smc-choice .tag-kern { color: var(--strand-p); }
+.reveal .smc-choice .tag-wt { color: var(--strand-f); }
+
+.reveal .smc-choice .muted {
+  display: block;
+  margin-top: 0.35em;
+  font-size: 0.85em;
+}
 
 .reveal .design-legend .swatch.known {
   background: var(--muted);
@@ -890,6 +963,116 @@ html[data-edge="off"] .reveal .progress span {
   max-height: 340px;
 }
 
+.reveal .slides section.results-slide > h2 {
+  margin-bottom: 0.35em;
+}
+
+.reveal .slides section.results-slide > p {
+  margin-top: 0;
+  margin-bottom: 0.4em;
+  font-size: 0.78em;
+}
+
+/* Defeat Reveal auto-stretch so the aside stays visible beside the figures. */
+.reveal .slides section.results-slide .r-stretch,
+.reveal .slides section.results-slide .r-stretch > img {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+}
+
+/* Force a true side-by-side row; do not stack the aside under the plots. */
+.reveal .slides section.results-slide .columns {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.85em;
+  overflow: visible;
+  width: 100%;
+}
+
+.reveal .slides section.results-slide .results-left,
+.reveal .slides section.results-slide .column.results-left {
+  /* Size to the figures; do not grow and shove the aside to the right edge. */
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 560px;
+  width: auto !important;
+  float: none !important;
+  overflow: visible;
+}
+
+.reveal .slides section.results-slide .results-aside,
+.reveal .slides section.results-slide .column.results-aside {
+  flex: 0 1 15em;
+  width: auto !important;
+  max-width: 16em;
+  margin-left: 0;
+  float: none !important;
+  position: relative;
+  z-index: 2;
+  display: block;
+  align-self: center;
+  overflow: visible;
+  opacity: 1;
+  color: var(--fg);
+  padding-left: 0;
+  box-sizing: border-box;
+}
+
+.reveal .results-figs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 560px;
+}
+
+.reveal .results-figs > p {
+  margin: 0;
+  width: auto;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.reveal .results-figs img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(28vh, 230px);
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.reveal .slides section.results-slide .results-aside > p,
+.reveal .slides section.results-slide .results-aside > p strong {
+  margin: 0 0 0.4em;
+  font-size: 0.95em;
+  color: var(--fg);
+  line-height: 1.3;
+}
+
+.reveal .slides section.results-slide .results-aside ul {
+  margin: 0.2em 0 0;
+  padding-left: 1.05em;
+  color: var(--fg);
+  font-size: 0.88em;
+  line-height: 1.35;
+  list-style-position: outside;
+}
+
+.reveal .slides section.results-slide .results-aside li {
+  margin: 0.4em 0;
+  color: var(--fg);
+}
+
 .reveal img[src*="stationary_distribution_step_size"] {
   max-height: 480px;
 }
@@ -917,6 +1100,179 @@ html[data-edge="off"] .reveal .progress span {
   height: auto;
 }
 
+/* Clockwise route: Hamiltonian → rescaled → isokinetic */
+.reveal .slides section.iso-route-slide {
+  padding-bottom: 0.2em;
+}
+
+.reveal .slides section.iso-route-slide > h2 {
+  margin-bottom: 0.1em;
+}
+
+.reveal .iso-route {
+  display: grid;
+  grid-template-columns: 1.2fr 0.48fr 0.95fr;
+  grid-template-rows: min-content 1.55em min-content;
+  grid-template-areas:
+    "ham top resc"
+    "ham mid right"
+    "note mid iso";
+  align-items: start;
+  align-content: start;
+  justify-items: stretch;
+  column-gap: 0.3em;
+  row-gap: 0.15em;
+  margin: 0;
+  width: 100%;
+  max-height: 92%;
+  overflow: hidden;
+}
+
+.reveal .iso-node {
+  border: 2px solid color-mix(in srgb, var(--strand-p) 55%, transparent);
+  background: color-mix(in srgb, var(--strand-p) 8%, transparent);
+  border-radius: 8px;
+  padding: 0.16em 0.4em 0.12em;
+  text-align: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  height: fit-content;
+  max-width: 100%;
+}
+
+.reveal .iso-node p {
+  margin: 0.02em 0;
+}
+
+.reveal .iso-node .MathJax,
+.reveal .iso-node mjx-container {
+  font-size: 0.64em !important;
+}
+
+
+.reveal .iso-ham {
+  grid-area: ham;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.2em 0.45em 0.15em;
+}
+.reveal .iso-resc {
+  grid-area: resc;
+  align-self: center;
+  padding: 0.1em 0.35em 0.08em;
+  height: fit-content;
+  margin-top: 0.35em;
+}
+.reveal .iso-resc .MathJax,
+.reveal .iso-resc mjx-container {
+  font-size: 0.6em !important;
+}
+.reveal .iso-iso {
+  grid-area: iso;
+  align-self: start;
+  border-color: color-mix(in srgb, var(--strand-s) 60%, transparent);
+  background: color-mix(in srgb, var(--strand-s) 9%, transparent);
+  padding: 0.12em 0.35em 0.1em;
+}
+
+.reveal .iso-note {
+  grid-area: note;
+  align-self: start;
+  font-size: 0.55em;
+  color: var(--muted);
+  line-height: 1.2;
+  padding: 0.15em 0.15em 0;
+}
+
+.reveal .iso-note p {
+  margin: 0;
+}
+
+.reveal .iso-edge {
+  text-align: center;
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.55em;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.15;
+}
+
+.reveal .iso-edge .muted {
+  display: block;
+  font-weight: 500;
+  margin-top: 0.05em;
+  font-size: 0.9em;
+}
+
+.reveal .iso-top {
+  grid-area: top;
+  position: relative;
+  padding: 0 0.1em 0.7em;
+  align-self: center;
+  margin-top: 0.35em;
+}
+
+/* Horizontal shaft + rightward head, vertically aligned so they meet cleanly. */
+.reveal .iso-top::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 0.85em;
+  bottom: 0.42em;
+  height: 2.5px;
+  background: var(--fg);
+  border: none;
+}
+
+.reveal .iso-top::before {
+  content: "";
+  position: absolute;
+  right: 0.15em;
+  bottom: calc(0.42em + 1.25px - 6px);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 0 6px 0.7em;
+  border-color: transparent transparent transparent var(--fg);
+}
+
+.reveal .iso-right {
+  grid-area: right;
+  position: relative;
+  padding: 0.15em 0.2em 0.15em 1.15em;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 0.62em;
+}
+
+/* Vertical shaft + downward head, horizontally aligned so they meet cleanly. */
+.reveal .iso-right::after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  bottom: 0.85em;
+  left: 0.55em;
+  width: 2.5px;
+  background: var(--fg);
+  border: none;
+}
+
+.reveal .iso-right::before {
+  content: "";
+  position: absolute;
+  left: calc(0.55em + 1.25px - 6px);
+  bottom: 0.15em;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0.7em 6px 0 6px;
+  border-color: var(--fg) transparent transparent transparent;
+}
+
 .reveal .sf-lattice {
   width: min(100%, 420px);
   margin: 0.2em auto 0;
@@ -926,6 +1282,24 @@ html[data-edge="off"] .reveal .progress span {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.reveal .slides section.sf-slide > h2 {
+  margin-bottom: 0.45em;
+}
+
+.reveal .slides section.sf-slide .eq-compact {
+  font-size: 0.92em;
+}
+
+.reveal .slides section.sf-slide .eq-compact .MathJax,
+.reveal .slides section.sf-slide .eq-compact mjx-container {
+  font-size: 1.08em !important;
+}
+
+.reveal .slides section.sf-slide .muted {
+  margin-top: 0.45em;
+  font-size: 0.62em;
 }
 
 .reveal .sf-map {
@@ -939,6 +1313,8 @@ html[data-edge="off"] .reveal .progress span {
   width: 100%;
   height: auto;
   max-height: min(58vh, 440px);
+  background: transparent;
+  box-shadow: none;
 }
 
 .reveal .slides section.bsa-split > h2 {
@@ -950,6 +1326,16 @@ html[data-edge="off"] .reveal .progress span {
   max-height: min(62vh, 560px);
   width: 100%;
   object-fit: contain;
+}
+
+.reveal .slides section.bsa-split .eq-scaling {
+  text-align: left;
+  margin: 0.35em 0 0.55em;
+}
+
+.reveal .slides section.bsa-split .eq-scaling .MathJax,
+.reveal .slides section.bsa-split .eq-scaling mjx-container {
+  font-size: 1.15em !important;
 }
 
 .reveal .slides section.bsa-split .eq-compact {
@@ -984,6 +1370,23 @@ html[data-edge="off"] .reveal .progress span {
 .reveal .slides section ul,
 .reveal .slides section ol {
   font-size: 0.85em;
+}
+
+/* References slide */
+.reveal .slides section.refs-slide {
+  font-size: 0.78em;
+}
+
+.reveal .slides section.refs-slide ul {
+  font-size: 0.92em;
+}
+
+.reveal .slides section.refs-slide li {
+  margin: 0.22em 0;
+}
+
+.reveal .slides section.refs-slide p {
+  margin: 0.55em 0 0.2em;
 }
 
 /* Thanks slide */

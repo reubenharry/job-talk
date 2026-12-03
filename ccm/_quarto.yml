@@ -16,3 +16,5 @@ format:
     css: css/talk.css
     include-after-body: include/after-body.html
     navigation-mode: linear
+    filters:
+      - filters/appendix-uncounted.lua

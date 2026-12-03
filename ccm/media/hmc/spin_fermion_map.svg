@@ -3,9 +3,6 @@
     <marker id="sf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1c1b19"/>
     </marker>
-    <marker id="sf-tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 2 2 L 8 8 M 8 2 L 2 8" stroke="#6a6760" stroke-width="1.6"/>
-    </marker>
   </defs>
 
   <text x="118" y="36" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#3d6aad">Quantum (2D)</text>
@@ -18,6 +15,8 @@
     <line x1="118" y1="90" x2="118" y2="300"/>
     <line x1="188" y1="90" x2="188" y2="300"/>
   </g>
+  <!-- highlight one bond for spatial disorder g -->
+  <line x1="118" y1="160" x2="188" y2="160" stroke="#c4782e" stroke-width="3.4" stroke-linecap="round"/>
   <g fill="#3d6aad">
     <circle cx="48" cy="90" r="8"/>
     <circle cx="118" cy="90" r="8"/>
@@ -32,6 +31,9 @@
     <circle cx="118" cy="300" r="8"/>
     <circle cx="188" cy="300" r="8"/>
   </g>
+  <!-- spatial disorder g on a link -->
+  <text x="153" y="148" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="18" font-style="italic" fill="#c4782e">g</text>
+  <text x="153" y="132" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#6a6760">disorder</text>
 
   <!-- L on 2D lattice (vertical extent) -->
   <g stroke="#6a6760" stroke-width="1.6" fill="none">
@@ -40,7 +42,14 @@
     <line x1="18" y1="300" x2="30" y2="300"/>
   </g>
   <text x="12" y="205" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="20" font-style="italic" fill="#3d6aad">L</text>
-  <text x="118" y="348" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="16" fill="#6a6760">spatial sites</text>
+
+  <!-- L on 2D lattice (horizontal extent) -->
+  <g stroke="#6a6760" stroke-width="1.6" fill="none">
+    <line x1="48" y1="322" x2="188" y2="322"/>
+    <line x1="48" y1="316" x2="48" y2="328"/>
+    <line x1="188" y1="316" x2="188" y2="328"/>
+  </g>
+  <text x="118" y="352" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="20" font-style="italic" fill="#3d6aad">L</text>
 
   <line x1="230" y1="195" x2="300" y2="195" stroke="#1c1b19" stroke-width="3.2" marker-end="url(#sf-arrow)"/>
   <text x="265" y="178" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1c1b19">path integral</text>
@@ -48,11 +57,8 @@
   <text x="470" y="36" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#2a9a93">Classical (2+1)D</text>
   <g fill="none" stroke="#1c1b19" stroke-width="1.8">
     <path d="M 340 280 L 420 250 L 500 280 L 420 310 Z"/>
-    <path d="M 340 280 L 420 250 L 420 310 Z" fill="#3d6aad" fill-opacity="0.08"/>
     <path d="M 340 220 L 420 190 L 500 220 L 420 250 Z"/>
-    <path d="M 340 220 L 420 190 L 420 250 Z" fill="#3d6aad" fill-opacity="0.10"/>
     <path d="M 340 160 L 420 130 L 500 160 L 420 190 Z"/>
-    <path d="M 340 160 L 420 130 L 420 190 Z" fill="#3d6aad" fill-opacity="0.12"/>
     <line x1="340" y1="160" x2="340" y2="280" stroke="#2a9a93" stroke-dasharray="4 4"/>
     <line x1="500" y1="160" x2="500" y2="280" stroke="#2a9a93" stroke-dasharray="4 4"/>
     <line x1="420" y1="130" x2="420" y2="190" stroke="#2a9a93" stroke-dasharray="4 4"/>
@@ -70,13 +76,22 @@
     <circle cx="420" cy="310" r="5"/>
   </g>
 
-  <!-- L on spatial edge of 3D lattice (bottom diamond front-left to front-right-ish) -->
+  <!-- L on each spatial edge of the bottom diamond -->
+  <!-- left-front edge: bottom (420,310) → left (340,280) -->
   <g stroke="#6a6760" stroke-width="1.6" fill="none">
-    <line x1="340" y1="322" x2="500" y2="322"/>
-    <line x1="340" y1="316" x2="340" y2="328"/>
-    <line x1="500" y1="316" x2="500" y2="328"/>
+    <line x1="352" y1="328" x2="408" y2="350"/>
+    <line x1="348" y1="322" x2="356" y2="334"/>
+    <line x1="404" y1="344" x2="412" y2="356"/>
   </g>
-  <text x="420" y="348" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="20" font-style="italic" fill="#3d6aad">L</text>
+  <text x="358" y="368" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="20" font-style="italic" fill="#3d6aad">L</text>
+
+  <!-- right-front edge: bottom (420,310) → right (500,280) -->
+  <g stroke="#6a6760" stroke-width="1.6" fill="none">
+    <line x1="432" y1="350" x2="488" y2="328"/>
+    <line x1="428" y1="344" x2="436" y2="356"/>
+    <line x1="484" y1="322" x2="492" y2="334"/>
+  </g>
+  <text x="482" y="368" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="20" font-style="italic" fill="#3d6aad">L</text>
 
   <!-- N_tau along imaginary-time axis -->
   <line x1="530" y1="290" x2="530" y2="140" stroke="#2a9a93" stroke-width="2.4" marker-end="url(#sf-arrow)"/>
