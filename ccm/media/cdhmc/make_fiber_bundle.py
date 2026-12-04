@@ -165,7 +165,7 @@ def main():
         zorder=26,
     )
     ax.annotate(
-        r"$p$",
+        r"$\pi$",
         xy=py,
         xytext=(-4, 2),
         textcoords="offset points",
@@ -177,7 +177,7 @@ def main():
     )
     ax.text(
         *project(0, 1.08, 0.0),
-        r"fiber $(q,p)$",
+        r"fiber $(q,\pi)$",
         ha="center",
         va="bottom",
         fontsize=11.5,

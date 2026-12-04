@@ -47,7 +47,6 @@ title-slide-attributes:
    [[Statistics]{.strand-s} + [Physics]{.strand-p}]{.edge-pair}
 3. Bayesian Inference for Critical Exponents \
    [[Statistics]{.strand-s} + [Physics]{.strand-p}]{.edge-pair}
-4. Functional Programming + Physics + Statistics
 :::
 ::: {.column width="58%"}
 ::: {.center-block}
@@ -57,7 +56,7 @@ title-slide-attributes:
 :::
 ::::
 
-## [Statistics]{.strand-s} + [Physics]{.strand-p} {data-edge="stats-physics"}
+## Fast samplers for condensed matter physics {data-edge="stats-physics"}
 ::: {.center-block}
 ::: {.research-triangle data-triangle="stats-physics"}
 :::
@@ -85,9 +84,9 @@ Need to calculate expectation with respect to the posterior.
 **Statistical mechanics**
 
 $$
-p(x)
+p(z)
 =
-\frac{e^{-\beta H(x)}}{Z}
+\frac{e^{-\beta H(z)}}{Z}
 $$
 
 Need to calculate expectation to predict chemical/material properties.
@@ -101,7 +100,7 @@ $$
 \mathbb{E}_{\text{paths}}[O]
 $$
 
-In $d{+}1$ dimensions, observables become expectations under a distribution over paths. The trace becomes an expectation.
+Compute expectations under a distribution over trajectories of quantum system.
 :::
 ::::
 
@@ -143,21 +142,28 @@ Occasionally ideas **cross** between fields:
 :::
 ::::
 
-## HMC dynamics: Gaussian example {data-edge="stats-physics"}
+## HMC dynamics: Gaussian example {.gauss-eq data-edge="stats-physics"}
 
 ::: {.eq-hero}
 $$
-{\color{#2a9a93}{\pi(q)}}\propto e^{-q^{2}/2},
+{\color{#2a9a93}{p(q)}}\propto e^{-q^{2}/2},
 \qquad
-{\color{#3d6aad}{H(q,p)}}=\tfrac{1}{2}q^{2}+\tfrac{1}{2}p^{2}
+{\color{#3d6aad}{H(q,\pi)}}=\tfrac{1}{2}q^{2}+\tfrac{1}{2}\pi^{2},
+\qquad
+\begin{pmatrix}\dot q\\\dot\pi\end{pmatrix}
+=
+\begin{pmatrix}
+\nabla_\pi {\color{#3d6aad}{H}}\\[0.15em]
+-\nabla_q {\color{#3d6aad}{H}}
+\end{pmatrix}
+=
+\begin{pmatrix}\pi\\-q\end{pmatrix}
 $$
 :::
 
-![](media/hmc/hmc_trajectory.gif){fig-alt="HMC trajectory, energy conservation, and square of points thermalizing under Langevin dynamics" width="100%"}
+![](media/hmc/hmc_trajectory.gif){fig-alt="Leapfrog trajectory, Langevin trajectory with noise, and square of points thermalizing under Langevin" width="100%"}
 
-[Left: leapfrog trajectory. Middle: $H(q,p)$ vs step. Right: a square of points under Langevin → stationary.]{.muted}
-
-## Motivating problem: spin–fermion model {.sf-slide data-edge="stats-physics"}
+## Modeling electrons in a 2D material {.sf-slide data-edge="stats-physics"}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -173,23 +179,19 @@ $$
 \begin{aligned}
 {\color{#3d6aad}{\phi}}
 &\;:\;
-L\times L\times N_\tau\times N_b
-\;\to\;
-{\color{#3d6aad}{\mathbb{R}}}
+{\color{#3d6aad}{\mathbb{R}}}^{L\times L\times N_\tau\times 3}
 \\[0.2em]
-A({\color{#3d6aad}{\phi}})
-&\;:\;
-{\color{#c4782e}{\mathbb{C}}}^{N_\psi}
-\;\to\;
-{\color{#c4782e}{\mathbb{C}}}^{N_\psi}
-\quad\text{(SPD fermion matrix)}
-\\[0.3em]
 {\color{#c4782e}{\psi}}
 &\;:\;
-L\times L\times N_\tau\times N_\sigma\times N_\alpha
-\;\to\;
-{\color{#c4782e}{\mathbb{C}}}
+{\color{#c4782e}{\mathbb{C}}}^{L\times L\times N_\tau\times 4}
 \\[0.5em]
+A({\color{#3d6aad}{\phi}})
+&\;:\;
+{\color{#c4782e}{\mathbb{C}}}^{L^2N_\tau N_\sigma N_\alpha}
+\;\to\;
+{\color{#c4782e}{\mathbb{C}}}^{L^2N_\tau N_\sigma N_\alpha}
+\quad\text{(SPD matrix)}
+\\[0.3em]
 {\color{#2a9a93}{V}}({\color{#3d6aad}{\phi}},{\color{#c4782e}{\psi}})
 &=
 {\color{#2a9a93}{V_{\mathrm{b}}}}({\color{#3d6aad}{\phi}})
@@ -203,43 +205,38 @@ p({\color{#3d6aad}{\phi}},{\color{#c4782e}{\psi}})
 e^{-{\color{#2a9a93}{V}}({\color{#3d6aad}{\phi}},{\color{#c4782e}{\psi}})}
 \end{aligned}
 $$
-:::
 
+:::
+- Compute $A({\color{#3d6aad}{\phi}})^{-1}{\color{#c4782e}{\psi}}$
+ with conjugate gradient
 - Gibbs: alternate exact ${\color{#c4782e}{\psi}}\mid{\color{#3d6aad}{\phi}}$ with MCMC on ${\color{#3d6aad}{\phi}}\mid{\color{#c4782e}{\psi}}$
-- Challenge: sample ${\color{#3d6aad}{\phi}}$ at fixed ${\color{#c4782e}{\psi}}$ ($d\sim 10^{6}$–$10^{7}$)
+- High dimensional: ($d\sim 10^{6}$–$10^{7}$)
 
-::: {.eq-compact}
-$$
-\nabla_{\phi}{\color{#2a9a93}{V}}({\color{#3d6aad}{\phi}},{\color{#c4782e}{\psi}})
-=
-A({\color{#3d6aad}{\phi}})^{-1}{\color{#c4782e}{\psi}}
-\quad\text{(use conjugate gradient)}
-$$
-:::
 :::
 ::::
 
 ## Idea 1: Avoid Metropolis-Hastings {data-edge="stats-physics"}
 
-Skip the Metropolis–Hastings correction. Discretization bias is **controlled** by tuning step size to target energy error variance, trading a little bias for much lower variance in high dimension.
 
 :::: {.columns}
 ::: {.column width="58%"}
 ![](media/hmc/stationary_distribution_step_size.gif){fig-alt="Stationary distribution of discretized Gaussian HMC as step size increases"}
 
-[As $\varepsilon$ grows, the leapfrog stationary drifts from the target Gaussian.]{.muted}
+[As $\varepsilon$ grows, the stationary distribution distorts.]{.muted}
 :::
 ::: {.column width="42%"}
+[$\mathbb{E}[f] \approx \hat{\mu}_f=\tfrac{1}{N}\sum_{i=1}^{N}f(x_i)$.]{.muted}
+
 ::: {.eq-compact}
 $$
 \begin{aligned}
 \mathrm{RMSE}
 &=
-\sqrt{\mathbb{E}\!\bigl[(\hat{\mu}_f-\mathbb{E}_\rho[f])^{2}\bigr]}
+\sqrt{\mathbb{E}\!\bigl[(\hat{\mu}_f-\mathbb{E}_p[f])^{2}\bigr]}
 \\[0.45em]
 \mathrm{RMSE}^{2}
 &=
-\underbrace{\bigl(\mathbb{E}[\hat{\mu}_f]-\mathbb{E}_\rho[f]\bigr)^{2}}_{\mathrm{Bias}^{2}}
+\underbrace{\bigl(\mathbb{E}[\hat{\mu}_f]-\mathbb{E}_p[f]\bigr)^{2}}_{\mathrm{Bias}^{2}}
 +
 \underbrace{\mathbb{E}\!\bigl[(\hat{\mu}_f-\mathbb{E}[\hat{\mu}_f])^{2}\bigr]}_{\mathrm{Var}}
 \end{aligned}
@@ -254,87 +251,62 @@ $$
 
 [Robnik, Cohn-Gordon, Seljak, ICML 2026.]{.muted}
 
-## Idea 2: isokinetic dynamics + Langevin {data-edge="stats-physics"}
-
-Target density ${\color{#2a9a93}{\pi(x)}} = \tfrac{1}{Z}\,e^{-{\color{#2a9a93}{V(x)}}}$:
+## Choosing $\varepsilon$ via $\mathrm{Var}(\Delta H)/d$ {data-edge="stats-physics"}
 
 :::: {.columns}
-::: {.column width="48%"}
-Continuous (MCLMC):
-
-$$
-\begin{aligned}
-dx &= u\,dt \\[0.35em]
-du &= -\tfrac{P(u)\nabla {\color{#2a9a93}{V}}(x)}{d-1}\,dt + \eta\,P(u)\,dW
-\end{aligned}
-$$
-
-[$u=p/\|p\|$,\; $P(u)=I-uu^\top$]{.muted}
-
-:::
-::: {.column width="52%"}
-Discrete update:
-
-$$
-\begin{aligned}
-x &\leftarrow x + \varepsilon\,u \\[0.45em]
-u &\leftarrow
-\frac{
-u+(\sinh\delta+(e\cdot u)(\cosh\delta-1))\,e
-}{
-\cosh\delta+(e\cdot u)\sinh\delta
-}
-\\[0.45em]
-u &\leftarrow
-\frac{u+\nu z}{\|u+\nu z\|}
-\end{aligned}
-$$
-
-[$\delta=\varepsilon\|\nabla V(x)\|/(d{-}1)$,\; $e=-\nabla V(x)/\|\nabla V(x)\|$]{.muted}
-
-[$z\sim\mathrm{N}(0,I)$,\; $\nu^{2}=\tfrac{1}{d}(e^{2\varepsilon/L}-1)$]{.muted}
-:::
-::::
-
-Stationary: $\rho(x,u)\propto e^{-{\color{#2a9a93}{V(x)}}}\,\delta(\|u\|^{2}{-}1)$
-[Tuckerman, *Statistical Mechanics*, 2010.]{.muted}
-
-[Robnik, Cohn-Gordon, Seljak, NeurIPS 2025.]{.muted}
-
-## MH for deterministic dynamics {data-edge="stats-physics"}
-
-For a deterministic reversible proposal $\dot{\boldsymbol{z}}=F(\boldsymbol{z})$, accept with $\min\!\bigl(1,\,e^{-W(\boldsymbol{z}',\boldsymbol{z})}\bigr)$:
+::: {.column width="42%"}
+Adapt $\varepsilon$ to target energy-error variance per dimension:
 
 ::: {.eq-hero}
 $$
-\underbrace{W(\boldsymbol{z}',\boldsymbol{z})}_{\text{Work}}
+\mathrm{EEVPD}
+\;=\;
+\frac{\mathrm{Var}(\Delta H)}{d}
+$$
+:::
+
+Estimate online by a cumulative average of one-step energy errors; vary $\varepsilon$ until the estimate hits a chosen target.
+
+For Gaussians, a function of $\mathrm{EEVPD}$ upper-bounds the Wasserstein distance to the target.
+
+[Robnik, Cohn-Gordon, Seljak, ICML 2026.]{.muted}
+:::
+::: {.column width="58%"}
+![](media/hmc/eevpd_adapt.gif){fig-alt="Step size and cumulative-average EEVPD adapting together toward a target"}
+:::
+::::
+
+## Idea 2: isokinetic dynamics + Langevin {.gauss-eq .iso-sde data-edge="stats-physics"}
+
+::: {.eq-hero .iso-sde-line}
+::: {.iso-piece}
+$$
+d\begin{pmatrix}q\\u\end{pmatrix}
 =
-\underbrace{-\log\frac{p(\boldsymbol{z}')}{p(\boldsymbol{z})}}_{\Delta H\text{ (Energy change)}}
-\underbrace{-\int_{0}^{T}\nabla\cdot F(\boldsymbol{z}(s))\,ds}_{Q\text{ (Heat)}}
+\begin{pmatrix}
+u \\[0.25em]
+-\dfrac{(I-uu^{\top})\nabla {\color{#2a9a93}{V}}(q)}{d-1}
+\end{pmatrix}dt
 $$
 :::
-
-::: {.fragment}
-**HMC:** $\nabla\cdot F(\boldsymbol{z})=0$ (Liouville) ⇒ $Q=0$, so
-
+::: {.iso-piece .fragment}
 $$
-W(\boldsymbol{z}',\boldsymbol{z})=\Delta H(\boldsymbol{z}',\boldsymbol{z})
-$$
-:::
-
-::: {.fragment}
-**MCLMC:** $Q$ from the sphere velocity update,
-
-$$
-W
-=
-\Delta V
-+
-(d-1)\log\!\bigl(\cosh\delta + e\cdot u\,\sinh\delta\bigr)
+\;+
+\begin{pmatrix}
+0 \\[0.25em]
+\eta\,(I-uu^{\top})\,dW
+\end{pmatrix},
 $$
 :::
+::: {.iso-piece}
+$$
+\qquad
+p(q,u)\propto e^{-{\color{#2a9a93}{V}}(q)}\,\delta(\|u\|^{2}{-}1)
+$$
+:::
+:::
 
-[Robnik, Cohn-Gordon, Seljak, NeurIPS 2025.]{.muted}
+![](media/hmc/isokinetic_trajectory.gif){fig-alt="Isokinetic orbit, the same orbit with velocity noise, and a square of points relaxing to the Gaussian" width="100%"}
 
 ## Hamiltonian → isokinetic {.iso-route-slide data-edge="stats-physics"}
 
@@ -343,68 +315,401 @@ $$
 **Hamiltonian** (log-kinetic)
 
 $$
-{\color{#3d6aad}{H(x,p)}}={\color{#2a9a93}{V(x)}}+(d{-}1)\log\|p\|
+{\color{#3d6aad}{H(q,\pi)}}={\color{#2a9a93}{V(q)}}+d\log\|\pi\|
 $$
 
 $$
-\begin{pmatrix}\dot x\\\dot p\end{pmatrix}
+\begin{pmatrix}\dot q\\\dot\pi\end{pmatrix}
 =
-F(x,p)
-=
-\begin{pmatrix}F_x(x,p)\\F_p(x,p)\end{pmatrix}
+F(q,\pi)
 =
 \begin{pmatrix}
-(d{-}1)\,p/\|p\|^{2}\\[0.1em]
--\nabla{\color{#2a9a93}{V(x)}}
+d\,\pi/\|\pi\|^{2}\\[0.05em]
+-\nabla{\color{#2a9a93}{V(q)}}
 \end{pmatrix}
 $$
 
 $$
-\rho(x,p)\propto e^{-{\color{#3d6aad}{H(x,p)}}},
-\;
-\pi(x)=\!\int\!\rho(x,p)\,dp\propto e^{-{\color{#2a9a93}{V(x)}}}
+p(q,\pi)\propto\delta\bigl({\color{#3d6aad}{H(q,\pi)}}{-}E\bigr)
+\qquad
+p(q)\propto e^{-{\color{#2a9a93}{V(q)}}}
 $$
 :::
 
 ::: {.iso-edge .iso-top}
-Sundman $S(F)=wF(x,p)$
-[$w=\|p\|/(d{-}1)$]{.muted}
-[preserves integral curves]{.muted}
+::: {.iso-arrow}
+::: {.iso-orbit}
+![](media/hmc/sundman_clocks.gif){fig-alt="Same orbit: Hamiltonian time t races the outer loops and slows at the crossing; rescaled time tau moves at constant speed"}
+:::
 :::
 
+$S(F)(q,\pi)=w(q,\pi)F(q,\pi)$
+[$w=\|\pi\|/d$ \
+same trajectories]{.muted}
+:::
+
+::: {.iso-rightcol}
 ::: {.iso-node .iso-resc}
 **Rescaled**
 
 $$
-\dot x=\frac{p}{\|p\|},
+\dot q=\pi/\|\pi\|,
 \quad
-\dot p=-\frac{\|p\|}{d{-}1}\nabla{\color{#2a9a93}{V(x)}}
+\dot \pi=-\tfrac{\|\pi\|}{d}\nabla{\color{#2a9a93}{V(q)}}
 $$
 :::
 
-::: {.iso-edge .iso-right}
-change of vars
-[$u=p/\|p\|$]{.muted}
+::: {.iso-edge .iso-down}
+$u=\pi/\|\pi\|$
 :::
 
 ::: {.iso-node .iso-iso}
 **Isokinetic**
 
 $$
-\dot x=u,
+\dot q=u,
 \quad
-\dot u=-\frac{(I-uu^\top)\nabla{\color{#2a9a93}{V(x)}}}{d{-}1}
+\dot u=-\tfrac{(I-uu^\top)\nabla{\color{#2a9a93}{V(q)}}}{d}
 $$
 
 $$
-\rho(x,u)\propto e^{-{\color{#2a9a93}{V(x)}}}\,\delta(\|u\|^{2}{-}1)
+p(q,u)\propto e^{-\tfrac{d{-}1}{d}{\color{#2a9a93}{V(q)}}}\,\delta(\|u\|^{2}{-}1)
+$$
+:::
+:::
+
+:::
+
+## MH for isokinetic dynamics {.mh-slide data-edge="stats-physics"}
+
+For a deterministic reversible proposal $\dot{\boldsymbol{z}}=F(\boldsymbol{z})$, accept with $\min\!\bigl(1,\,e^{-W(\boldsymbol{z}',\boldsymbol{z})}\bigr)$:
+
+::: {.eq-hero}
+$$
+\underbrace{
+-\log\frac{p(\boldsymbol{z}')\,p(\boldsymbol{z}\mid\boldsymbol{z}')}{p(\boldsymbol{z})\,p(\boldsymbol{z}'\mid\boldsymbol{z})}
+}_{W(\boldsymbol{z}',\boldsymbol{z})}
+=
+\underbrace{-\log\frac{p(\boldsymbol{z}')}{p(\boldsymbol{z})}}_{E}
++
+\underbrace{-\int_{0}^{T}\nabla\cdot F(\boldsymbol{z}(s))\,ds}_{Q}
 $$
 :::
 
-::: {.iso-note}
-Reweight (or absorb $w$ into $H$) for the new stationary.
+:::: {.columns}
+::: {.column width="48%"}
+**Standard HMC**
+
+[$p(q,\pi)\propto e^{-({\color{#2a9a93}{V(q)}}+K(\pi))}$]{.muted}
+
+::: {.eq-build}
+::: {.fragment .current-visible fragment-index="1"}
+::: {.hmc-derive}
+::: {.hmc-cell .lhs}
+$W =$
+:::
+::: {.hmc-cell}
+$E$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell}
+$Q$
 :::
 :::
+:::
+::: {.fragment .current-visible fragment-index="2"}
+::: {.hmc-derive}
+::: {.hmc-cell .lhs}
+$W =$
+:::
+::: {.hmc-cell}
+$E$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell}
+$Q$
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+$\Delta H$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell}
+$0$
+:::
+:::
+:::
+::: {.fragment fragment-index="3"}
+::: {.hmc-derive}
+::: {.hmc-cell .lhs}
+$W =$
+:::
+::: {.hmc-cell}
+$E$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell}
+$Q$
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+$\Delta H$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell}
+$0$
+:::
+::: {.hmc-cell .lhs}
+$=$
+:::
+::: {.hmc-cell .result-rest}
+$\Delta H$
+:::
+:::
+:::
+:::
+:::
+::: {.column width="52%"}
+::: {.fragment fragment-index="4"}
+**Isokinetic**
+
+[$p(q,u)\propto e^{-V(q)}\,\delta(\|u\|^{2}{-}1)$]{.muted}
+:::
+
+::: {.eq-build}
+::: {.fragment .current-visible fragment-index="4"}
+::: {.hmc-derive .iso-derive}
+::: {.hmc-cell .lhs}
+$W =$
+:::
+::: {.hmc-cell}
+$E$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell}
+$Q$
+:::
+:::
+:::
+::: {.fragment .current-visible fragment-index="5"}
+::: {.hmc-derive .iso-derive}
+::: {.hmc-cell .lhs}
+$W =$
+:::
+::: {.hmc-cell}
+$E$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell}
+$Q$
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+$\Delta V$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell .iso-q}
+$(d{-}1)\log\!\Bigl(\cosh\tfrac{\varepsilon\|\nabla V(q)\|}{d{-}1}-\tfrac{\nabla V(q)\cdot u}{\|\nabla V(q)\|}\sinh\tfrac{\varepsilon\|\nabla V(q)\|}{d{-}1}\Bigr)$
+:::
+:::
+:::
+::: {.fragment .current-visible fragment-index="6"}
+::: {.hmc-derive .iso-derive}
+::: {.hmc-cell .lhs}
+$W =$
+:::
+::: {.hmc-cell}
+$E$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell}
+$Q$
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+$\Delta V$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell .iso-q}
+$(d{-}1)\log\!\Bigl(\cosh\tfrac{\varepsilon\|\nabla V(q)\|}{d{-}1}-\tfrac{\nabla V(q)\cdot u}{\|\nabla V(q)\|}\sinh\tfrac{\varepsilon\|\nabla V(q)\|}{d{-}1}\Bigr)$
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+$\Delta V$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell}
+$\Delta K$
+:::
+:::
+:::
+::: {.fragment fragment-index="7"}
+::: {.hmc-derive .iso-derive}
+::: {.hmc-cell .lhs}
+$W =$
+:::
+::: {.hmc-cell}
+$E$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell}
+$Q$
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+$\Delta V$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell .iso-q}
+$(d{-}1)\log\!\Bigl(\cosh\tfrac{\varepsilon\|\nabla V(q)\|}{d{-}1}-\tfrac{\nabla V(q)\cdot u}{\|\nabla V(q)\|}\sinh\tfrac{\varepsilon\|\nabla V(q)\|}{d{-}1}\Bigr)$
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+[=]{.veq}
+:::
+::: {.hmc-cell .pad}
+&nbsp;
+:::
+::: {.hmc-cell}
+$\Delta V$
+:::
+::: {.hmc-cell}
+$+$
+:::
+::: {.hmc-cell}
+$\Delta K$
+:::
+::: {.hmc-cell .lhs}
+$=$
+:::
+::: {.hmc-cell .result-rest}
+$\Delta H$
+:::
+:::
+:::
+:::
+:::
+::::
+
+[Fang, Sanz-Serna, Skeel, J. Chem. Phys. 2014; derivation in the appendix. Isokinetic case: Robnik, Cohn-Gordon, Seljak, NeurIPS 2025.]{.muted}
 
 ## Results {.results-slide data-edge="stats-physics"}
 
@@ -413,73 +718,69 @@ From [*Cohn-Gordon, Pescia, Robnik, Hearth, Seljak, Lunts*, NeurIPS 2026](https:
 :::: {.columns}
 ::: {.column width="70%" .results-left}
 ::: {.results-figs}
-![](media/hmc/results/panel_longrun.png){.nostretch fig-alt="Fermion occupation and efficiency ratio uMCLMC over aHMC"}
-
 ![](media/hmc/results/efficiency_plot.png){.nostretch fig-alt="ESS per gradient vs lambda for uMCLMC, uLMC, aHMC"}
+
+![](media/hmc/results/bias_plot.png){.nostretch fig-alt="Clean-system bias for chi0: value, b_a, and b_epsilon vs lambda"}
 :::
 :::
 ::: {.column width="30%" .results-aside}
-**Future directions**
+**Plot labels**
 
-- parallel methods
-- allow the applications in condensed matter physics (variational Monte Carlo, dynamical mean field theory, sign problem)
+- uMCLMC: unadjusted isokinetic + Langevin
+- uLMC: unadjusted underdamped Langevin
+- aHMC: adjusted HMC
+
+**Bias diagnostics** ($N_s{=}100$)
+
+::: {.eq-compact}
+$$
+\begin{aligned}
+b_a
+&=
+\frac{|\hat\mu_f-\hat\mu_{f,\mathrm{HMC}}|}{\hat\sigma_f/\sqrt{N_s}}
+\\[0.35em]
+b_\varepsilon
+&=
+\frac{|\hat\mu_f(\varepsilon)-\hat\mu_f(\varepsilon/2)|}{\hat\sigma_f/\sqrt{N_s}}
+\end{aligned}
+$$
+:::
+
+[$b_a$: vs aHMC ground truth. $b_\varepsilon$: self-check, no ground truth.]{.muted}
 :::
 ::::
 
-## [Statistics]{.strand-s} + [Physics]{.strand-p} {data-edge="stats-physics"}
+## Counterdiabatic Hamiltonian Monte Carlo {data-edge="stats-physics"}
 
 ::: {.center-block}
 ::: {.research-triangle data-triangle="stats-physics"}
 :::
 :::
 
-## The hard case: multimodal targets {data-edge="stats-physics"}
-
-Standard HMC mixes poorly when $\pi$ has separated modes. Running example ($\alpha=0.2$):
-
-::: {.eq-compact}
-$$
-\pi(q)
-=
-\alpha\,\mathrm{N}(q;{-}1,\,0.2^{2})
-+
-(1-\alpha)\,\mathrm{N}(q;1,\,0.2^{2})
-$$
-:::
-
-:::: {.columns}
-::: {.column width="55%"}
-![](media/cdhmc/bimodal_target_uneven.png){.nostretch fig-alt="Uneven mixture alpha 0.2 of two Gaussians at plus/minus 1 with sigma 0.2" width="100%"}
-:::
-::: {.column width="45%"}
-Arises across fields:
-
-- **Chemistry** — metastable conformations
-- **Physics** — phase coexistence, glassy landscapes
-- **Statistics** — multimodal posteriors
-:::
-::::
-
 ## Staying in equilibrium {.compose-fit .equilibrium-slide data-edge="stats-physics"}
 
-Suppose we have a Hamiltonian system that depends on a time-varying $\lambda$:
+A Hamiltonian that depends on time-varying parameter $\lambda$:
 
 ::: {.eq-compact}
 $$
-H(q,p;\lambda)
+H(q,\pi;\lambda)
 =
-\tfrac12\big|p\big|^{2}+V(q;\lambda)
+\tfrac12\big|\pi\big|^{2}+V(q;\lambda)
 \qquad
-\rho_{H}\!\big(q(t),p(t);\lambda(t)\big)
+p_{H}\!\big(q(t),\pi(t);\lambda(t)\big)
 \propto
 \exp\!\Big(
-{-}H\big(q(t),p(t);\lambda(t)\big)
+{-}H\big(q(t),\pi(t);\lambda(t)\big)
 \Big)
 $$
 :::
 
-Let $\Phi_H^{t}$ be the Hamiltonian flow of $H(q,p;\lambda)$, so $z(t)=\Phi_H^{t}(z_0)$.
-If $z\sim\rho_H(\,\cdot\,;\lambda(0))$, we'd like $\Phi_H^{t}(z)\sim\rho_H(\,\cdot\,;\lambda(t))$ — but it isn't!
+Let $\Phi_H^{t}$ be the Hamiltonian flow of $H(q,\pi;\lambda)$, so $z(t)=\Phi_H^{t}(z_0)$.
+
+If $z\sim p_H(\,\cdot\,;\lambda(0))$, we'd like $\Phi_H^{t}(z)\sim p_H(\,\cdot\,;\lambda(t))$ — but it isn't!
+
+::: {.example-box}
+**Example** (moving mean)
 
 :::: {.columns}
 ::: {.column width="62%"}
@@ -488,76 +789,168 @@ If $z\sim\rho_H(\,\cdot\,;\lambda(0))$, we'd like $\Phi_H^{t}(z)\sim\rho_H(\,\cd
 :::
 :::
 ::: {.column width="38%"}
-$V(q;\lambda)=\tfrac12(q-\lambda)^{2}$, so
-$\pi(q;\lambda)=\mathrm{N}(q;\lambda,1)$.
+$V(q;\lambda)=\tfrac12(q-\lambda)^{2}$, and $\lambda(t)=t$, so
+$p(q;\lambda(t))=\mathrm{N}(q;t,1)$.
+
+$q\sim\mathrm{N}(0,1)$, but
+$\Phi_H^{t}(q)$ is not distributed as $q\sim\mathrm{N}(1,1)$
 :::
 ::::
-
-## Counterdiabatic HMC {.compose-fit data-edge="stats-physics"}
-
-Add a new term ${\color{#c4782e}{A(q,p;\lambda)}}$ to obtain $H_c(q,p;\lambda)=H(q,p;\lambda)+\dot\lambda\,{\color{#c4782e}{A(q,p;\lambda)}}$.
-
-::: {.eq-compact}
-$$
-H_c(q,p;\lambda)=H(q,p;\lambda)+\dot\lambda\,{\color{#c4782e}{A(q,p;\lambda)}},
-\qquad
-\{X,Y\}=\nabla_q X\cdot\nabla_p Y-\nabla_p X\cdot\nabla_q Y
-$$
 :::
 
-Exact ${\color{#c4782e}{A(q,p;\lambda)}}$ solves $\{{\color{#c4782e}{A}},H\}=\partial_\lambda H-\mathbb{E}[\partial_\lambda H]$.
+## A counterdiabatic term {.compose-fit .cdhmc-slide data-edge="stats-physics"}
 
-**Example** (moving mean):
-$H(q,p;\lambda)=\tfrac12 p^{2}+\tfrac12(q-\lambda)^{2}$,
-has solution: ${\color{#c4782e}{A(q,p)}}=p$.
+Add a new term ${\color{#c4782e}{A(q,\pi;\lambda)}}$ to obtain
+$H_c(q,\pi;\lambda)=H(q,\pi;\lambda)+\dot\lambda\,{\color{#c4782e}{A(q,\pi;\lambda)}}$.
+
+Exact ${\color{#c4782e}{A}}$ solves
+$\{{\color{#c4782e}{A}},H\}=\partial_\lambda H-\mathbb{E}[\partial_\lambda H]$.
+
+[$\{X,Y\}=\nabla_q X\cdot\nabla_\pi Y-\nabla_\pi X\cdot\nabla_q Y$.]{.muted}
+
+::: {.example-box}
+**Example** (moving mean)
+
+$H(q,\pi;\lambda)=\tfrac12\pi^{2}+\tfrac12(q-\lambda)^{2}$, with
+${\color{#c4782e}{A(q,\pi)}}=\pi$.
 
 :::: {.columns}
-::: {.column width="62%"}
+::: {.column width="58%"}
 ::: {.fig-compact}
 ![](media/cdhmc/moving_mean.gif){fig-alt="Naive vs counterdiabatic HMC on a moving-mean Gaussian"}
 :::
 :::
-::: {.column width="38%"}
-Simpler $\Phi_H^{t}$ lags, but $\Phi_{H_c}^{t}$ tracks $\rho_H(q,p;\lambda(t))$.
+::: {.column width="42%"}
+If $q\sim\mathrm{N}(\lambda(0),1)$ then
+$\Phi_{H_c}^{t}(q) \sim\mathrm{N}(\lambda(t),1)$
+
+[Cohn-Gordon & Sels, NeurIPS Workshop 2025.]{.muted}
+:::
+::::
+:::
+
+## Learning $A$ {.compose-fit data-edge="stats-physics"}
+
+Parametrize $A(p,q)$ by neural net with parameters $\theta$. Loss function:
+
+::: {.eq-compact}
+$$
+L(\theta)
+=
+\mathbb{E}_{(q,\pi)\sim p_H}
+\Big(
+\{A_\theta,H(\,\cdot\,;\lambda)\}(q,\pi)
+-
+\partial_\lambda V(q;\lambda)
+\Big)^{2}
+$$
+:::
+
+Monte Carlo estimate of expectation from samples $\{q_i,\pi_i\}$:
+
+::: {.eq-compact}
+$$
+\hat L(\theta)
+=
+\sum_i 
+\Big(
+\{A_\theta,H(\,\cdot\,;\lambda)\}(q_i,\pi_i)
+-
+\partial_\lambda V(q_i;\lambda)
+\Big)^{2}
+$$
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.fig-compact}
+![](media/cdhmc/naive_vs_chmc.gif){fig-alt="Naive HMC proposal lags; CHMC proposal tracks the mixture path" width="100%"}
+:::
+:::
+::: {.column width="42%"}
+Multimodal target: learned $A_\theta$ opens both wells.
+
 
 [Cohn-Gordon & Sels, NeurIPS Workshop 2025.]{.muted}
 :::
 ::::
 
-## Geometric digression {.compose-fit data-edge="stats-physics"}
+## Geometric digression {.compose-fit .fiber-slide data-edge="stats-physics"}
 
 :::: {.columns}
-::: {.column width="52%"}
+::: {.column width="55%" .fiber-fig}
 ::: {.fig-compact}
-![](media/cdhmc/fiber_bundle.png){fig-alt="Fiber bundle with base lambda and phase-space fibers, connection A lifting a path"}
+![](media/cdhmc/fiber_bundle.png){.nostretch fig-alt="Fiber bundle with base lambda and phase-space fibers, connection A lifting a path"}
 :::
 :::
-::: {.column width="48%"}
+::: {.column width="45%" .fiber-copy}
 - **Base:** parameter space of $\lambda$
-- **Fiber** over $\lambda$: phase space $(q,p)$
+- **Fiber** over $\lambda$: phase space $(q,\pi)$
 - **Symplectic Group** acts on the fiber
 
-$A(q,p;\lambda)$ is the connection on the fiber bundle.
+$A(q,\pi;\lambda)$ is the connection on the fiber bundle.
 
 [Sels & Polkovnikov, PNAS, 2017.]{.muted}
 
 :::
 ::::
 
-## Sequential Monte Carlo (SMC) {.compose-fit data-edge="stats-physics"}
+## Sequential Monte Carlo (SMC) {.compose-fit .smc-slide data-edge="stats-physics"}
 
-Suppose we have unnormalized densities ${\color{#2a9a93}{\pi_k}}$, with $Z_k=\int\pi_k(x)\,dx$.
-
+Unnormalized densities ${\color{#2a9a93}{\gamma_k}}$, with $Z_k=\int\gamma_k(x)\,dx$ and $p_k=\gamma_k/Z_k$.
 
 :::: {.columns}
-::: {.column width="42%"}
-![](media/cdhmc/smc_path_ridge.png){fig-alt="Ridge plot of an annealing path of distributions" width="100%"}
+::: {.column width="46%"}
+::: {.smc-algo}
+<svg viewBox="0 0 420 210" role="img" aria-label="SMC path: distributions as dots, forward kernels K on top, backward kernels L below">
+  <defs>
+    <marker id="smc-k-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 Z" fill="#3d6aad"/>
+    </marker>
+    <marker id="smc-l-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 Z" fill="#3d6aad"/>
+    </marker>
+  </defs>
+  <rect x="8" y="8" width="404" height="194" rx="16" fill="#2a9a93" fill-opacity="0.05" stroke="#2a9a93" stroke-opacity="0.18" stroke-width="1.5"/>
+  <line x1="48" y1="105" x2="372" y2="105" stroke="#c9c4b8" stroke-width="2" stroke-linecap="round"/>
+  <!-- K arcs (forward, top) -->
+  <path d="M 56 92 C 78 48, 114 48, 136 92" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#smc-k-arrow)"/>
+  <text x="96" y="42" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3d6aad">K<tspan baseline-shift="sub" font-size="11">1</tspan></text>
+  <path d="M 160 92 C 182 48, 218 48, 240 92" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#smc-k-arrow)"/>
+  <text x="200" y="42" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3d6aad">K<tspan baseline-shift="sub" font-size="11">2</tspan></text>
+  <text x="278" y="62" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#3d6aad">⋯</text>
+  <path d="M 292 92 C 314 48, 350 48, 372 92" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#smc-k-arrow)"/>
+  <text x="332" y="42" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3d6aad">K<tspan baseline-shift="sub" font-size="11">L</tspan></text>
+  <!-- nodes -->
+  <circle cx="48" cy="105" r="14" fill="#2a9a93" fill-opacity="0.18"/>
+  <circle cx="48" cy="105" r="9" fill="#2a9a93" stroke="#fff" stroke-width="2.5"/>
+  <text x="48" y="138" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2a9a93">γ<tspan baseline-shift="sub" font-size="11">0</tspan></text>
+  <circle cx="152" cy="105" r="14" fill="#2a9a93" fill-opacity="0.18"/>
+  <circle cx="152" cy="105" r="9" fill="#2a9a93" stroke="#fff" stroke-width="2.5"/>
+  <text x="152" y="138" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2a9a93">γ<tspan baseline-shift="sub" font-size="11">1</tspan></text>
+  <circle cx="256" cy="105" r="14" fill="#2a9a93" fill-opacity="0.18"/>
+  <circle cx="256" cy="105" r="9" fill="#2a9a93" stroke="#fff" stroke-width="2.5"/>
+  <text x="256" y="138" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2a9a93">γ<tspan baseline-shift="sub" font-size="11">2</tspan></text>
+  <text x="304" y="110" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#2a9a93">⋯</text>
+  <circle cx="372" cy="105" r="14" fill="#2a9a93" fill-opacity="0.18"/>
+  <circle cx="372" cy="105" r="9" fill="#2a9a93" stroke="#fff" stroke-width="2.5"/>
+  <text x="372" y="138" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2a9a93">γ<tspan baseline-shift="sub" font-size="11">L</tspan></text>
+  <!-- L arcs (backward, bottom) -->
+  <path d="M 144 118 C 122 168, 86 168, 64 118" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#smc-l-arrow)"/>
+  <text x="104" y="188" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3d6aad">L<tspan baseline-shift="sub" font-size="11">0</tspan></text>
+  <path d="M 248 118 C 226 168, 190 168, 168 118" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#smc-l-arrow)"/>
+  <text x="208" y="188" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3d6aad">L<tspan baseline-shift="sub" font-size="11">1</tspan></text>
+  <text x="278" y="168" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#3d6aad">⋯</text>
+  <path d="M 364 118 C 342 168, 306 168, 284 118" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#smc-l-arrow)"/>
+  <text x="324" y="188" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3d6aad">L<tspan baseline-shift="sub" font-size="11">L−1</tspan></text>
+</svg>
 :::
-::: {.column width="58%"}
+:::
+::: {.column width="54%"}
 ::: {.smc-pseudo}
-[input]{.tag-path} path ${\color{#2a9a93}{\{\pi_k\}_{k=0}^{L}}}$, kernels ${\color{#3d6aad}{\{K_k\}}}$, backward ${\color{#3d6aad}{\{L_k\}}}$, $N$ particles
+[input]{.tag-path} ${\color{#2a9a93}{\{\gamma_k\}}}$, ${\color{#3d6aad}{\{K_k\}}}$, ${\color{#3d6aad}{\{L_k\}}}$, $N$
 
-[init]{.tag-path} **for** $i=1,\ldots,N$:\quad $x_i\sim{\color{#2a9a93}{\pi_0}}/Z_0$,\quad $w_i\leftarrow 1/N$
+[init]{.tag-path} **for** $i=1,\ldots,N$:\ $x_i\sim{\color{#2a9a93}{p_0}}$,\ $w_i\leftarrow 1/N$
 
 **for** $k=1,\ldots,L$:
 
@@ -565,13 +958,13 @@ Suppose we have unnormalized densities ${\color{#2a9a93}{\pi_k}}$, with $Z_k=\in
 
 &nbsp;&nbsp;&nbsp;&nbsp;[propose]{.tag-kern} $x_i'\leftarrow {\color{#3d6aad}{K_k}}(\,\cdot\mid x_i)$
 
-&nbsp;&nbsp;&nbsp;&nbsp;[weight]{.tag-wt} ${\color{#c4782e}{w_i\leftarrow w_i\,\dfrac{\pi_k(x_i')\,L_{k-1}(x_i\mid x_i')}{\pi_{k-1}(x_i)\,K_k(x_i'\mid x_i)}}}$
+&nbsp;&nbsp;&nbsp;&nbsp;[weight]{.tag-wt} ${\color{#c4782e}{w_i\leftarrow w_i\,\dfrac{\gamma_k(x_i')\,L_{k-1}(x_i\mid x_i')}{\gamma_{k-1}(x_i)\,K_k(x_i'\mid x_i)}}}$
 
 &nbsp;&nbsp;&nbsp;&nbsp;$x_i\leftarrow x_i'$
 
-&nbsp;&nbsp;normalize $\{w_i\}$; optionally resample
+&nbsp;&nbsp;normalize; optionally resample
 
-[return]{.tag-path} $\{(x_i,w_i)\}_{i=1}^{N}$ $\approx{\color{#2a9a93}{\pi_L}}/Z_L$
+[return]{.tag-path} $\{(x_i,w_i)\}\approx{\color{#2a9a93}{p_L}}$
 :::
 :::
 ::::
@@ -582,9 +975,9 @@ Suppose we have unnormalized densities ${\color{#2a9a93}{\pi_k}}$, with $Z_k=\in
 :::: {.columns}
 ::: {.column width="52%"}
 ::: {.smc-pseudo}
-[input]{.tag-path} ${\color{#2a9a93}{\{\pi_k\}}}$, ${\color{#3d6aad}{\{K_k\}}}$, ${\color{#3d6aad}{\{L_k\}}}$, $N$
+[input]{.tag-path} ${\color{#2a9a93}{\{\gamma_k\}}}$, ${\color{#3d6aad}{\{K_k\}}}$, ${\color{#3d6aad}{\{L_k\}}}$, $N$
 
-[init]{.tag-path} **for** $i=1,\ldots,N$:\ $z_i\sim{\color{#2a9a93}{\pi_0}}/Z_0$,\ $w_i\leftarrow 1/N$
+[init]{.tag-path} **for** $i=1,\ldots,N$:\ $z_i\sim{\color{#2a9a93}{p_0}}$,\ $w_i\leftarrow 1/N$
 
 **for** $k=1,\ldots,L$:
 
@@ -592,7 +985,7 @@ Suppose we have unnormalized densities ${\color{#2a9a93}{\pi_k}}$, with $Z_k=\in
 
 &nbsp;&nbsp;&nbsp;&nbsp;[propose]{.tag-kern} $z_i'\leftarrow {\color{#3d6aad}{K_k}}(\,\cdot\mid z_i)$
 
-&nbsp;&nbsp;&nbsp;&nbsp;[weight]{.tag-wt} ${\color{#c4782e}{w_i\leftarrow w_i\,\dfrac{\pi_k(z_i')\,L_{k-1}(z_i\mid z_i')}{\pi_{k-1}(z_i)\,K_k(z_i'\mid z_i)}}}$
+&nbsp;&nbsp;&nbsp;&nbsp;[weight]{.tag-wt} ${\color{#c4782e}{w_i\leftarrow w_i\,\dfrac{\gamma_k(z_i')\,L_{k-1}(z_i\mid z_i')}{\gamma_{k-1}(z_i)\,K_k(z_i'\mid z_i)}}}$
 
 &nbsp;&nbsp;&nbsp;&nbsp;$z_i\leftarrow z_i'$
 
@@ -603,7 +996,7 @@ Suppose we have unnormalized densities ${\color{#2a9a93}{\pi_k}}$, with $Z_k=\in
 :::
 ::: {.column width="48%"}
 ::: {.smc-choice}
-[path]{.tag-path} ${\color{#2a9a93}{\pi_k\propto e^{-H(\,\cdot\,;\lambda_k)}}}$
+[path]{.tag-path} ${\color{#2a9a93}{\gamma_k\propto e^{-H(\,\cdot\,;\lambda_k)}}}$
 
 [K]{.tag-kern} ${\color{#3d6aad}{K_k}}(z'\mid z)=\delta\!\big(z'-\Phi_{H_c}^{\Delta t}(z)\big)$,\ 
 
@@ -618,43 +1011,7 @@ Suppose we have unnormalized densities ${\color{#2a9a93}{\pi_k}}$, with $Z_k=\in
 :::
 ::::
 
-## Learning the connection {.compose-fit data-edge="stats-physics"}
-
-Parametrize $A$ by neural net with parameters $\theta$ 
-
-Minimize:
-
-::: {.eq-compact}
-$$
-L(\theta)
-=
-\sum_i w_i
-\Big(
-\{A_\theta,H(\,\cdot\,;\lambda)\}(q_i,p_i)
--
-\partial_\lambda V(q_i;\lambda)
-\Big)^{2}
-$$
-:::
-
-:::: {.columns}
-::: {.column width="58%"}
-::: {.fig-compact}
-![](media/cdhmc/cd_mixture.gif){fig-alt="Learned counterdiabatic drive tracks a Gaussian mixture"}
-
-![](media/cdhmc/naive_vs_chmc.gif){fig-alt="Naive HMC proposal lags; CHMC proposal tracks the mixture path" width="100%"}
-:::
-:::
-::: {.column width="42%"}
-Multimodal target: learned $A_\theta$ opens both wells.
-
-Same ingredients as HMC: $\nabla\log\pi(q)$ only.
-
-[Cohn-Gordon & Sels, NeurIPS Workshop 2025.]{.muted}
-:::
-::::
-
-## [Statistics]{.strand-s} + [Physics]{.strand-p} {data-edge="stats-physics"}
+## Inferring critical exponents {data-edge="stats-physics"}
 
 ::: {.center-block}
 ::: {.research-triangle data-triangle="stats-physics"}
@@ -746,6 +1103,37 @@ Perform optimal experiment design to choose next MCMC simulations.
 [Building on Harada, Phys. Rev. E, 2011.]{.muted}
 :::
 ::::
+
+## Thanks {data-edge="all"}
+
+::: {.thanks-grid}
+::: {.thanks-person}
+![](media/thanks/peter-lunts.jpg){fig-alt="Peter Lunts"}
+[Peter Lunts]{.name}
+:::
+::: {.thanks-person}
+![](media/thanks/jakob-robnik.jpg){fig-alt="Jakob Robnik"}
+[Jakob Robnik]{.name}
+:::
+::: {.thanks-person}
+![](media/thanks/uros-seljak.jpg){fig-alt="Uroš Seljak"}
+[Uroš Seljak]{.name}
+:::
+::: {.thanks-person}
+![](media/thanks/dries-sels.jpg){fig-alt="Dries Sels"}
+[Dries Sels]{.name}
+:::
+::: {.thanks-person}
+![](media/thanks/gabriel-pescia.jpg){fig-alt="Gabriel Pescia"}
+[Gabriel Pescia]{.name}
+:::
+::: {.thanks-person}
+![](media/thanks/michael-lindsey.jpg){fig-alt="Michael Lindsey"}
+[Michael Lindsey]{.name}
+:::
+:::
+
+# Appendix {.appendix}
 
 ## [Statistics]{.strand-s} + [Functional Programming]{.strand-f} {data-edge="stats-fp"}
 
@@ -932,8 +1320,6 @@ inference = particleFilter posterior
 
 - simplifies and unifies algorithms (what is a particle filter, filtering vs. smoothing)
 - extensibility
-
-# Appendix {.appendix}
 
 ## [Functional Programming]{.strand-f} + [Physics]{.strand-p} {data-edge="fp-physics"}
 
@@ -1130,11 +1516,11 @@ $$
 :::
 ::::
 
-## References {.refs-slide data-edge="off"}
+## Appendix: References {.refs-slide data-edge="off"}
 
 **Selected papers**
 
-- Robnik, Cohn-Gordon, Seljak — Metropolis-adjusted microcanonical HMC. NeurIPS, 2025.
+- Robnik, Cohn-Gordon, Seljak — Metropolis-adjusted isokinetic HMC (MCLMC). NeurIPS, 2025.
 - Robnik, Cohn-Gordon, Seljak — Black-box unadjusted HMC. ICML, 2026.
 - Cohn-Gordon, Pescia, Robnik, Hearth, Seljak, Lunts — Fast QMC without Metropolis. NeurIPS, 2026.
 - Cohn-Gordon & Sels — Counterdiabatic HMC. NeurIPS Workshop, 2025.
@@ -1142,40 +1528,74 @@ $$
 
 **Background**
 
+- Fang, Sanz-Serna, Skeel — Compressible generalized hybrid Monte Carlo. J. Chem. Phys., 2014.
 - Duane et al. — Hybrid Monte Carlo. Phys. Lett. B, 1987.
 - Crooks — Nonequilibrium fluctuation theorem. Phys. Rev. E, 1999.
 - Harada — Bayesian scaling analysis. Phys. Rev. E, 2011.
 - Ścibior et al. — Functional programming for Bayesian inference. ICFP, 2018.
 - Bernardy & Jansson — Domain-specific tensor languages. JFP, 2025.
 
-## Thanks {data-edge="all"}
+## Appendix: Fermionic observable {data-edge="off"}
 
-::: {.thanks-grid}
-::: {.thanks-person}
-![](media/thanks/peter-lunts.jpg){fig-alt="Peter Lunts"}
-[Peter Lunts]{.name}
+From [*Cohn-Gordon, Pescia, Robnik, Hearth, Seljak, Lunts*, NeurIPS 2026](https://arxiv.org/html/2611.10187v1):
+
+![](media/hmc/results/panel_longrun_full.png){.nostretch fig-alt="Fermion occupation n(k), efficiency ratio, and bias maps b_a and b_epsilon" width="100%"}
+
+[$n(\mathbf{k})$ at $L{=}64$, $N_\tau{=}40$, $\lambda{=}2.65$; unadjusted isokinetic (uMCLMC) / aHMC efficiency ratio; asymptotic bias $b_a$ and $b_\varepsilon$.]{.muted}
+
+## Appendix: Disordered system {data-edge="off"}
+
+From [*Cohn-Gordon, Pescia, Robnik, Hearth, Seljak, Lunts*, NeurIPS 2026](https://arxiv.org/html/2611.10187v1):
+
+![](media/hmc/results/disorder.png){.nostretch fig-alt="Disordered-system bias and ESS vs lambda for uMCLMC, uLMC, aHMC" width="100%"}
+
+[Disordered couplings: bias $b_a$, $b_\varepsilon$, and ESS per gradient vs $\lambda$.]{.muted}
+
+## Appendix: Isokinetic dynamics + Langevin {data-edge="off"}
+
+Target density ${\color{#2a9a93}{p(q)}} = \tfrac{1}{Z}\,e^{-{\color{#2a9a93}{V(q)}}}$:
+
+:::: {.columns}
+::: {.column width="48%"}
+Continuous (isokinetic):
+
+$$
+\begin{aligned}
+dq &= u\,dt \\[0.35em]
+du &= -\tfrac{P(u)\nabla {\color{#2a9a93}{V}}(q)}{d-1}\,dt + \eta\,P(u)\,dW
+\end{aligned}
+$$
+
+[$u=\pi/\|\pi\|$,\; $P(u)=I-uu^\top$]{.muted}
+
 :::
-::: {.thanks-person}
-![](media/thanks/jakob-robnik.jpg){fig-alt="Jakob Robnik"}
-[Jakob Robnik]{.name}
+::: {.column width="52%"}
+Discrete update:
+
+$$
+\begin{aligned}
+q &\leftarrow q + \varepsilon\,u \\[0.45em]
+u &\leftarrow
+\frac{
+u+(\sinh\theta+(\hat{f}\cdot u)(\cosh\theta-1))\,\hat{f}
+}{
+\cosh\theta+(\hat{f}\cdot u)\sinh\theta
+}
+\\[0.45em]
+u &\leftarrow
+\frac{u+\nu z}{\|u+\nu z\|}
+\end{aligned}
+$$
+
+[$\theta=\varepsilon\|\nabla V(q)\|/(d{-}1)$,\; $\hat{f}=-\nabla V(q)/\|\nabla V(q)\|$]{.muted}
+
+[$z\sim\mathrm{N}(0,I)$,\; $\nu^{2}=\tfrac{1}{d}(e^{2\varepsilon/L}-1)$]{.muted}
 :::
-::: {.thanks-person}
-![](media/thanks/uros-seljak.jpg){fig-alt="Uroš Seljak"}
-[Uroš Seljak]{.name}
-:::
-::: {.thanks-person}
-![](media/thanks/dries-sels.jpg){fig-alt="Dries Sels"}
-[Dries Sels]{.name}
-:::
-::: {.thanks-person}
-![](media/thanks/gabriel-pescia.jpg){fig-alt="Gabriel Pescia"}
-[Gabriel Pescia]{.name}
-:::
-::: {.thanks-person}
-![](media/thanks/michael-lindsey.jpg){fig-alt="Michael Lindsey"}
-[Michael Lindsey]{.name}
-:::
-:::
+::::
+
+Stationary: $p(q,u)\propto e^{-{\color{#2a9a93}{V(q)}}}\,\delta(\|u\|^{2}{-}1)$
+
+[Robnik, Cohn-Gordon, Seljak, NeurIPS 2025.]{.muted}
 
 ## Appendix: Hamiltonian Monte Carlo {data-edge="off"}
 
@@ -1184,21 +1604,21 @@ $$
 Density:
 
 $$
-{\color{#2a9a93}{\pi(q)}} = \frac{1}{Z}\,e^{-{\color{#2a9a93}{U(q)}}}
+{\color{#2a9a93}{p(q)}} = \frac{1}{Z}\,e^{-{\color{#2a9a93}{V(q)}}}
 $$
 
 Hamiltonian:
 
 $$
-{\color{#3d6aad}{H(q,p)}} = {\color{#2a9a93}{U(q)}} + \tfrac{1}{2}\,p^\top M^{-1}p
+{\color{#3d6aad}{H(q,\pi)}} = {\color{#2a9a93}{V(q)}} + \tfrac{1}{2}\,\pi^\top M^{-1}\pi
 $$
 
 $$
 \begin{aligned}
-p_{\mathrm{HMC}}(q,p)
-&\propto e^{-{\color{#3d6aad}{H(q,p)}}} \\
-\int p_{\mathrm{HMC}}(q,p)\,dp
-&= {\color{#2a9a93}{\pi(q)}}
+p(q,\pi)
+&\propto e^{-{\color{#3d6aad}{H(q,\pi)}}} \\
+\int p(q,\pi)\,d\pi
+&= {\color{#2a9a93}{p(q)}}
 \end{aligned}
 $$
 :::
@@ -1207,8 +1627,8 @@ Dynamics:
 
 $$
 \begin{aligned}
-\dot q &= \nabla_p {\color{#3d6aad}{H(q,p)}} = M^{-1}p \\
-\dot p &= -\nabla_q {\color{#3d6aad}{H(q,p)}} = -\nabla {\color{#2a9a93}{U}}(q)
+\dot q &= \nabla_\pi {\color{#3d6aad}{H(q,\pi)}} = M^{-1}\pi \\
+\dot \pi &= -\nabla_q {\color{#3d6aad}{H(q,\pi)}} = -\nabla {\color{#2a9a93}{V}}(q)
 \end{aligned}
 $$
 
@@ -1216,13 +1636,162 @@ Leapfrog:
 
 $$
 \begin{aligned}
-p &\leftarrow p - \tfrac{\varepsilon}{2}\nabla {\color{#2a9a93}{U}}(q) \\
-q &\leftarrow q + \varepsilon\, M^{-1}p \\
-p &\leftarrow p - \tfrac{\varepsilon}{2}\nabla {\color{#2a9a93}{U}}(q)
+\pi &\leftarrow \pi - \tfrac{\varepsilon}{2}\nabla {\color{#2a9a93}{V}}(q) \\
+q &\leftarrow q + \varepsilon\, M^{-1}\pi \\
+\pi &\leftarrow \pi - \tfrac{\varepsilon}{2}\nabla {\color{#2a9a93}{V}}(q)
 \end{aligned}
 $$
 :::
 ::::
+
+## Appendix: Moving-mean $A=\pi$ {.compose-fit data-edge="off"}
+
+Moving mean: $H(q,\pi;\lambda)=\tfrac12\pi^{2}+\tfrac12(q-\lambda)^{2}$.
+Exact $A$ solves $\{A,H\}=\partial_\lambda H-\mathbb{E}[\partial_\lambda H]$.
+
+::: {.eq-compact}
+$$
+\partial_\lambda H=-(q-\lambda),
+\qquad
+\mathbb{E}_{p_H}[\partial_\lambda H]=0
+\quad\Rightarrow\quad
+\partial_\lambda H-\mathbb{E}[\partial_\lambda H]=-(q-\lambda).
+$$
+:::
+
+Poisson bracket and gradients of $H$:
+
+::: {.eq-compact}
+$$
+\{A,H\}=\nabla_q A\cdot\nabla_\pi H-\nabla_\pi A\cdot\nabla_q H,
+\qquad
+\nabla_\pi H=\pi,
+\quad
+\nabla_q H=q-\lambda.
+$$
+:::
+
+Try $A(q,\pi)=\pi$ (independent of $q$): $\nabla_q A=0$, $\nabla_\pi A=1$, so
+
+::: {.eq-compact}
+$$
+\{A,H\}=-(q-\lambda).
+$$
+:::
+
+Matches the right-hand side, hence ${\color{#c4782e}{A=\pi}}$.
+
+[Cohn-Gordon & Sels, NeurIPS Workshop 2025.]{.muted}
+
+## Appendix: Where $W=E+Q$ comes from {.chmc-app data-edge="off"}
+
+Compressible HMC keeps reversibility and drops volume preservation. Accept $\Psi=\Phi_T$ of $\dot{\boldsymbol{z}}=F(\boldsymbol{z})$ with
+
+::: {.eq-compact}
+$$
+\min\Bigl(1,\ \frac{p(\boldsymbol{z}')}{p(\boldsymbol{z})}\,\bigl|\det D\Psi(\boldsymbol{z})\bigr|\Bigr).
+$$
+:::
+
+[Fang, Sanz-Serna & Skeel, *J. Chem. Phys.* **140**, 174108 (2014), [arXiv:1402.7107](https://arxiv.org/abs/1402.7107).]{.muted}
+
+**1. The Jacobian is the integrated divergence.** $J(t)=\det\partial_{\boldsymbol{z}}\Phi_t$, $J(0)=1$. Jacobi’s formula gives
+
+::: {.eq-compact}
+$$
+\frac{d}{dt}\log|J(t)|
+=
+\operatorname{tr}\!\bigl(DF(\boldsymbol{z}(t))\bigr)
+=
+\bigl(\nabla\cdot F\bigr)(\boldsymbol{z}(t)).
+$$
+:::
+
+[From $\tfrac{d}{dt}\det=\det\,\operatorname{tr}(A^{-1}\dot A)$ and $\partial_t\partial_{\boldsymbol{z}}\Phi_t=(DF\circ\Phi_t)\,\partial_{\boldsymbol{z}}\Phi_t$.]{.muted}
+
+**2. Integrate and match exponents.** Along $\boldsymbol{z}(s)=\Phi_s(\boldsymbol{z})$,
+
+::: {.eq-compact}
+$$
+\bigl|\det D\Psi(\boldsymbol{z})\bigr|
+=
+\exp\!\int_{0}^{T}\nabla\cdot F(\boldsymbol{z}(s))\,ds,
+\qquad
+e^{-W}
+=
+\frac{p(\boldsymbol{z}')}{p(\boldsymbol{z})}\,\bigl|\det D\Psi(\boldsymbol{z})\bigr|.
+$$
+:::
+
+The exponent is the formula on the isokinetic Metropolis–Hastings slide:
+
+::: {.eq-compact}
+$$
+W(\boldsymbol{z}',\boldsymbol{z})
+=
+\underbrace{-\log\frac{p(\boldsymbol{z}')}{p(\boldsymbol{z})}}_{E}
++
+\underbrace{-\int_{0}^{T}\nabla\cdot F(\boldsymbol{z}(s))\,ds}_{Q}.
+$$
+:::
+
+[Exact flow: $\nabla\cdot(p F)=0$ means $\tfrac{d}{dt}\log p=-\nabla\cdot F$, so $E+Q=0$. A numerical map leaves $W\neq 0$. If $\nabla\cdot F=0$, then $Q=0$ and $W=\Delta H$.]{.muted}
+
+## Appendix: Sundman rescales time {.sundman-app data-edge="off"}
+
+**1. $S(F)=wF$ is a change of clock.** Hamiltonian field in time $t$, with $K=(d{-}1)\log\|\pi\|$:
+
+::: {.eq-compact}
+$$
+\frac{d}{dt}
+\begin{pmatrix} q \\ \pi \end{pmatrix}
+=
+F
+=
+\begin{pmatrix}
+(d{-}1)\,\pi/\|\pi\|^{2} \\[0.15em]
+-\nabla {\color{#2a9a93}{V(q)}}
+\end{pmatrix},
+\qquad
+\frac{dt}{d\tau}=w=\frac{\|\pi\|}{d{-}1}
+\;\Rightarrow\;
+\frac{d}{d\tau}=w\frac{d}{dt}=S(F).
+$$
+:::
+
+[Same integral curve; only the speed changes. ${\color{#3d6aad}{H}}$ is conserved in either clock.]{.muted}
+
+**2. The second term is $\Delta K$ in that clock.** Isokinetic field $G$ ($||u||=1$), time $\tau$. On the sphere $\nabla\cdot G=u\cdot\nabla{\color{#2a9a93}{V(q)}}$, so
+
+::: {.eq-compact}
+$$
+Q
+=
+-\int_{0}^{T}\nabla\cdot G\,d\tau
+=
+-\int_{0}^{T} u\cdot\nabla{\color{#2a9a93}{V(q)}}\,d\tau.
+$$
+:::
+
+Change back to the Hamiltonian clock, $d\tau=(d{-}1)\,dt/\|\pi\|$. With $\dot\pi=-\nabla{\color{#2a9a93}{V(q)}}$,
+
+::: {.eq-compact}
+$$
+u\cdot\nabla{\color{#2a9a93}{V(q)}}\,d\tau
+=
+(d{-}1)\frac{\pi\cdot\nabla{\color{#2a9a93}{V(q)}}}{\|\pi\|^{2}}\,dt
+=
+-\,dK,
+\qquad
+Q
+=
+K\bigl(t(T)\bigr)-K\bigl(t(0)\bigr)
+=
+\Delta K.
+$$
+:::
+
+[$\|u\|=1$, so $K$ is not a coordinate of $(q,u)$: it is the log-kinetic energy of the preimage $\pi$, between the Hamiltonian-time endpoints of the rescaled interval. On the exact curve $\Delta K=-\Delta{\color{#2a9a93}{V}}$ and $W=0$; a numerical step gives $W=\Delta{\color{#2a9a93}{V}}+\Delta K=\Delta{\color{#3d6aad}{H}}$.]{.muted}
 
 ## Appendix: Tuning $L$ {data-edge="off"}
 
@@ -1246,15 +1815,15 @@ $$
 $$
 L
 \;\approx\;
-\langle\text{time between effective samples}\rangle
+0.4\,\langle\text{time between effective samples}\rangle
 \;=\;
-\varepsilon\,\frac{m}{m_{\mathrm{eff}}}
+0.4\,\varepsilon\,\frac{m}{m_{\mathrm{eff}}}
 $$
 :::
 
-[Estimate $m_{\mathrm{eff}}$ from a short run; optionally scale by a $O(1)$ constant calibrated on Gaussians.]{.muted}
+[Estimate $m_{\mathrm{eff}}$ from a short run. The factor $0.4$ keeps $L\approx 1$ on a Gaussian.]{.muted}
 
-## Appendix: Bosonic action and $A(\phi)$ {.compose-fit data-edge="off"}
+## Appendix: Bosonic action and $A(\phi)$ {.compose-fit .boson-app data-edge="off"}
 
 From [*Cohn-Gordon, Pescia, Robnik, Hearth, Seljak, Lunts*, NeurIPS 2026](https://arxiv.org/abs/2611.10187):
 
@@ -1300,4 +1869,39 @@ D(\phi)\,D(\phi)^{\dagger}
 $$
 :::
 
-[$D(\phi)$ is the fermion matrix of the physical lattice fermions.]{.muted}
+[Element-wise fermion matrix $D(\phi)$:]{.muted}
+
+::: {.eq-compact .d-matrix}
+$$
+\begin{aligned}
+&D(\phi)_{(i,j,\tau,\alpha,s),(i',j',\tau',\alpha',s')}
+\\
+&=
+\delta_{\alpha,\alpha'}\delta_{s,s'}
+\Big\{
+\delta_{i,i'}\delta_{j,j'}
+\Big[
+\tfrac{1}{2}\delta_{\tau+1,\tau'}(1-2\delta_{\tau,N_{\tau}-1})
+-
+\tfrac{1}{2}\delta_{\tau-1,\tau'}(1-2\delta_{\tau,0})
+-
+\delta_{\tau,\tau'}(\Delta\tau\,\mu_{\alpha})
+\Big]
+\\
+&\qquad
+-
+\delta_{\tau,\tau'}\,\Delta\tau\,t_{\alpha,(i,j),(i',j')}
+\Big\}
+\\
+&\qquad
++
+\delta_{i,i'}\delta_{j,j'}\delta_{\tau,\tau'}
+\,\Delta\tau\,g_{ij}\,
+e^{i Q_{\mathit{AF}}\cdot(i,j)}
+\sum_{k=1}^{3}
+\phi(\tau,i,j)_{k}\,
+\sigma^{(k)}_{s,s'}\,
+\sigma^{(1)}_{\alpha,\alpha'}.
+\end{aligned}
+$$
+:::

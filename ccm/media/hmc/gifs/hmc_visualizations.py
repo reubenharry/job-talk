@@ -102,7 +102,7 @@ def plot_comprehensive_hmc():
     
     ax1.plot(q0, p0, 'go', markersize=15, label='Initial point')
     ax1.set_xlabel('Position (q)', fontsize=12)
-    ax1.set_ylabel('Momentum (p)', fontsize=12)
+    ax1.set_ylabel('Momentum (π)', fontsize=12)
     ax1.set_title('Phase Space Trajectories', fontsize=14, fontweight='bold')
     ax1.legend(fontsize=10)
     ax1.grid(True, alpha=0.3)
@@ -119,7 +119,7 @@ def plot_comprehensive_hmc():
     ax2.plot(t_lf, H_lf, 'ro-', linewidth=3, markersize=8, label='Leapfrog')
     
     ax2.set_xlabel('Time', fontsize=12)
-    ax2.set_ylabel('Hamiltonian H(q,p)', fontsize=12)
+    ax2.set_ylabel('Hamiltonian H(q,π)', fontsize=12)
     ax2.set_title('Energy Conservation', fontsize=14, fontweight='bold')
     ax2.legend(fontsize=10)
     ax2.grid(True, alpha=0.3)
@@ -147,7 +147,7 @@ def plot_comprehensive_hmc():
     ax3.plot(Q_curr.flatten(), P_curr.flatten(), 'ro', markersize=4, alpha=0.7, label='After 30 steps')
     
     ax3.set_xlabel('Position (q)', fontsize=12)
-    ax3.set_ylabel('Momentum (p)', fontsize=12)
+    ax3.set_ylabel('Momentum (π)', fontsize=12)
     ax3.set_title('Measure Preservation', fontsize=14, fontweight='bold')
     ax3.legend(fontsize=10)
     ax3.grid(True, alpha=0.3)
@@ -179,7 +179,7 @@ def plot_comprehensive_hmc():
     contour = ax4.contour(Q, P, H, levels=levels, colors='gray', alpha=0.6, linewidths=1)
     
     ax4.set_xlabel('Position (q)', fontsize=12)
-    ax4.set_ylabel('Momentum (p)', fontsize=12)
+    ax4.set_ylabel('Momentum (π)', fontsize=12)
     ax4.set_title('Stationarity of Canonical Distribution', fontsize=14, fontweight='bold')
     ax4.legend(fontsize=10)
     ax4.grid(True, alpha=0.3)
@@ -197,7 +197,7 @@ def plot_comprehensive_hmc():
     contour = ax5.contour(Q, P, H, levels=levels, colors='gray', alpha=0.4, linewidths=1)
     
     ax5.set_xlabel('Position (q)', fontsize=12)
-    ax5.set_ylabel('Momentum (p)', fontsize=12)
+    ax5.set_ylabel('Momentum (π)', fontsize=12)
     ax5.set_title('2000 Samples from Canonical Distribution', fontsize=14, fontweight='bold')
     ax5.grid(True, alpha=0.3)
     ax5.set_aspect('equal')
@@ -235,7 +235,7 @@ def plot_comprehensive_hmc():
     ax6.plot(q_traj, p_traj, 'b-', linewidth=2, alpha=0.7, label='HMC trajectory')
     
     ax6.set_xlabel('Position (q)', fontsize=12)
-    ax6.set_ylabel('Momentum (p)', fontsize=12)
+    ax6.set_ylabel('Momentum (π)', fontsize=12)
     ax6.set_title('HMC with Momentum Randomization', fontsize=14, fontweight='bold')
     ax6.legend(fontsize=10)
     ax6.grid(True, alpha=0.3)
@@ -293,7 +293,7 @@ def plot_comprehensive_hmc():
                 bbox=dict(boxstyle='round,pad=0.3', facecolor='white', alpha=0.8))
     
     ax7.set_xlabel('Position (q)', fontsize=12)
-    ax7.set_ylabel('Momentum (p)', fontsize=12)
+    ax7.set_ylabel('Momentum (π)', fontsize=12)
     ax7.set_title('Initial Energy = Final Energy', fontsize=14, fontweight='bold')
     ax7.grid(True, alpha=0.3)
     ax7.set_aspect('equal')
@@ -341,7 +341,7 @@ def plot_comprehensive_hmc():
                 bbox=dict(boxstyle='round,pad=0.3', facecolor='white', alpha=0.8))
     
     ax8.set_xlabel('Position (q)', fontsize=12)
-    ax8.set_ylabel('Momentum (p)', fontsize=12)
+    ax8.set_ylabel('Momentum (π)', fontsize=12)
     ax8.set_title('Initial Volume = Final Volume', fontsize=14, fontweight='bold')
     ax8.grid(True, alpha=0.3)
     ax8.set_aspect('equal')
@@ -365,32 +365,44 @@ def underdamped_langevin_step(q, p, dt, m=1.0, k=1.0, gamma=0.6, T=1.0, rng=None
 
 
 def create_basic_trajectory_animation():
-    """Three panels: leapfrog trajectory, energy, and a square of points
-    thermalizing under underdamped Langevin with small steps.
+    """Three panels: leapfrog trajectory, Langevin trajectory with noise,
+    and a square of points thermalizing under underdamped Langevin.
     """
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(18, 5.4))
 
     m, k = 1.0, 1.0
     eps = 0.8
     n_frames = 48
-
-    # Single trajectory (panels 1–2) — leapfrog HMC
     q0, p0 = 2.0, 1.5
+
+    # Panel 1 — leapfrog HMC (deterministic)
     q_traj = [q0]
     p_traj = [p0]
-    energy_traj = [hamiltonian(q0, p0, m, k)]
     q, p = q0, p0
     for _ in range(n_frames - 1):
         q, p = leapfrog_step(q, p, eps, m, k)
         q_traj.append(q)
         p_traj.append(p)
-        energy_traj.append(hamiltonian(q, p, m, k))
     q_traj = np.asarray(q_traj)
     p_traj = np.asarray(p_traj)
-    energy_traj = np.asarray(energy_traj)
-    e_lo, e_hi = energy_traj.min() - 0.15, energy_traj.max() + 0.15
 
-    # Square of points under Langevin (panel 3)
+    # Panel 2 — single trajectory with Langevin noise
+    rng_traj = np.random.default_rng(3)
+    dt_lang = 0.12
+    gamma_traj = 0.35
+    q_lang = [q0]
+    p_lang = [p0]
+    q, p = q0, p0
+    for _ in range(n_frames - 1):
+        q, p = underdamped_langevin_step(
+            q, p, dt_lang, m=m, k=k, gamma=gamma_traj, T=1.0, rng=rng_traj
+        )
+        q_lang.append(q)
+        p_lang.append(p)
+    q_lang = np.asarray(q_lang)
+    p_lang = np.asarray(p_lang)
+
+    # Panel 3 — square of points under Langevin
     rng = np.random.default_rng(7)
     n_grid = 12
     q_grid = np.linspace(1.5, 2.5, n_grid)
@@ -418,33 +430,29 @@ def create_basic_trajectory_animation():
         ax2.clear()
         ax3.clear()
 
-        # Panel 1: single trajectory
+        # Panel 1: leapfrog trajectory
         ax1.contour(Q, P, H, levels=levels, colors="gray", alpha=0.55, linewidths=1)
         ax1.plot(q_traj[: frame + 1], p_traj[: frame + 1], "b-", linewidth=2, alpha=0.75)
         ax1.plot(q_traj[frame], p_traj[frame], "ro", markersize=10)
         ax1.set_xlim(-3, 3)
         ax1.set_ylim(-3, 3)
-        ax1.set_title(f"Trajectory — step {frame}")
+        ax1.set_title(f"Leapfrog — step {frame}")
         ax1.set_xlabel("Position (q)")
-        ax1.set_ylabel("Momentum (p)")
+        ax1.set_ylabel("Momentum (π)")
         ax1.grid(True, alpha=0.3)
         ax1.set_aspect("equal")
 
-        # Panel 2: energy
-        ax2.plot(
-            range(frame + 1),
-            energy_traj[: frame + 1],
-            "b-",
-            linewidth=2,
-            marker="o",
-            markersize=3.5,
-        )
-        ax2.set_xlim(0, n_frames - 1)
-        ax2.set_ylim(e_lo, e_hi)
-        ax2.set_xlabel("Step")
-        ax2.set_ylabel("Energy H(q,p)")
-        ax2.set_title("Energy conservation")
+        # Panel 2: Langevin trajectory with noise
+        ax2.contour(Q, P, H, levels=levels, colors="gray", alpha=0.55, linewidths=1)
+        ax2.plot(q_lang[: frame + 1], p_lang[: frame + 1], color="#c4782e", linewidth=2, alpha=0.8)
+        ax2.plot(q_lang[frame], p_lang[frame], "ro", markersize=10)
+        ax2.set_xlim(-3, 3)
+        ax2.set_ylim(-3, 3)
+        ax2.set_title(f"Langevin — step {frame}")
+        ax2.set_xlabel("Position (q)")
+        ax2.set_ylabel("Momentum (π)")
         ax2.grid(True, alpha=0.3)
+        ax2.set_aspect("equal")
 
         # Panel 3: square → stationary under Langevin
         ax3.contour(Q, P, H, levels=levels, colors="gray", alpha=0.4, linewidths=1)
@@ -470,7 +478,7 @@ def create_basic_trajectory_animation():
         ax3.set_ylim(-3, 3)
         ax3.set_title("Langevin → stationary")
         ax3.set_xlabel("Position (q)")
-        ax3.set_ylabel("Momentum (p)")
+        ax3.set_ylabel("Momentum (π)")
         ax3.legend(loc="upper right", fontsize=8, framealpha=0.9)
         ax3.grid(True, alpha=0.3)
         ax3.set_aspect("equal")
@@ -539,7 +547,7 @@ def create_measure_preservation_animation():
             ax.set_ylim(-3, 3)
             ax.set_title(title)
             ax.set_xlabel('Position (q)')
-            ax.set_ylabel('Momentum (p)')
+            ax.set_ylabel('Momentum (π)')
             ax.legend()
             ax.grid(True, alpha=0.3)
             ax.set_aspect('equal')
@@ -587,7 +595,7 @@ def create_stationary_distribution_animation():
         ax.set_ylim(-3, 3)
         ax.set_title(f'Canonical Distribution Evolution - Step {frame}')
         ax.set_xlabel('Position (q)')
-        ax.set_ylabel('Momentum (p)')
+        ax.set_ylabel('Momentum (π)')
         ax.legend()
         ax.grid(True, alpha=0.3)
         ax.set_aspect('equal')
@@ -698,7 +706,7 @@ def create_adaptive_step_size_animation():
         ax1.set_ylim(-3, 3)
         ax1.set_title(f'Trajectory (Step {frame})')
         ax1.set_xlabel('Position (q)')
-        ax1.set_ylabel('Momentum (p)')
+        ax1.set_ylabel('Momentum (π)')
         ax1.grid(True, alpha=0.3)
         ax1.set_aspect('equal')
         
@@ -1035,7 +1043,7 @@ def plot_shadow_hamiltonian():
     
     ax1.plot(q0, p0, 'go', markersize=12, label='Initial point')
     ax1.set_xlabel('Position (q)', fontsize=12)
-    ax1.set_ylabel('Momentum (p)', fontsize=12)
+    ax1.set_ylabel('Momentum (π)', fontsize=12)
     ax1.set_title('Leapfrog Follows Shadow Hamiltonian', fontsize=14, fontweight='bold')
     ax1.legend(fontsize=10)
     ax1.grid(True, alpha=0.3)
@@ -1194,7 +1202,7 @@ def create_momentum_refresh_animation():
         ax.set_ylim(-3, 3)
         ax.set_title(title, fontsize=14, fontweight='bold')
         ax.set_xlabel('Position (q)', fontsize=12)
-        ax.set_ylabel('Momentum (p)', fontsize=12)
+        ax.set_ylabel('Momentum (π)', fontsize=12)
         ax.legend(fontsize=10)
         ax.grid(True, alpha=0.3)
         ax.set_aspect('equal')
@@ -1315,7 +1323,7 @@ def create_langevin_dynamics_animation():
         ax.set_ylim(-3, 3)
         ax.set_title(f'Underdamped Langevin Dynamics - Step {frame}', fontsize=14, fontweight='bold')
         ax.set_xlabel('Position (q)', fontsize=12)
-        ax.set_ylabel('Momentum (p)', fontsize=12)
+        ax.set_ylabel('Momentum (π)', fontsize=12)
         ax.grid(True, alpha=0.3)
         ax.set_aspect('equal')
     
@@ -1506,7 +1514,7 @@ def create_hmc_metropolis_animation():
         ax.set_ylim(-3, 3)
         ax.set_title(title, fontsize=14, fontweight='bold')
         ax.set_xlabel('Position (q)', fontsize=12)
-        ax.set_ylabel('Momentum (p)', fontsize=12)
+        ax.set_ylabel('Momentum (π)', fontsize=12)
         ax.legend(fontsize=10)
         ax.grid(True, alpha=0.3)
         ax.set_aspect('equal')
@@ -1599,7 +1607,7 @@ def create_optimal_L_animation():
             ax1.plot(q_samples[:n_show], p_samples[:n_show], 'bo', markersize=3, alpha=0.8)
         
         ax1.set_xlabel('Position (q)', fontsize=12)
-        ax1.set_ylabel('Momentum (p)', fontsize=12)
+        ax1.set_ylabel('Momentum (π)', fontsize=12)
         ax1.set_title(f'HMC Chain at L = {L_test} (Step {frame})', fontsize=14, fontweight='bold')
         ax1.grid(True, alpha=0.3)
         ax1.set_aspect('equal')
@@ -1697,7 +1705,7 @@ def create_stationary_distribution_step_size_animation():
         ax1.contour(Q, P, target_density, levels=target_levels, colors='red', alpha=0.8, linewidths=1.5, linestyles='--')
         
         ax1.set_xlabel('Position (q)', fontsize=12)
-        ax1.set_ylabel('Momentum (p)', fontsize=12)
+        ax1.set_ylabel('Momentum (π)', fontsize=12)
         ax1.set_title(f'Stationary Distribution vs Target\nε = {eps:.2f}', fontsize=14, fontweight='bold')
         ax1.grid(True, alpha=0.3)
         ax1.set_aspect('equal')

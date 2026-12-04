@@ -111,6 +111,36 @@
   font-size: 0.62em;
 }
 
+.reveal .slides section.boson-app > h2 {
+  margin-bottom: 0.12em;
+}
+
+.reveal .slides section.boson-app > p {
+  margin: 0.08em 0 0.15em;
+}
+
+.reveal .slides section.boson-app .eq-compact {
+  margin: 0.05em 0;
+}
+
+.reveal .slides section.boson-app .eq-scaling {
+  margin: 0.05em 0 0.1em;
+}
+
+.reveal .slides section.boson-app .muted {
+  margin-top: 0.12em;
+  margin-bottom: 0.05em;
+}
+
+.reveal .slides section.boson-app .d-matrix {
+  font-size: 0.6em;
+}
+
+.reveal .slides section.boson-app .d-matrix .MathJax,
+.reveal .slides section.boson-app .d-matrix mjx-container {
+  font-size: 0.92em !important;
+}
+
 .reveal .slides section img.fig-compact,
 .reveal .slides section .fig-compact img {
   max-height: 36vh;
@@ -121,17 +151,105 @@
 }
 
 .reveal .slides section.equilibrium-slide > p {
-  margin: 0.2em 0 0.4em;
+  margin: 0.2em 0 0.35em;
   font-size: 0.82em;
 }
 
 .reveal .slides section.equilibrium-slide .eq-compact {
-  margin: 0.25em 0 0.4em;
+  margin: 0.25em 0 0.35em;
+}
+
+.reveal .example-box {
+  margin-top: 0.35em;
+  padding: 0.35em 0.65em 0.4em;
+  border: 2px solid color-mix(in srgb, var(--strand-p) 45%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--strand-p) 6%, transparent);
+  box-sizing: border-box;
+}
+
+.reveal .example-box > p {
+  margin: 0 0 0.25em;
+  font-size: 0.72em;
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.reveal .example-box .columns {
+  margin: 0;
+  align-items: center;
+}
+
+.reveal .example-box .column {
+  font-size: 0.88em;
+}
+
+.reveal .slides section.cdhmc-slide > p {
+  margin: 0.2em 0 0.3em;
+  font-size: 0.82em;
+}
+
+.reveal .slides section.cdhmc-slide .muted {
+  font-size: 0.62em;
+  margin: 0.15em 0 0.3em;
+}
+
+.reveal .slides section.cdhmc-slide .example-box img,
+.reveal .slides section.cdhmc-slide img[src*="moving_mean.gif"] {
+  max-height: min(28vh, 230px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.reveal .slides section.fiber-slide .columns {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 1em;
+  overflow: hidden;
+}
+
+.reveal .slides section.fiber-slide .fiber-fig,
+.reveal .slides section.fiber-slide .column.fiber-fig {
+  flex: 1 1 55%;
+  min-width: 0;
+  max-width: 55%;
+  overflow: hidden;
+}
+
+.reveal .slides section.fiber-slide .fiber-copy,
+.reveal .slides section.fiber-slide .column.fiber-copy {
+  flex: 1 1 40%;
+  min-width: 0;
+  max-width: 42%;
+  font-size: 0.85em;
+  line-height: 1.3;
+}
+
+.reveal .slides section.fiber-slide .fiber-copy ul {
+  margin: 0.2em 0 0.5em;
+  padding-left: 1.1em;
+}
+
+.reveal .slides section.fiber-slide .fiber-copy li {
+  margin: 0.35em 0;
+}
+
+.reveal .slides section.fiber-slide .fig-compact img,
+.reveal .slides section.fiber-slide img[src*="fiber_bundle"] {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(52vh, 420px);
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
 }
 
 .reveal .slides section.equilibrium-slide .fig-compact img,
 .reveal .slides section.equilibrium-slide img[src*="moving_mean_lag"] {
-  max-height: min(34vh, 280px);
+  max-height: min(30vh, 250px);
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -180,12 +298,28 @@
 .reveal .smc-algo {
   width: 100%;
   line-height: 0;
+  margin: 0;
 }
 
 .reveal .smc-algo svg {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.reveal .slides section.smc-slide > p {
+  margin: 0.15em 0 0.45em;
+  font-size: 0.8em;
+}
+
+.reveal .slides section.smc-slide .columns {
+  margin-top: 0.1em;
+}
+
+.reveal .slides section.smc-slide .smc-pseudo {
+  font-size: 0.62em;
+  line-height: 1.42;
+  padding: 0.55em 0.7em;
 }
 
 .reveal .smc-pseudo {
@@ -261,6 +395,135 @@
   margin: 0.6em 0 0.2em;
 }
 
+/* MH work/heat slide: keep hero + both fragments + cite on-canvas */
+.reveal .slides section.mh-slide > h2 {
+  margin-bottom: 0.35em;
+}
+
+.reveal .slides section.mh-slide > p {
+  margin-top: 0;
+  margin-bottom: 0.35em;
+  font-size: 0.82em;
+  line-height: 1.25;
+}
+
+.reveal .slides section.mh-slide .eq-hero {
+  margin: 0.25em 0 0.35em;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.reveal .slides section.mh-slide .eq-hero .MathJax,
+.reveal .slides section.mh-slide .eq-hero mjx-container {
+  font-size: 0.88em !important;
+  max-width: 100%;
+}
+
+.reveal .slides section.mh-slide .fragment {
+  margin: 0.25em 0;
+  font-size: 0.88em;
+  line-height: 1.3;
+}
+
+.reveal .slides section.mh-slide .fragment > p {
+  margin: 0.15em 0;
+}
+
+.reveal .slides section.mh-slide .fragment .MathJax,
+.reveal .slides section.mh-slide .fragment mjx-container {
+  font-size: 0.95em !important;
+}
+
+/* Successive equation lines: overlay stages in place */
+.reveal .slides section.mh-slide .eq-build {
+  position: relative;
+  min-height: 10.5em;
+  margin-top: 0.2em;
+}
+
+.reveal .slides section.mh-slide .eq-build > .fragment {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: 0;
+}
+
+/* HMC derivation grid with rotated "=" connectors */
+.reveal .slides section.mh-slide .hmc-derive {
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  column-gap: 0.55em;
+  row-gap: 0.12em;
+  align-items: center;
+  justify-content: start;
+  font-size: 1.05em;
+  line-height: 1.2;
+}
+
+.reveal .slides section.mh-slide .hmc-derive .hmc-cell {
+  margin: 0;
+  text-align: center;
+}
+
+.reveal .slides section.mh-slide .hmc-derive .hmc-cell > p {
+  margin: 0;
+}
+
+.reveal .slides section.mh-slide .hmc-derive .lhs {
+  text-align: right;
+  padding-right: 0.1em;
+}
+
+.reveal .slides section.mh-slide .hmc-derive .pad {
+  min-height: 0.85em;
+}
+
+.reveal .slides section.mh-slide .hmc-derive .result-rest {
+  grid-column: 2 / -1;
+  text-align: left;
+  margin-top: 0.2em;
+}
+
+.reveal .slides section.mh-slide .hmc-derive .lhs:has(+ .result-rest),
+.reveal .slides section.mh-slide .hmc-derive .result-rest {
+  margin-top: 0.35em;
+}
+
+.reveal .slides section.mh-slide .veq {
+  display: inline-block;
+  transform: rotate(90deg);
+  transform-origin: center center;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.25em;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--fg, #1c1b19);
+}
+
+.reveal .slides section.mh-slide .hmc-derive.iso-derive {
+  font-size: 0.92em;
+  column-gap: 0.4em;
+}
+
+.reveal .slides section.mh-slide .hmc-derive.iso-derive .iso-q {
+  font-size: 0.72em;
+  max-width: 22em;
+  text-align: center;
+}
+
+.reveal .slides section.mh-slide .hmc-derive.iso-derive .iso-q .MathJax,
+.reveal .slides section.mh-slide .hmc-derive.iso-derive .iso-q mjx-container {
+  font-size: 0.78em !important;
+}
+
+.reveal .slides section.mh-slide > p .muted,
+.reveal .slides section.mh-slide > p:has(.muted) {
+  margin-top: 0.45em;
+  margin-bottom: 0;
+  font-size: 0.68em;
+}
+
 /* CSS underbrace (avoids MathJax stretchy-brace bugs) */
 .reveal .eq-brace-row {
   display: flex;
@@ -319,6 +582,49 @@
 .reveal .eq-hero .MathJax,
 .reveal .eq-hero mjx-container {
   font-size: 1.05em !important;
+}
+
+.reveal .slides section.gauss-eq .eq-hero {
+  max-width: 100%;
+}
+
+.reveal .slides section.gauss-eq .eq-hero .MathJax,
+.reveal .slides section.gauss-eq .eq-hero mjx-container {
+  font-size: 0.9em !important;
+}
+
+.reveal .slides section.iso-sde .eq-hero {
+  margin: 0.15em 0 0.1em;
+}
+
+.reveal .slides section.iso-sde .eq-hero .MathJax,
+.reveal .slides section.iso-sde .eq-hero mjx-container {
+  font-size: 0.72em !important;
+}
+
+.reveal .slides section.iso-sde .iso-sde-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.02em;
+}
+
+.reveal .slides section.iso-sde .iso-piece {
+  flex: 0 0 auto;
+  width: max-content;
+  margin: 0;
+}
+
+.reveal .slides section.iso-sde .iso-piece p {
+  margin: 0;
+  width: max-content;
+}
+
+.reveal .slides section.iso-sde .iso-piece mjx-container {
+  display: inline-block !important;
+  width: auto !important;
+  margin: 0 !important;
 }
 
 /* Shared layout for Finite-size → Observed → Bayes (keep eq in place) */
@@ -953,7 +1259,8 @@ html[data-edge="off"] .reveal .progress span {
   max-height: 520px;
 }
 
-.reveal img[src*="hmc_trajectory"] {
+.reveal img[src*="hmc_trajectory"],
+.reveal img[src*="isokinetic_trajectory"] {
   max-height: 560px;
   width: 100%;
 }
@@ -964,13 +1271,13 @@ html[data-edge="off"] .reveal .progress span {
 }
 
 .reveal .slides section.results-slide > h2 {
-  margin-bottom: 0.35em;
+  margin-bottom: 0.25em;
 }
 
 .reveal .slides section.results-slide > p {
   margin-top: 0;
-  margin-bottom: 0.4em;
-  font-size: 0.78em;
+  margin-bottom: 0.3em;
+  font-size: 0.72em;
 }
 
 /* Defeat Reveal auto-stretch so the aside stays visible beside the figures. */
@@ -989,22 +1296,23 @@ html[data-edge="off"] .reveal .progress span {
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-start;
-  gap: 0.85em;
-  overflow: visible;
+  gap: 0.7em;
+  overflow: hidden;
   width: 100%;
+  max-height: calc(720px * 0.72);
 }
 
 .reveal .slides section.results-slide .results-left,
 .reveal .slides section.results-slide .column.results-left {
   /* Size to the figures; do not grow and shove the aside to the right edge. */
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   min-width: 0;
-  max-width: 560px;
+  max-width: 62%;
   width: auto !important;
   float: none !important;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .reveal .slides section.results-slide .results-aside,
@@ -1017,8 +1325,8 @@ html[data-edge="off"] .reveal .progress span {
   position: relative;
   z-index: 2;
   display: block;
-  align-self: center;
-  overflow: visible;
+  align-self: flex-start;
+  overflow: hidden;
   opacity: 1;
   color: var(--fg);
   padding-left: 0;
@@ -1028,10 +1336,10 @@ html[data-edge="off"] .reveal .progress span {
 .reveal .results-figs {
   display: flex;
   flex-direction: column;
-  gap: 0.45em;
+  gap: 0.3em;
   align-items: flex-start;
   width: 100%;
-  max-width: 560px;
+  max-width: 100%;
 }
 
 .reveal .results-figs > p {
@@ -1045,7 +1353,7 @@ html[data-edge="off"] .reveal .progress span {
   display: block;
   width: auto;
   max-width: 100%;
-  max-height: min(28vh, 230px);
+  max-height: min(24vh, 185px);
   height: auto;
   object-fit: contain;
   object-position: left center;
@@ -1053,26 +1361,25 @@ html[data-edge="off"] .reveal .progress span {
 
 .reveal .slides section.results-slide .results-aside > p,
 .reveal .slides section.results-slide .results-aside > p strong {
-  margin: 0 0 0.4em;
-  font-size: 0.95em;
+  margin: 0 0 0.25em;
+  font-size: 0.82em;
   color: var(--fg);
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .reveal .slides section.results-slide .results-aside ul {
-  margin: 0.2em 0 0;
-  padding-left: 1.05em;
+  margin: 0.1em 0 0.55em;
+  padding-left: 1em;
   color: var(--fg);
-  font-size: 0.88em;
-  line-height: 1.35;
+  font-size: 0.72em;
+  line-height: 1.25;
   list-style-position: outside;
 }
 
 .reveal .slides section.results-slide .results-aside li {
-  margin: 0.4em 0;
+  margin: 0.22em 0;
   color: var(--fg);
 }
-
 .reveal img[src*="stationary_distribution_step_size"] {
   max-height: 480px;
 }
@@ -1101,99 +1408,93 @@ html[data-edge="off"] .reveal .progress span {
 }
 
 /* Clockwise route: Hamiltonian → rescaled → isokinetic */
+/* Corner SVG is mounted on body, not inside .reveal. */
+body:has(section.iso-route-slide.present) #corner-triangle {
+  opacity: 0 !important;
+}
+
 .reveal .slides section.iso-route-slide {
   padding-bottom: 0.2em;
+  overflow: hidden;
 }
 
 .reveal .slides section.iso-route-slide > h2 {
-  margin-bottom: 0.1em;
+  margin-bottom: 0.2em;
+  font-size: 1.15em;
 }
 
 .reveal .iso-route {
   display: grid;
-  grid-template-columns: 1.2fr 0.48fr 0.95fr;
-  grid-template-rows: min-content 1.55em min-content;
-  grid-template-areas:
-    "ham top resc"
-    "ham mid right"
-    "note mid iso";
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 1fr);
+  grid-template-areas: "ham top rightcol";
   align-items: start;
-  align-content: start;
-  justify-items: stretch;
-  column-gap: 0.3em;
-  row-gap: 0.15em;
+  column-gap: 0.35em;
+  row-gap: 0;
   margin: 0;
   width: 100%;
-  max-height: 92%;
+  max-height: calc(720px * 0.82);
   overflow: hidden;
+}
+
+.reveal .iso-rightcol {
+  grid-area: rightcol;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  min-width: 0;
+  width: 100%;
 }
 
 .reveal .iso-node {
   border: 2px solid color-mix(in srgb, var(--strand-p) 55%, transparent);
   background: color-mix(in srgb, var(--strand-p) 8%, transparent);
   border-radius: 8px;
-  padding: 0.16em 0.4em 0.12em;
+  padding: 0.2em 0.4em 0.15em;
   text-align: center;
   box-sizing: border-box;
-  overflow: hidden;
-  height: fit-content;
-  max-width: 100%;
+  width: 100%;
+  overflow: visible;
 }
 
 .reveal .iso-node p {
-  margin: 0.02em 0;
+  margin: 0.06em 0;
+}
+
+.reveal .iso-node strong {
+  font-size: 0.78em;
 }
 
 .reveal .iso-node .MathJax,
 .reveal .iso-node mjx-container {
-  font-size: 0.64em !important;
+  font-size: 0.52em !important;
 }
-
 
 .reveal .iso-ham {
   grid-area: ham;
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0.2em 0.45em 0.15em;
+  padding: 0.22em 0.45em 0.18em;
 }
+
+.reveal .iso-ham .MathJax,
+.reveal .iso-ham mjx-container {
+  font-size: 0.5em !important;
+}
+
 .reveal .iso-resc {
-  grid-area: resc;
-  align-self: center;
-  padding: 0.1em 0.35em 0.08em;
-  height: fit-content;
-  margin-top: 0.35em;
+  flex: 0 0 auto;
 }
-.reveal .iso-resc .MathJax,
-.reveal .iso-resc mjx-container {
-  font-size: 0.6em !important;
-}
+
 .reveal .iso-iso {
-  grid-area: iso;
-  align-self: start;
+  flex: 0 0 auto;
   border-color: color-mix(in srgb, var(--strand-s) 60%, transparent);
   background: color-mix(in srgb, var(--strand-s) 9%, transparent);
-  padding: 0.12em 0.35em 0.1em;
-}
-
-.reveal .iso-note {
-  grid-area: note;
-  align-self: start;
-  font-size: 0.55em;
-  color: var(--muted);
-  line-height: 1.2;
-  padding: 0.15em 0.15em 0;
-}
-
-.reveal .iso-note p {
-  margin: 0;
 }
 
 .reveal .iso-edge {
   text-align: center;
   font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 0.55em;
+  font-size: 0.5em;
   font-weight: 600;
   color: var(--fg);
   line-height: 1.15;
@@ -1202,74 +1503,122 @@ html[data-edge="off"] .reveal .progress span {
 .reveal .iso-edge .muted {
   display: block;
   font-weight: 500;
-  margin-top: 0.05em;
+  margin-top: 0.06em;
   font-size: 0.9em;
 }
 
+/* Horizontal arrow with the orbit GIF sitting mid-shaft. */
 .reveal .iso-top {
   grid-area: top;
   position: relative;
-  padding: 0 0.1em 0.7em;
-  align-self: center;
-  margin-top: 0.35em;
-}
-
-/* Horizontal shaft + rightward head, vertically aligned so they meet cleanly. */
-.reveal .iso-top::after {
-  content: "";
-  position: absolute;
-  left: 6%;
-  right: 0.85em;
-  bottom: 0.42em;
-  height: 2.5px;
-  background: var(--fg);
-  border: none;
-}
-
-.reveal .iso-top::before {
-  content: "";
-  position: absolute;
-  right: 0.15em;
-  bottom: calc(0.42em + 1.25px - 6px);
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 6px 0 6px 0.7em;
-  border-color: transparent transparent transparent var(--fg);
-}
-
-.reveal .iso-right {
-  grid-area: right;
-  position: relative;
-  padding: 0.15em 0.2em 0.15em 1.15em;
-  align-self: stretch;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  font-size: 0.62em;
+  padding: 0.1em 0.15em 0.1em;
+  align-self: center;
+  min-width: 0;
 }
 
-/* Vertical shaft + downward head, horizontally aligned so they meet cleanly. */
-.reveal .iso-right::after {
+.reveal .iso-arrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 168px;
+  margin: 0 0 0.12em;
+  padding: 0 0.15em;
+  box-sizing: border-box;
+}
+
+/* Full shaft behind the GIF — visible on both sides. */
+.reveal .iso-arrow::before {
   content: "";
   position: absolute;
-  top: 6%;
-  bottom: 0.85em;
-  left: 0.55em;
+  left: 0;
+  right: 0.75em;
+  top: 50%;
+  height: 2.5px;
+  margin-top: -1.25px;
+  background: var(--fg);
+  z-index: 0;
+}
+
+/* Arrowhead. */
+.reveal .iso-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  margin-top: -6px;
+  border-style: solid;
+  border-width: 6px 0 6px 0.65em;
+  border-color: transparent transparent transparent var(--fg);
+  z-index: 0;
+}
+
+.reveal .iso-orbit {
+  position: relative;
+  z-index: 1;
+  width: 156px;
+  flex: 0 0 auto;
+  background: #f7f6f3;
+  padding: 0 0.4em;
+  box-sizing: content-box;
+}
+
+.reveal .iso-orbit > p {
+  margin: 0;
+  line-height: 0;
+}
+
+.reveal .iso-top img,
+.reveal .iso-orbit img {
+  display: block;
+  width: 156px;
+  max-width: 156px;
+  height: auto;
+  max-height: 156px;
+  margin: 0 auto;
+  background: transparent;
+  border-radius: 0;
+}
+
+.reveal .iso-ham mjx-container,
+.reveal .iso-iso mjx-container {
+  max-width: 100%;
+}
+
+/* Compact centered label; shaft sits to its left. */
+.reveal .iso-down {
+  position: relative;
+  flex: 0 0 auto;
+  align-self: center;
+  width: fit-content;
+  max-width: 90%;
+  padding: 0.35em 0.15em 0.65em 1.15em;
+  margin: 0.1em auto;
+  text-align: left;
+}
+
+.reveal .iso-down::after {
+  content: "";
+  position: absolute;
+  top: 0.05em;
+  bottom: 0.55em;
+  left: 0.35em;
   width: 2.5px;
   background: var(--fg);
-  border: none;
 }
 
-.reveal .iso-right::before {
+.reveal .iso-down::before {
   content: "";
   position: absolute;
-  left: calc(0.55em + 1.25px - 6px);
-  bottom: 0.15em;
-  width: 0;
-  height: 0;
+  left: calc(0.35em + 1.25px - 6px);
+  bottom: 0.05em;
   border-style: solid;
-  border-width: 0.7em 6px 0 6px;
+  border-width: 0.65em 6px 0 6px;
   border-color: var(--fg) transparent transparent transparent;
 }
 
@@ -1387,6 +1736,60 @@ html[data-edge="off"] .reveal .progress span {
 
 .reveal .slides section.refs-slide p {
   margin: 0.55em 0 0.2em;
+}
+
+/* Appendix: Sundman time rescaling */
+.reveal .slides section.sundman-app > h2 {
+  margin-bottom: 0.4em;
+}
+
+.reveal .slides section.sundman-app > p {
+  margin: 0.28em 0;
+  font-size: 0.78em;
+  line-height: 1.3;
+}
+
+.reveal .slides section.sundman-app .eq-compact {
+  font-size: 0.7em;
+  margin: 0.15em 0;
+}
+
+.reveal .slides section.sundman-app .eq-compact p {
+  margin: 0.2em 0;
+}
+
+.reveal .slides section.sundman-app .muted {
+  display: block;
+  margin: 0.15em 0 0.55em;
+  font-size: 0.68em;
+  line-height: 1.35;
+}
+
+/* Appendix: compressible HMC acceptance weight */
+.reveal .slides section.chmc-app > h2 {
+  margin-bottom: 0.12em;
+}
+
+.reveal .slides section.chmc-app > p {
+  margin: 0.1em 0;
+  font-size: 0.66em;
+  line-height: 1.22;
+}
+
+.reveal .slides section.chmc-app .eq-compact {
+  font-size: 0.62em;
+  margin: 0.04em 0;
+}
+
+.reveal .slides section.chmc-app .eq-compact p {
+  margin: 0.08em 0;
+}
+
+.reveal .slides section.chmc-app .muted {
+  display: block;
+  margin: 0.04em 0 0.22em;
+  font-size: 0.6em;
+  line-height: 1.28;
 }
 
 /* Thanks slide */
