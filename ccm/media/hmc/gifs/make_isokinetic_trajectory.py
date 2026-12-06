@@ -79,7 +79,10 @@ def main():
     potential = 0.5 * (xx**2 + yy**2)
     levels = np.linspace(0.2, 2.4, 8)
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(18, 5.4))
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(18, 6.6))
+    # Fixed margins + box aspect (not set_aspect('equal')): pillow GIF export
+    # ignores bbox_inches='tight', and equal-aspect rescaling clips x-labels.
+    fig.subplots_adjust(left=0.06, right=0.99, bottom=0.18, top=0.88, wspace=0.30)
 
     def draw_path(ax, xs, us, frame, color, title):
         ax.contour(xx, yy, potential, levels=levels, colors="gray", alpha=0.55, linewidths=1)
@@ -99,7 +102,7 @@ def main():
         ax.set_xlabel(r"$q_1$")
         ax.set_ylabel(r"$q_2$")
         ax.grid(True, alpha=0.3)
-        ax.set_aspect("equal")
+        ax.set_box_aspect(1)
 
     def animate(frame):
         ax1.clear()
@@ -134,9 +137,9 @@ def main():
         ax3.set_ylabel(r"$q_2$")
         ax3.legend(loc="upper right", fontsize=8, framealpha=0.9)
         ax3.grid(True, alpha=0.3)
-        ax3.set_aspect("equal")
+        ax3.set_box_aspect(1)
+        fig.subplots_adjust(left=0.06, right=0.99, bottom=0.18, top=0.88, wspace=0.30)
 
-    fig.tight_layout()
     anim = animation.FuncAnimation(fig, animate, frames=n_frames, interval=120)
     anim.save(OUT, writer="pillow", dpi=110)
     print(f"Saved: {OUT}")

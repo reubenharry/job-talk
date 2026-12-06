@@ -1,5 +1,5 @@
 ---
-title: "Bayesian Inference, Physics, and Code"
+title: "Inference, Sampling and Statistical Physics"
 subtitle: "Postdoctoral Research Scientist, UC Berkeley"
 author: "Reuben Cohn-Gordon"
 format:
@@ -25,9 +25,9 @@ title-slide-attributes:
 
 :::: {.columns}
 ::: {.column width="42%"}
-- [[S]{.strand-mark} Bayesian cognitive science / deep learning (Stanford)]{.strand-s}
-- [[F]{.strand-mark} Industry: functional programming (Analog Devices)]{.strand-f}
-- [[P]{.strand-mark} Current: Sampling for the physical sciences (UC Berkeley)]{.strand-p}
+- [[S]{.strand-mark} Bayesian cognitive science / deep learning (Stanford)]{.strand-s}, [2015–2020]{.bg-date}
+- [[F]{.strand-mark} Industry: functional programming (Analog Devices)]{.strand-f}, [2020–2023]{.bg-date}
+- [[P]{.strand-mark} Current: Sampling for the physical sciences (UC Berkeley)]{.strand-p}, [2024–2026]{.bg-date}
 :::
 ::: {.column width="58%"}
 ::: {.center-block}
@@ -37,18 +37,85 @@ title-slide-attributes:
 :::
 ::::
 
-## Roadmap {data-edge="off"}
+## Roadmap {.roadmap data-edge="off"}
 
 :::: {.columns}
-::: {.column width="42%"}
-1. Accelerating Hamiltonian Monte Carlo for superconductivity \
-   [[Statistics]{.strand-s} + [Physics]{.strand-p}]{.edge-pair}
-2. Counterdiabatic Hamiltonian Monte Carlo \
-   [[Statistics]{.strand-s} + [Physics]{.strand-p}]{.edge-pair}
-3. Bayesian Inference for Critical Exponents \
-   [[Statistics]{.strand-s} + [Physics]{.strand-p}]{.edge-pair}
+::: {.column width="56%"}
+::: {.roadmap-item}
+::: {.roadmap-title}
+**1.** Accelerating Hamiltonian Monte Carlo for superconductivity
 :::
-::: {.column width="58%"}
+::: {.cast-row}
+::: {.cast-group}
+[Physics]{.cast-kicker .strand-p}
+
+::: {.cast}
+::: {.cast-person .role-p}
+![](media/thanks/peter-lunts.jpg){fig-alt="Peter Lunts"}
+[Peter Lunts]{.name}
+:::
+::: {.cast-person .role-p}
+![](media/thanks/gabriel-pescia.jpg){fig-alt="Gabriel Pescia"}
+[Gabriel Pescia]{.name}
+:::
+:::
+:::
+::: {.cast-group}
+[Chemistry]{.cast-kicker .strand-c}
+
+::: {.cast}
+::: {.cast-person .role-c}
+![](media/thanks/mark-tuckerman.jpg){fig-alt="Mark Tuckerman"}
+[Mark Tuckerman]{.name}
+:::
+:::
+:::
+::: {.cast-group}
+[Statistics]{.cast-kicker .strand-s}
+
+::: {.cast}
+::: {.cast-person .role-s}
+![](media/thanks/jakob-robnik.jpg){fig-alt="Jakob Robnik"}
+[Jakob Robnik]{.name}
+:::
+::: {.cast-person .role-s}
+![](media/thanks/uros-seljak.jpg){fig-alt="Uroš Seljak"}
+[Uroš Seljak]{.name}
+:::
+:::
+:::
+:::
+:::
+
+::: {.roadmap-item}
+::: {.roadmap-title}
+**2.** Counterdiabatic Hamiltonian Monte Carlo
+:::
+::: {.cast}
+::: {.cast-person .role-p}
+![](media/thanks/dries-sels.jpg){fig-alt="Dries Sels"}
+[Dries Sels]{.name}
+:::
+:::
+:::
+
+::: {.roadmap-item}
+::: {.roadmap-title}
+**3.** Bayesian inference for critical exponents
+:::
+::: {.cast}
+::: {.cast-person .role-p}
+![](media/thanks/peter-lunts.jpg){fig-alt="Peter Lunts"}
+[Peter Lunts]{.name}
+:::
+::: {.cast-person .role-s}
+![](media/thanks/andrew-gelman.jpg){fig-alt="Andrew Gelman"}
+[Andrew Gelman]{.name}
+:::
+:::
+:::
+:::
+::: {.column width="44%"}
 ::: {.center-block}
 ::: {.research-triangle .triangle-lg data-triangle="stats-physics"}
 :::
@@ -62,53 +129,12 @@ title-slide-attributes:
 :::
 :::
 
-## A common problem {data-edge="stats-physics"}
-
-:::: {.columns}
-::: {.column width="33%"}
-**Bayesian Statistics**
-
-$$
-\underbrace{p(\theta\mid y)}_{\text{posterior}}
-=
-\frac{
-\overbrace{p(y\mid\theta)}^{\text{likelihood}}
-\,
-\overbrace{p(\theta)}^{\text{prior}}
-}{p(y)}
-$$
-
-Need to calculate expectation with respect to the posterior.
-:::
-::: {.column width="33%"}
-**Statistical mechanics**
-
-$$
-p(z)
-=
-\frac{e^{-\beta H(z)}}{Z}
-$$
-
-Need to calculate expectation to predict chemical/material properties.
-:::
-::: {.column width="34%"}
-**Quantum (path integral)**
-
-$$
-\operatorname{Tr}(O\rho)
-\;\longrightarrow\;
-\mathbb{E}_{\text{paths}}[O]
-$$
-
-Compute expectations under a distribution over trajectories of quantum system.
-:::
-::::
-
-## Exchange of ideas is valuable  {data-edge="stats-physics"}
+## A general problem: compute expectations   {data-edge="stats-physics"}
 
 :::: {.columns}
 ::: {.column width="48%"}
-Occasionally ideas **cross** between fields:
+
+Techniques **cross** between fields:
 
 - Hybrid Monte Carlo (HMC) invented for **lattice gauge theory** (1980s)
 - Ported to **Bayesian statistics** as Hamiltonian Monte Carlo (1990s)
@@ -142,33 +168,22 @@ Occasionally ideas **cross** between fields:
 :::
 ::::
 
-## HMC dynamics: Gaussian example {.gauss-eq data-edge="stats-physics"}
-
-::: {.eq-hero}
-$$
-{\color{#2a9a93}{p(q)}}\propto e^{-q^{2}/2},
-\qquad
-{\color{#3d6aad}{H(q,\pi)}}=\tfrac{1}{2}q^{2}+\tfrac{1}{2}\pi^{2},
-\qquad
-\begin{pmatrix}\dot q\\\dot\pi\end{pmatrix}
-=
-\begin{pmatrix}
-\nabla_\pi {\color{#3d6aad}{H}}\\[0.15em]
--\nabla_q {\color{#3d6aad}{H}}
-\end{pmatrix}
-=
-\begin{pmatrix}\pi\\-q\end{pmatrix}
-$$
-:::
-
-![](media/hmc/hmc_trajectory.gif){fig-alt="Leapfrog trajectory, Langevin trajectory with noise, and square of points thermalizing under Langevin" width="100%"}
-
-## Modeling electrons in a 2D material {.sf-slide data-edge="stats-physics"}
+## Electrons in 2D: the spin-fermion model {.sf-slide data-edge="stats-physics"}
 
 :::: {.columns}
 ::: {.column width="50%"}
 ::: {.sf-map}
-![](media/hmc/spin_fermion_map.png){fig-alt="2D quantum lattice maps to a 3D classical lattice via path integral"}
+<img src="media/hmc/spin_fermion_map.svg?v=7" class="nostretch sf-lattice" alt="2 by 2 quantum lattice maps to a classical lattice with matching 2 by 2 base"/>
+
+<svg class="sf-annot" viewBox="0 0 1280 840" preserveAspectRatio="none" aria-hidden="true">
+  <circle cx="900" cy="150" r="32" fill="#f2c14e" fill-opacity="0.22" stroke="#f2c14e" stroke-width="8"/>
+</svg>
+
+::: {.sf-tag}
+${\color{#3d6aad}{\phi_{i,j,k}:\mathbb{R}^{3}}}$
+
+${\color{#c4782e}{\psi_{i,j,k}:\mathbb{C}^{4}}}$
+:::
 :::
 
 [With Peter Lunts (formerly CCQ).]{.muted}
@@ -184,38 +199,64 @@ $$
 {\color{#c4782e}{\psi}}
 &\;:\;
 {\color{#c4782e}{\mathbb{C}}}^{L\times L\times N_\tau\times 4}
-\\[0.5em]
-A({\color{#3d6aad}{\phi}})
+\\[0.2em]
+\lambda
 &\;:\;
-{\color{#c4782e}{\mathbb{C}}}^{L^2N_\tau N_\sigma N_\alpha}
-\;\to\;
-{\color{#c4782e}{\mathbb{C}}}^{L^2N_\tau N_\sigma N_\alpha}
-\quad\text{(SPD matrix)}
-\\[0.3em]
-{\color{#2a9a93}{V}}({\color{#3d6aad}{\phi}},{\color{#c4782e}{\psi}})
-&=
-{\color{#2a9a93}{V_{\mathrm{b}}}}({\color{#3d6aad}{\phi}})
-+
-{\color{#c4782e}{\psi}}^{\!*}\,
-A({\color{#3d6aad}{\phi}})^{-1}
-{\color{#c4782e}{\psi}}
-\\[0.5em]
-p({\color{#3d6aad}{\phi}},{\color{#c4782e}{\psi}})
-&\;\propto\;
-e^{-{\color{#2a9a93}{V}}({\color{#3d6aad}{\phi}},{\color{#c4782e}{\psi}})}
+\mathbb{R}
 \end{aligned}
 $$
-
 :::
-- Compute $A({\color{#3d6aad}{\phi}})^{-1}{\color{#c4782e}{\psi}}$
- with conjugate gradient
+
+We have a distribution $p_\lambda({\color{#3d6aad}{\phi}},{\color{#c4782e}{\psi}})$.
+
+**Goal:** compute expectations $\mathbb{E}[f({\color{#3d6aad}{\phi}})]$.
+
 - Gibbs: alternate exact ${\color{#c4782e}{\psi}}\mid{\color{#3d6aad}{\phi}}$ with MCMC on ${\color{#3d6aad}{\phi}}\mid{\color{#c4782e}{\psi}}$
-- High dimensional: ($d\sim 10^{6}$–$10^{7}$)
+- High dimensional ($d\sim 10^{6}$–$10^{7}$)
 
 :::
 ::::
 
-## Idea 1: Avoid Metropolis-Hastings {data-edge="stats-physics"}
+## HMC dynamics: Gaussian example {.gauss-eq data-edge="stats-physics"}
+
+::: {.gauss-eqs}
+::: {.gauss-row}
+::: {.gauss-piece .gauss-p}
+$$
+\begin{aligned}
+{\color{#2a9a93}{p(q)}}&\propto e^{-\overbrace{q^{2}/2}^{{\color{#2a9a93}{V(q)}}}}
+\\[0.35em]
+{\color{#3d6aad}{p(q,\pi)}}&\propto e^{-{\color{#3d6aad}{H(q,\pi)}}}
+\end{aligned}
+$$
+:::
+::: {.gauss-piece .gauss-h}
+$$
+{\color{#3d6aad}{H(q,\pi)}}
+=
+\overbrace{\tfrac{1}{2}q^{2}}^{{\color{#2a9a93}{V(q)}}}
++
+\overbrace{\tfrac{1}{2}\pi^{2}}^{K(\pi)}
+$$
+:::
+::: {.gauss-piece .gauss-ode}
+$$
+\begin{pmatrix}\dot q\\\dot\pi\end{pmatrix}
+=
+\begin{pmatrix}
+\nabla_\pi {\color{#3d6aad}{H(q,\pi)}}\\[0.15em]
+-\nabla_q {\color{#3d6aad}{H(q,\pi)}}
+\end{pmatrix}
+=
+\begin{pmatrix}\pi\\-q\end{pmatrix}
+$$
+:::
+:::
+:::
+
+![](media/hmc/hmc_trajectory.gif){.nostretch fig-alt="Leapfrog trajectory, Langevin trajectory with noise, and square of points thermalizing under Langevin"}
+
+## Idea 1: Avoid Metropolis-Hastings {.rmse-slide data-edge="stats-physics"}
 
 
 :::: {.columns}
@@ -225,22 +266,42 @@ $$
 [As $\varepsilon$ grows, the stationary distribution distorts.]{.muted}
 :::
 ::: {.column width="42%"}
-[$\mathbb{E}[f] \approx \hat{\mu}_f=\tfrac{1}{N}\sum_{i=1}^{N}f(x_i)$.]{.muted}
-
-::: {.eq-compact}
-$$
-\begin{aligned}
-\mathrm{RMSE}
-&=
-\sqrt{\mathbb{E}\!\bigl[(\hat{\mu}_f-\mathbb{E}_p[f])^{2}\bigr]}
-\\[0.45em]
-\mathrm{RMSE}^{2}
-&=
-\underbrace{\bigl(\mathbb{E}[\hat{\mu}_f]-\mathbb{E}_p[f]\bigr)^{2}}_{\mathrm{Bias}^{2}}
+::: {.eq-stack}
+::: {.eq-line}
+::: {.eq-lhs}
+$$\hat{\mu}_f$$
+:::
+::: {.eq-op}
+$$=$$
+:::
+::: {.eq-rhs}
+$$\tfrac{1}{N}\sum_{i=1}^{N}f(x_i)\approx\mathbb{E}[f]$$
+:::
+:::
+::: {.eq-line}
+::: {.eq-lhs}
+$$\mathrm{RMSE}$$
+:::
+::: {.eq-op}
+$$=$$
+:::
+::: {.eq-rhs}
+$$\sqrt{\mathbb{E}\!\bigl[(\hat{\mu}_f-\mathbb{E}_p[f])^{2}\bigr]}$$
+:::
+:::
+::: {.eq-line}
+::: {.eq-lhs}
+$$\mathrm{RMSE}^{2}$$
+:::
+::: {.eq-op}
+$$=$$
+:::
+::: {.eq-rhs}
+$$\underbrace{\bigl(\mathbb{E}[\hat{\mu}_f]-\mathbb{E}_p[f]\bigr)^{2}}_{\mathrm{Bias}^{2}}
 +
-\underbrace{\mathbb{E}\!\bigl[(\hat{\mu}_f-\mathbb{E}[\hat{\mu}_f])^{2}\bigr]}_{\mathrm{Var}}
-\end{aligned}
-$$
+\underbrace{\mathbb{E}\!\bigl[(\hat{\mu}_f-\mathbb{E}[\hat{\mu}_f])^{2}\bigr]}_{\mathrm{Var}}$$
+:::
+:::
 :::
 
 ![](media/hmc/bias-variance-diagram.png){fig-alt="Bias–variance tradeoff for unadjusted HMC"}
@@ -306,16 +367,20 @@ $$
 :::
 :::
 
-![](media/hmc/isokinetic_trajectory.gif){fig-alt="Isokinetic orbit, the same orbit with velocity noise, and a square of points relaxing to the Gaussian" width="100%"}
+![](media/hmc/isokinetic_trajectory.gif){.nostretch fig-alt="Isokinetic orbit, the same orbit with velocity noise, and a square of points relaxing to the Gaussian"}
 
 ## Hamiltonian → isokinetic {.iso-route-slide data-edge="stats-physics"}
+
+::: {.slide-cite-tr}
+[[Ver Steeg & Galstyan, NeurIPS 2021](https://arxiv.org/abs/2111.02434).]{.muted}
+:::
 
 ::: {.iso-route}
 ::: {.iso-node .iso-ham}
 **Hamiltonian** (log-kinetic)
 
 $$
-{\color{#3d6aad}{H(q,\pi)}}={\color{#2a9a93}{V(q)}}+d\log\|\pi\|
+{\color{#3d6aad}{H(q,\pi)}}={\color{#c4782e}{V(q)}}+d\log\|\pi\|
 $$
 
 $$
@@ -325,21 +390,21 @@ F(q,\pi)
 =
 \begin{pmatrix}
 d\,\pi/\|\pi\|^{2}\\[0.05em]
--\nabla{\color{#2a9a93}{V(q)}}
+-\nabla{\color{#c4782e}{V(q)}}
 \end{pmatrix}
 $$
 
 $$
 p(q,\pi)\propto\delta\bigl({\color{#3d6aad}{H(q,\pi)}}{-}E\bigr)
 \qquad
-p(q)\propto e^{-{\color{#2a9a93}{V(q)}}}
+p(q)\propto e^{-{\color{#c4782e}{V(q)}}}
 $$
 :::
 
 ::: {.iso-edge .iso-top}
 ::: {.iso-arrow}
 ::: {.iso-orbit}
-![](media/hmc/sundman_clocks.gif){fig-alt="Same orbit: Hamiltonian time t races the outer loops and slows at the crossing; rescaled time tau moves at constant speed"}
+![](media/hmc/sundman_clocks.gif){fig-alt="Same orbit under Hamiltonian and rescaled clocks: one races the outer loops and slows at the crossing; the other moves at constant speed"}
 :::
 :::
 
@@ -355,7 +420,7 @@ same trajectories]{.muted}
 $$
 \dot q=\pi/\|\pi\|,
 \quad
-\dot \pi=-\tfrac{\|\pi\|}{d}\nabla{\color{#2a9a93}{V(q)}}
+\dot \pi=-\tfrac{\|\pi\|}{d}\nabla{\color{#c4782e}{V(q)}}
 $$
 :::
 
@@ -369,11 +434,11 @@ $u=\pi/\|\pi\|$
 $$
 \dot q=u,
 \quad
-\dot u=-\tfrac{(I-uu^\top)\nabla{\color{#2a9a93}{V(q)}}}{d}
+\dot u=-\tfrac{(I-uu^\top)\nabla{\color{#c4782e}{V(q)}}}{d}
 $$
 
 $$
-p(q,u)\propto e^{-\tfrac{d{-}1}{d}{\color{#2a9a93}{V(q)}}}\,\delta(\|u\|^{2}{-}1)
+p(q,u)\propto e^{-\tfrac{d{-}1}{d}{\color{#c4782e}{V(q)}}}\,\delta(\|u\|^{2}{-}1)
 $$
 :::
 :::
@@ -382,7 +447,9 @@ $$
 
 ## MH for isokinetic dynamics {.mh-slide data-edge="stats-physics"}
 
-For a deterministic reversible proposal $\dot{\boldsymbol{z}}=F(\boldsymbol{z})$, accept with $\min\!\bigl(1,\,e^{-W(\boldsymbol{z}',\boldsymbol{z})}\bigr)$:
+For a deterministic reversible proposal $\dot{\boldsymbol{z}}=F(\boldsymbol{z})$, accept with $\min\!\bigl(1,\,e^{-W(\boldsymbol{z}',\boldsymbol{z})}\bigr)$.
+
+[[Fang, Sanz-Serna, Skeel, J. Chem. Phys. 2014](https://arxiv.org/pdf/1402.7107); [Robnik, Cohn-Gordon, Seljak, NeurIPS 2025](https://arxiv.org/abs/2503.01707).]{.muted}
 
 ::: {.eq-hero}
 $$
@@ -391,7 +458,7 @@ $$
 }_{W(\boldsymbol{z}',\boldsymbol{z})}
 =
 \underbrace{-\log\frac{p(\boldsymbol{z}')}{p(\boldsymbol{z})}}_{E}
-+
+\,
 \underbrace{-\int_{0}^{T}\nabla\cdot F(\boldsymbol{z}(s))\,ds}_{Q}
 $$
 :::
@@ -709,46 +776,46 @@ $\Delta H$
 :::
 ::::
 
-[Fang, Sanz-Serna, Skeel, J. Chem. Phys. 2014; derivation in the appendix. Isokinetic case: Robnik, Cohn-Gordon, Seljak, NeurIPS 2025.]{.muted}
+[Derivation in the appendix. Isokinetic case: Robnik, Cohn-Gordon, Seljak, NeurIPS 2025.]{.muted}
 
 ## Results {.results-slide data-edge="stats-physics"}
 
-From [*Cohn-Gordon, Pescia, Robnik, Hearth, Seljak, Lunts*, NeurIPS 2026](https://arxiv.org/html/2611.10187v1):
+From [*Cohn-Gordon, Pescia, Robnik, Hearth, Seljak, Lunts*, NeurIPS 2026](https://arxiv.org/html/2611.10187v1).
 
-:::: {.columns}
-::: {.column width="70%" .results-left}
-::: {.results-figs}
-![](media/hmc/results/efficiency_plot.png){.nostretch fig-alt="ESS per gradient vs lambda for uMCLMC, uLMC, aHMC"}
+Estimating
+$\mathbb{E}_{{\color{#3d6aad}{\phi}},{\color{#c4782e}{\psi}}\sim p_\lambda}\bigl[\chi_0({\color{#3d6aad}{\phi}})\bigr]$.
 
-![](media/hmc/results/bias_plot.png){.nostretch fig-alt="Clean-system bias for chi0: value, b_a, and b_epsilon vs lambda"}
+::: {.results-grid}
+::: {.results-essa}
+![](media/hmc/results/efficiency_essa.png){.nostretch fig-alt="ESS_a of chi0 per gradient vs lambda for uMCLMC, uLMC, aHMC"}
 :::
+
+::: {.results-methods}
+**Methods**
+
+- adjusted HMC (aHMC)
+- unadjusted underdamped Langevin (uLMC): idea 1
+- unadjusted isokinetic Langevin (uMCLMC): idea 1 + idea 2
 :::
-::: {.column width="30%" .results-aside}
-**Plot labels**
 
-- uMCLMC: unadjusted isokinetic + Langevin
-- uLMC: unadjusted underdamped Langevin
-- aHMC: adjusted HMC
+::: {.results-ba}
+![](media/hmc/results/bias_ba.png){.nostretch fig-alt="Asymptotic bias b_a for chi0 vs lambda"}
+:::
 
-**Bias diagnostics** ($N_s{=}100$)
+::: {.bias-def}
+**Bias** ($N_s{=}100$)
 
 ::: {.eq-compact}
 $$
-\begin{aligned}
 b_a
-&=
-\frac{|\hat\mu_f-\hat\mu_{f,\mathrm{HMC}}|}{\hat\sigma_f/\sqrt{N_s}}
-\\[0.35em]
-b_\varepsilon
-&=
-\frac{|\hat\mu_f(\varepsilon)-\hat\mu_f(\varepsilon/2)|}{\hat\sigma_f/\sqrt{N_s}}
-\end{aligned}
+=
+\frac{\bigl|\hat\mu_f-\hat\mu_{f,\mathrm{aHMC}}\bigr|}{\hat\sigma_f/\sqrt{N_s}}
 $$
 :::
 
-[$b_a$: vs aHMC ground truth. $b_\varepsilon$: self-check, no ground truth.]{.muted}
+
 :::
-::::
+:::
 
 ## Counterdiabatic Hamiltonian Monte Carlo {data-edge="stats-physics"}
 
@@ -758,6 +825,8 @@ $$
 :::
 
 ## Staying in equilibrium {.compose-fit .equilibrium-slide data-edge="stats-physics"}
+
+[Work done with Dries Sels.]{.muted}
 
 A Hamiltonian that depends on time-varying parameter $\lambda$:
 
@@ -775,7 +844,7 @@ p_{H}\!\big(q(t),\pi(t);\lambda(t)\big)
 $$
 :::
 
-Let $\Phi_H^{t}$ be the Hamiltonian flow of $H(q,\pi;\lambda)$, so $z(t)=\Phi_H^{t}(z_0)$.
+Let $\Phi_H^{t}$ be the Hamiltonian flow of $H(q,\pi;\lambda)$, so $\Phi_H^{t}(z_0)$ is the evolution of $z_0$.
 
 If $z\sim p_H(\,\cdot\,;\lambda(0))$, we'd like $\Phi_H^{t}(z)\sim p_H(\,\cdot\,;\lambda(t))$ — but it isn't!
 
@@ -784,8 +853,13 @@ If $z\sim p_H(\,\cdot\,;\lambda(0))$, we'd like $\Phi_H^{t}(z)\sim p_H(\,\cdot\,
 
 :::: {.columns}
 ::: {.column width="62%"}
-::: {.fig-compact}
+::: {.fig-compact .r-stack}
+::: {.fragment .fade-out fragment-index="1"}
+![](media/cdhmc/moving_mean_target.gif){.nostretch fig-alt="Target Gaussian mean moves with lambda, then holds at one"}
+:::
+::: {.fragment fragment-index="1"}
 ![](media/cdhmc/moving_mean_lag.gif){.nostretch fig-alt="Naive HMC lags a Gaussian whose mean moves with lambda"}
+:::
 :::
 :::
 ::: {.column width="38%"}
@@ -817,7 +891,7 @@ ${\color{#c4782e}{A(q,\pi)}}=\pi$.
 :::: {.columns}
 ::: {.column width="58%"}
 ::: {.fig-compact}
-![](media/cdhmc/moving_mean.gif){fig-alt="Naive vs counterdiabatic HMC on a moving-mean Gaussian"}
+![](media/cdhmc/moving_mean.gif){.nostretch fig-alt="Naive HMC lags above; counterdiabatic HMC tracks the moving-mean Gaussian below"}
 :::
 :::
 ::: {.column width="42%"}
@@ -829,9 +903,11 @@ $\Phi_{H_c}^{t}(q) \sim\mathrm{N}(\lambda(t),1)$
 ::::
 :::
 
-## Learning $A$ {.compose-fit data-edge="stats-physics"}
+## Learning $A$ {.compose-fit .learning-a-slide data-edge="stats-physics"}
 
-Parametrize $A(p,q)$ by neural net with parameters $\theta$. Loss function:
+**Counterdiabatic HMC (CHMC):** evolve with
+$H_c=H+\dot\lambda\,{\color{#c4782e}{A(\,\cdot\,;\lambda)}}$.
+Parametrize ${\color{#c4782e}{A(\,\cdot\,;\lambda)}}$ by a neural net with parameters $\theta$. Loss:
 
 ::: {.eq-compact}
 $$
@@ -839,24 +915,9 @@ L(\theta)
 =
 \mathbb{E}_{(q,\pi)\sim p_H}
 \Big(
-\{A_\theta,H(\,\cdot\,;\lambda)\}(q,\pi)
+\{{\color{#c4782e}{A_\theta(\,\cdot\,;\lambda)}},H\}(q,\pi)
 -
 \partial_\lambda V(q;\lambda)
-\Big)^{2}
-$$
-:::
-
-Monte Carlo estimate of expectation from samples $\{q_i,\pi_i\}$:
-
-::: {.eq-compact}
-$$
-\hat L(\theta)
-=
-\sum_i 
-\Big(
-\{A_\theta,H(\,\cdot\,;\lambda)\}(q_i,\pi_i)
--
-\partial_\lambda V(q_i;\lambda)
 \Big)^{2}
 $$
 :::
@@ -868,30 +929,9 @@ $$
 :::
 :::
 ::: {.column width="42%"}
-Multimodal target: learned $A_\theta$ opens both wells.
-
+Multimodal target: learned ${\color{#c4782e}{A_\theta}}$ opens both wells.
 
 [Cohn-Gordon & Sels, NeurIPS Workshop 2025.]{.muted}
-:::
-::::
-
-## Geometric digression {.compose-fit .fiber-slide data-edge="stats-physics"}
-
-:::: {.columns}
-::: {.column width="55%" .fiber-fig}
-::: {.fig-compact}
-![](media/cdhmc/fiber_bundle.png){.nostretch fig-alt="Fiber bundle with base lambda and phase-space fibers, connection A lifting a path"}
-:::
-:::
-::: {.column width="45%" .fiber-copy}
-- **Base:** parameter space of $\lambda$
-- **Fiber** over $\lambda$: phase space $(q,\pi)$
-- **Symplectic Group** acts on the fiber
-
-$A(q,\pi;\lambda)$ is the connection on the fiber bundle.
-
-[Sels & Polkovnikov, PNAS, 2017.]{.muted}
-
 :::
 ::::
 
@@ -901,7 +941,7 @@ Unnormalized densities ${\color{#2a9a93}{\gamma_k}}$, with $Z_k=\int\gamma_k(x)\
 
 :::: {.columns}
 ::: {.column width="46%"}
-::: {.smc-algo}
+::: {.smc-algo .smc-diagram}
 <svg viewBox="0 0 420 210" role="img" aria-label="SMC path: distributions as dots, forward kernels K on top, backward kernels L below">
   <defs>
     <marker id="smc-k-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
@@ -912,38 +952,60 @@ Unnormalized densities ${\color{#2a9a93}{\gamma_k}}$, with $Z_k=\int\gamma_k(x)\
     </marker>
   </defs>
   <rect x="8" y="8" width="404" height="194" rx="16" fill="#2a9a93" fill-opacity="0.05" stroke="#2a9a93" stroke-opacity="0.18" stroke-width="1.5"/>
-  <line x1="48" y1="105" x2="372" y2="105" stroke="#c9c4b8" stroke-width="2" stroke-linecap="round"/>
-  <!-- K arcs (forward, top) -->
   <path d="M 56 92 C 78 48, 114 48, 136 92" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#smc-k-arrow)"/>
-  <text x="96" y="42" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3d6aad">K<tspan baseline-shift="sub" font-size="11">1</tspan></text>
   <path d="M 160 92 C 182 48, 218 48, 240 92" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#smc-k-arrow)"/>
-  <text x="200" y="42" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3d6aad">K<tspan baseline-shift="sub" font-size="11">2</tspan></text>
-  <text x="278" y="62" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#3d6aad">⋯</text>
   <path d="M 292 92 C 314 48, 350 48, 372 92" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#smc-k-arrow)"/>
-  <text x="332" y="42" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3d6aad">K<tspan baseline-shift="sub" font-size="11">L</tspan></text>
-  <!-- nodes -->
   <circle cx="48" cy="105" r="14" fill="#2a9a93" fill-opacity="0.18"/>
   <circle cx="48" cy="105" r="9" fill="#2a9a93" stroke="#fff" stroke-width="2.5"/>
-  <text x="48" y="138" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2a9a93">γ<tspan baseline-shift="sub" font-size="11">0</tspan></text>
   <circle cx="152" cy="105" r="14" fill="#2a9a93" fill-opacity="0.18"/>
   <circle cx="152" cy="105" r="9" fill="#2a9a93" stroke="#fff" stroke-width="2.5"/>
-  <text x="152" y="138" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2a9a93">γ<tspan baseline-shift="sub" font-size="11">1</tspan></text>
   <circle cx="256" cy="105" r="14" fill="#2a9a93" fill-opacity="0.18"/>
   <circle cx="256" cy="105" r="9" fill="#2a9a93" stroke="#fff" stroke-width="2.5"/>
-  <text x="256" y="138" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2a9a93">γ<tspan baseline-shift="sub" font-size="11">2</tspan></text>
-  <text x="304" y="110" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#2a9a93">⋯</text>
   <circle cx="372" cy="105" r="14" fill="#2a9a93" fill-opacity="0.18"/>
   <circle cx="372" cy="105" r="9" fill="#2a9a93" stroke="#fff" stroke-width="2.5"/>
-  <text x="372" y="138" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2a9a93">γ<tspan baseline-shift="sub" font-size="11">L</tspan></text>
-  <!-- L arcs (backward, bottom) -->
   <path d="M 144 118 C 122 168, 86 168, 64 118" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#smc-l-arrow)"/>
-  <text x="104" y="188" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3d6aad">L<tspan baseline-shift="sub" font-size="11">0</tspan></text>
   <path d="M 248 118 C 226 168, 190 168, 168 118" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#smc-l-arrow)"/>
-  <text x="208" y="188" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3d6aad">L<tspan baseline-shift="sub" font-size="11">1</tspan></text>
-  <text x="278" y="168" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#3d6aad">⋯</text>
   <path d="M 364 118 C 342 168, 306 168, 284 118" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#smc-l-arrow)"/>
-  <text x="324" y="188" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3d6aad">L<tspan baseline-shift="sub" font-size="11">L−1</tspan></text>
 </svg>
+::: {.smc-lab .k1}
+${\color{#3d6aad}{K_1}}$
+:::
+::: {.smc-lab .k2}
+${\color{#3d6aad}{K_2}}$
+:::
+::: {.smc-lab .kdots}
+${\color{#3d6aad}{\cdots}}$
+:::
+::: {.smc-lab .kL}
+${\color{#3d6aad}{K_L}}$
+:::
+::: {.smc-lab .g0}
+${\color{#2a9a93}{\gamma_0}}$
+:::
+::: {.smc-lab .g1}
+${\color{#2a9a93}{\gamma_1}}$
+:::
+::: {.smc-lab .g2}
+${\color{#2a9a93}{\gamma_2}}$
+:::
+::: {.smc-lab .gdots}
+${\color{#2a9a93}{\cdots}}$
+:::
+::: {.smc-lab .gL}
+${\color{#2a9a93}{\gamma_L}}$
+:::
+::: {.smc-lab .l0}
+${\color{#3d6aad}{L_0}}$
+:::
+::: {.smc-lab .l1}
+${\color{#3d6aad}{L_1}}$
+:::
+::: {.smc-lab .ldots}
+${\color{#3d6aad}{\cdots}}$
+:::
+::: {.smc-lab .lLm1}
+${\color{#3d6aad}{L_{L-1}}}$
+:::
 :::
 :::
 ::: {.column width="54%"}
@@ -969,29 +1031,75 @@ Unnormalized densities ${\color{#2a9a93}{\gamma_k}}$, with $Z_k=\int\gamma_k(x)\
 :::
 ::::
 
-## An SMC proposal {.compose-fit data-edge="stats-physics"}
-
+## An SMC proposal {.compose-fit .chmc-proposal data-edge="stats-physics"}
 
 :::: {.columns}
 ::: {.column width="52%"}
-::: {.smc-pseudo}
-[input]{.tag-path} ${\color{#2a9a93}{\{\gamma_k\}}}$, ${\color{#3d6aad}{\{K_k\}}}$, ${\color{#3d6aad}{\{L_k\}}}$, $N$
-
-[init]{.tag-path} **for** $i=1,\ldots,N$:\ $z_i\sim{\color{#2a9a93}{p_0}}$,\ $w_i\leftarrow 1/N$
-
-**for** $k=1,\ldots,L$:
-
-&nbsp;&nbsp;**for** $i=1,\ldots,N$:
-
-&nbsp;&nbsp;&nbsp;&nbsp;[propose]{.tag-kern} $z_i'\leftarrow {\color{#3d6aad}{K_k}}(\,\cdot\mid z_i)$
-
-&nbsp;&nbsp;&nbsp;&nbsp;[weight]{.tag-wt} ${\color{#c4782e}{w_i\leftarrow w_i\,\dfrac{\gamma_k(z_i')\,L_{k-1}(z_i\mid z_i')}{\gamma_{k-1}(z_i)\,K_k(z_i'\mid z_i)}}}$
-
-&nbsp;&nbsp;&nbsp;&nbsp;$z_i\leftarrow z_i'$
-
-&nbsp;&nbsp;normalize; optionally resample
-
-[return]{.tag-path} $\{(z_i,w_i)\}$
+::: {.smc-algo .smc-diagram}
+<svg viewBox="0 0 420 210" role="img" aria-label="SMC path with the counterdiabatic kernel: forward steps are Phi of H_c, backward steps are the reverse flow">
+  <defs>
+    <marker id="chmc-k-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 Z" fill="#3d6aad"/>
+    </marker>
+    <marker id="chmc-l-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 Z" fill="#3d6aad"/>
+    </marker>
+  </defs>
+  <rect x="8" y="8" width="404" height="194" rx="16" fill="#2a9a93" fill-opacity="0.05" stroke="#2a9a93" stroke-opacity="0.18" stroke-width="1.5"/>
+  <path d="M 56 92 C 78 48, 114 48, 136 92" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#chmc-k-arrow)"/>
+  <path d="M 160 92 C 182 48, 218 48, 240 92" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#chmc-k-arrow)"/>
+  <path d="M 292 92 C 314 48, 350 48, 372 92" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#chmc-k-arrow)"/>
+  <circle cx="48" cy="105" r="14" fill="#2a9a93" fill-opacity="0.18"/>
+  <circle cx="48" cy="105" r="9" fill="#2a9a93" stroke="#fff" stroke-width="2.5"/>
+  <circle cx="152" cy="105" r="14" fill="#2a9a93" fill-opacity="0.18"/>
+  <circle cx="152" cy="105" r="9" fill="#2a9a93" stroke="#fff" stroke-width="2.5"/>
+  <circle cx="256" cy="105" r="14" fill="#2a9a93" fill-opacity="0.18"/>
+  <circle cx="256" cy="105" r="9" fill="#2a9a93" stroke="#fff" stroke-width="2.5"/>
+  <circle cx="372" cy="105" r="14" fill="#2a9a93" fill-opacity="0.18"/>
+  <circle cx="372" cy="105" r="9" fill="#2a9a93" stroke="#fff" stroke-width="2.5"/>
+  <path d="M 144 118 C 122 168, 86 168, 64 118" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#chmc-l-arrow)"/>
+  <path d="M 248 118 C 226 168, 190 168, 168 118" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#chmc-l-arrow)"/>
+  <path d="M 364 118 C 342 168, 306 168, 284 118" fill="none" stroke="#3d6aad" stroke-width="2.4" marker-end="url(#chmc-l-arrow)"/>
+</svg>
+::: {.smc-lab .k1}
+${\color{#3d6aad}{\Phi_{H_c}^{\Delta t}}}$
+:::
+::: {.smc-lab .k2}
+${\color{#3d6aad}{\Phi_{H_c}^{\Delta t}}}$
+:::
+::: {.smc-lab .kdots}
+${\color{#3d6aad}{\cdots}}$
+:::
+::: {.smc-lab .kL}
+${\color{#3d6aad}{\Phi_{H_c}^{\Delta t}}}$
+:::
+::: {.smc-lab .g0}
+${\color{#2a9a93}{\gamma_0}}$
+:::
+::: {.smc-lab .g1}
+${\color{#2a9a93}{\gamma_1}}$
+:::
+::: {.smc-lab .g2}
+${\color{#2a9a93}{\gamma_2}}$
+:::
+::: {.smc-lab .gdots}
+${\color{#2a9a93}{\cdots}}$
+:::
+::: {.smc-lab .gL}
+${\color{#2a9a93}{\gamma_L}}$
+:::
+::: {.smc-lab .l0}
+${\color{#3d6aad}{\Phi_{H_c}^{-\Delta t}}}$
+:::
+::: {.smc-lab .l1}
+${\color{#3d6aad}{\Phi_{H_c}^{-\Delta t}}}$
+:::
+::: {.smc-lab .ldots}
+${\color{#3d6aad}{\cdots}}$
+:::
+::: {.smc-lab .lLm1}
+${\color{#3d6aad}{\Phi_{H_c}^{-\Delta t}}}$
+:::
 :::
 :::
 ::: {.column width="48%"}
@@ -1018,7 +1126,7 @@ Unnormalized densities ${\color{#2a9a93}{\gamma_k}}$, with $Z_k=\int\gamma_k(x)\
 :::
 :::
 
-## The 2D Ising model {.compose-fit data-edge="stats-physics"}
+## The 2D Ising model {.compose-fit .ising-slide data-edge="stats-physics"}
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -1026,7 +1134,7 @@ Spins $s_i=\pm 1$ on an $L\times L$ lattice. Distribution of interest:
 
 ::: {.eq-compact}
 $$
-p(s)
+p_{T}(s)
 =
 \frac{e^{-H(s)/T}}{Z(T)},
 \qquad
@@ -1034,28 +1142,26 @@ H(s)=-\sum_{\langle ij\rangle}s_is_j
 $$
 :::
 
-Magnetization $m=\bigl|\tfrac{1}{N}\sum_i s_i\bigr|$. 
+Magnetization $m=\bigl|\tfrac{1}{N}\sum_i s_i\bigr|$.
 
-${\color{#2a9a93}{T_c}}$: critical temperature
+$T_c$: critical temperature
 
-${\color{#2a9a93}{\beta}}, {\color{#2a9a93}{\nu}}$: critical exponents
+$\beta$, $\nu$: critical exponents
 
-Finite-size scaling ($t=(T-{\color{#2a9a93}{T_c}})/{\color{#2a9a93}{T_c}}$):
+Finite-size scaling ($t=(T-T_c)/T_c$):
 
-::: {.eq-scaling}
+::: {.eq-compact}
 $$
 \mathbb{E}[m]
 \;\longrightarrow\;
-L^{-{\color{#2a9a93}{\beta}}/{\color{#2a9a93}{\nu}}}\,
-{\color{#2a9a93}{f}}\!\big(t\,L^{1/{\color{#2a9a93}{\nu}}}\big)
+L^{-\beta/\nu}\,
+f\!\big(t\,L^{1/\nu}\big)
 $$
 
 $$
-(L\to\infty,\; t\to 0,\; tL^{1/{\color{#2a9a93}{\nu}}}\ \mathrm{fixed})
+(L\to\infty,\; t\to 0,\; tL^{1/\nu}\ \mathrm{fixed})
 $$
 :::
-
-[Unknowns ${\color{#2a9a93}{(T_c,\beta,\nu,f)}}$.]{.muted}
 :::
 ::: {.column width="48%"}
 ![](media/bsa/ising_lattice.png){fig-alt="2D Ising lattice configuration with up and down spins"}
@@ -1075,12 +1181,12 @@ Treat MCMC estimates $\bar{m}_i$ as noisy data; infer unknowns $\theta$ with HMC
 
 ::: {.eq-scaling}
 $$
-\bar{m}_i
+{\color{#3d6aad}{\bar{m}_i}}
 =
-L_i^{-\color{#2a9a93}{\beta}/\color{#2a9a93}{\nu}}\,
-\color{#2a9a93}{f}\!\Big(
-\tfrac{T_i-\color{#2a9a93}{T_c}}{\color{#2a9a93}{T_c}}\,
-L_i^{1/\color{#2a9a93}{\nu}}
+L_i^{-{\color{#2a9a93}{\beta}}/{\color{#2a9a93}{\nu}}}\,
+{\color{#2a9a93}{f}}\!\Big(
+\tfrac{T_i-{\color{#2a9a93}{T_c}}}{{\color{#2a9a93}{T_c}}}\,
+L_i^{1/{\color{#2a9a93}{\nu}}}
 \Big)
 +
 \varepsilon_i
@@ -1095,7 +1201,8 @@ $$
 
 ::: {.design-legend .design-legend-stack}
 <span><span class="swatch unk"></span>unknown $\theta=({\color{#2a9a93}{T_c}},{\color{#2a9a93}{\nu}},{\color{#2a9a93}{\beta}},{\color{#2a9a93}{f}})$</span>\
-<span><span class="swatch known"></span>known $(L_i,T_i)$; MCMC noise $\varepsilon_i\sim\mathcal{N}(0,\sigma_i^2)$</span>
+<span><span class="swatch known"></span>known $(L_i,T_i)$; MCMC noise $\varepsilon_i\sim\mathcal{N}(0,\sigma_i^2)$</span>\
+<span><span class="swatch obs"></span>observation: ${\color{#3d6aad}{\bar{m}_i}}$</span>
 :::
 
 Perform optimal experiment design to choose next MCMC simulations.
@@ -1104,32 +1211,87 @@ Perform optimal experiment design to choose next MCMC simulations.
 :::
 ::::
 
-## Thanks {data-edge="all"}
+## Summary {#summary .summary-close data-edge="stats-physics"}
 
-::: {.thanks-grid}
-::: {.thanks-person}
+::: {.summary-split}
+::: {.summary-project}
+::: {.summary-head}
+**1.** Fast HMC for superconductivity
+:::
+[NeurIPS 2026, ICML 2026, NeurIPS 2025]{.venue}
+
+::: {.cast-row}
+::: {.cast-group}
+[Physics]{.cast-kicker .strand-p}
+
+::: {.cast}
+::: {.cast-person .role-p}
 ![](media/thanks/peter-lunts.jpg){fig-alt="Peter Lunts"}
 [Peter Lunts]{.name}
 :::
-::: {.thanks-person}
-![](media/thanks/jakob-robnik.jpg){fig-alt="Jakob Robnik"}
-[Jakob Robnik]{.name}
-:::
-::: {.thanks-person}
-![](media/thanks/uros-seljak.jpg){fig-alt="Uroš Seljak"}
-[Uroš Seljak]{.name}
-:::
-::: {.thanks-person}
-![](media/thanks/dries-sels.jpg){fig-alt="Dries Sels"}
-[Dries Sels]{.name}
-:::
-::: {.thanks-person}
+::: {.cast-person .role-p}
 ![](media/thanks/gabriel-pescia.jpg){fig-alt="Gabriel Pescia"}
 [Gabriel Pescia]{.name}
 :::
-::: {.thanks-person}
-![](media/thanks/michael-lindsey.jpg){fig-alt="Michael Lindsey"}
-[Michael Lindsey]{.name}
+:::
+:::
+::: {.cast-group}
+[Chemistry]{.cast-kicker .strand-c}
+
+::: {.cast}
+::: {.cast-person .role-c}
+![](media/thanks/mark-tuckerman.jpg){fig-alt="Mark Tuckerman"}
+[Mark Tuckerman]{.name}
+:::
+:::
+:::
+::: {.cast-group}
+[Statistics]{.cast-kicker .strand-s}
+
+::: {.cast}
+::: {.cast-person .role-s}
+![](media/thanks/jakob-robnik.jpg){fig-alt="Jakob Robnik"}
+[Jakob Robnik]{.name}
+:::
+::: {.cast-person .role-s}
+![](media/thanks/uros-seljak.jpg){fig-alt="Uroš Seljak"}
+[Uroš Seljak]{.name}
+:::
+:::
+:::
+:::
+:::
+
+::: {.summary-project}
+::: {.summary-head}
+**2.** Counterdiabatic HMC
+:::
+[NeurIPS Workshop 2025]{.venue}
+
+::: {.cast}
+::: {.cast-person .role-p}
+![](media/thanks/dries-sels.jpg){fig-alt="Dries Sels"}
+[Dries Sels]{.name}
+:::
+:::
+:::
+
+::: {.summary-project}
+::: {.summary-head}
+**3.** Critical exponents
+:::
+[Ongoing]{.venue}
+
+::: {.cast}
+::: {.cast-person .role-p}
+![](media/thanks/peter-lunts.jpg){fig-alt="Peter Lunts"}
+[Peter Lunts]{.name}
+:::
+::: {.cast-person .role-s}
+![](media/thanks/andrew-gelman.jpg){fig-alt="Andrew Gelman"}
+[Andrew Gelman]{.name}
+:::
+:::
 :::
 :::
 
@@ -1492,30 +1654,6 @@ $$
 
 [Wrong lengths / wrong sectors fail to compile.]{.muted}
 
-## Summary {#summary data-edge="stats-physics"}
-
-:::: {.columns}
-::: {.column width="48%"}
-::: {.center-block}
-::: {.research-triangle data-triangle="stats-physics"}
-:::
-:::
-:::
-::: {.column width="52%"}
-1. **Fast HMC** for superconductivity \
-   [[S]{.strand-s}+[P]{.strand-p}]{.edge-pair} \
-   [NeurIPS 2026]{.muted}
-
-2. **Counterdiabatic** HMC \
-   [[S]{.strand-s}+[P]{.strand-p}]{.edge-pair} \
-   [NeurIPS Workshop 2025]{.muted}
-
-3. **Bayesian** inference for critical exponents \
-   [[S]{.strand-s}+[P]{.strand-p}]{.edge-pair} \
-   [ongoing; after Harada, PRE 2011]{.muted}
-:::
-::::
-
 ## Appendix: References {.refs-slide data-edge="off"}
 
 **Selected papers**
@@ -1641,6 +1779,26 @@ q &\leftarrow q + \varepsilon\, M^{-1}\pi \\
 \pi &\leftarrow \pi - \tfrac{\varepsilon}{2}\nabla {\color{#2a9a93}{V}}(q)
 \end{aligned}
 $$
+:::
+::::
+
+## Appendix: Geometric digression {.compose-fit .fiber-slide data-edge="off"}
+
+:::: {.columns}
+::: {.column width="55%" .fiber-fig}
+::: {.fig-compact}
+![](media/cdhmc/fiber_bundle.png){.nostretch fig-alt="Fiber bundle with base lambda and phase-space fibers, connection A lifting a path"}
+:::
+:::
+::: {.column width="45%" .fiber-copy}
+- **Base:** parameter space of $\lambda$
+- **Fiber** over $\lambda$: phase space $(q,\pi)$
+- **Symplectic Group** acts on the fiber
+
+$A(q,\pi;\lambda)$ is the connection on the fiber bundle.
+
+[Sels & Polkovnikov, PNAS, 2017.]{.muted}
+
 :::
 ::::
 

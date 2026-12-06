@@ -1,12 +1,14 @@
-Portrait sources (thanks slide):
+Portrait sources:
 - Peter Lunts: Simons Foundation / Flatiron CCQ profile
 - Jakob Robnik: https://jakobrobnik.github.io/images/profile.jpg
 - Uroš Seljak: UC Berkeley Astronomy faculty page
 - Dries Sels: Simons Foundation / Flatiron CCQ profile
 - Gabriel Pescia: initials placeholder — replace with a real headshot when available
-- Michael Lindsey: https://quantumtative.github.io/lindseyPic4.jpeg
+- Michael Lindsey: https://quantumtative.github.io/lindseyPic4.jpeg (not currently on a slide)
+- Andrew Gelman: Wikimedia Commons, File:Andrew_Gelman_2012.jpg (cropped)
+- Mark Tuckerman: NYU Tuckerman group page, https://wp.nyu.edu/tuckerman_group/files/2016/09/tuckermanbw.jpg (cropped)
 
-Border colors follow talk.css strand/edge tokens:
-- strand-s (#1f6f6a): Jakob Robnik, Uroš Seljak (MCLMC / stats methods)
-- strand-p (#2f4d7a): Dries Sels (physics / counterdiabatic)
-- edge-stats-physics (#275f72): Peter Lunts, Gabriel Pescia, Michael Lindsey (QMC / HMC applications)
+Border colors follow talk.css strand tokens:
+- strand-s: Jakob Robnik, Uroš Seljak, Andrew Gelman (statistics)
+- strand-p: Peter Lunts, Gabriel Pescia, Dries Sels (physics)
+- strand-c: Mark Tuckerman (chemistry)

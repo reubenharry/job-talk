@@ -368,7 +368,10 @@ def create_basic_trajectory_animation():
     """Three panels: leapfrog trajectory, Langevin trajectory with noise,
     and a square of points thermalizing under underdamped Langevin.
     """
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(18, 5.4))
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(18, 6.6))
+    # Fixed margins + box aspect (not set_aspect('equal')): pillow GIF export
+    # ignores bbox_inches='tight', and equal-aspect rescaling clips x-labels.
+    fig.subplots_adjust(left=0.06, right=0.99, bottom=0.18, top=0.88, wspace=0.30)
 
     m, k = 1.0, 1.0
     eps = 0.8
@@ -440,7 +443,7 @@ def create_basic_trajectory_animation():
         ax1.set_xlabel("Position (q)")
         ax1.set_ylabel("Momentum (π)")
         ax1.grid(True, alpha=0.3)
-        ax1.set_aspect("equal")
+        ax1.set_box_aspect(1)
 
         # Panel 2: Langevin trajectory with noise
         ax2.contour(Q, P, H, levels=levels, colors="gray", alpha=0.55, linewidths=1)
@@ -452,7 +455,7 @@ def create_basic_trajectory_animation():
         ax2.set_xlabel("Position (q)")
         ax2.set_ylabel("Momentum (π)")
         ax2.grid(True, alpha=0.3)
-        ax2.set_aspect("equal")
+        ax2.set_box_aspect(1)
 
         # Panel 3: square → stationary under Langevin
         ax3.contour(Q, P, H, levels=levels, colors="gray", alpha=0.4, linewidths=1)
@@ -481,9 +484,9 @@ def create_basic_trajectory_animation():
         ax3.set_ylabel("Momentum (π)")
         ax3.legend(loc="upper right", fontsize=8, framealpha=0.9)
         ax3.grid(True, alpha=0.3)
-        ax3.set_aspect("equal")
+        ax3.set_box_aspect(1)
+        fig.subplots_adjust(left=0.06, right=0.99, bottom=0.18, top=0.88, wspace=0.30)
 
-    fig.tight_layout()
     anim = animation.FuncAnimation(fig, animate, frames=n_frames, interval=120)
     anim.save("hmc_trajectory.gif", writer="pillow", dpi=110)
     print("Saved: hmc_trajectory.gif")

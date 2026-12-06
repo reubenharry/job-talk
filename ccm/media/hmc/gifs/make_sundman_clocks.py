@@ -79,28 +79,6 @@ def main():
         ax.set_ylim(-2.15, 2.15)
         ax.set_aspect("equal")
         ax.axis("off")
-        ax.text(
-            0.02,
-            0.98,
-            r"$t$",
-            color=BLUE,
-            transform=ax.transAxes,
-            ha="left",
-            va="top",
-            fontsize=11,
-            fontweight="medium",
-        )
-        ax.text(
-            0.02,
-            0.84,
-            r"$\tau$",
-            color=TEAL,
-            transform=ax.transAxes,
-            ha="left",
-            va="top",
-            fontsize=11,
-            fontweight="medium",
-        )
 
     fig.subplots_adjust(0, 0, 1, 1)
     anim = animation.FuncAnimation(fig, animate, frames=n_frames, interval=90)

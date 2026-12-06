@@ -9,6 +9,7 @@
   --strand-s: #2a9a93;
   --strand-f: #c4782e;
   --strand-p: #3d6aad;
+  --strand-c: #3c7a45;
 }
 
 .reveal-viewport {
@@ -92,6 +93,15 @@
   font-size: 0.9em !important;
 }
 
+.reveal .slides section.ising-slide .eq-compact {
+  font-size: 1.02em;
+}
+
+.reveal .slides section.ising-slide .eq-compact .MathJax,
+.reveal .slides section.ising-slide .eq-compact mjx-container {
+  font-size: 1.05em !important;
+}
+
 .reveal .slides section.compose-fit .eq-scaling {
   margin: 0.25em 0 0.4em;
 }
@@ -159,6 +169,15 @@
   margin: 0.25em 0 0.35em;
 }
 
+.reveal .slides section.compose-fit.learning-a-slide .eq-compact {
+  font-size: 0.58em;
+}
+
+.reveal .slides section.compose-fit.learning-a-slide .eq-compact .MathJax,
+.reveal .slides section.compose-fit.learning-a-slide .eq-compact mjx-container {
+  font-size: 0.82em !important;
+}
+
 .reveal .example-box {
   margin-top: 0.35em;
   padding: 0.35em 0.65em 0.4em;
@@ -195,7 +214,7 @@
 
 .reveal .slides section.cdhmc-slide .example-box img,
 .reveal .slides section.cdhmc-slide img[src*="moving_mean.gif"] {
-  max-height: min(28vh, 230px);
+  max-height: min(42vh, 360px);
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -248,7 +267,8 @@
 }
 
 .reveal .slides section.equilibrium-slide .fig-compact img,
-.reveal .slides section.equilibrium-slide img[src*="moving_mean_lag"] {
+.reveal .slides section.equilibrium-slide img[src*="moving_mean_lag"],
+.reveal .slides section.equilibrium-slide img[src*="moving_mean_target"] {
   max-height: min(30vh, 250px);
   width: auto;
   max-width: 100%;
@@ -256,6 +276,15 @@
   display: block;
   margin-left: auto;
   margin-right: auto;
+}
+
+/* Stacked target→lag swap on the equilibrium slide */
+.reveal .slides section.equilibrium-slide .fig-compact.r-stack {
+  min-height: min(30vh, 250px);
+}
+
+.reveal .slides section.equilibrium-slide .fig-compact.r-stack > .fragment {
+  width: 100%;
 }
 /* BSA: annotate unknowns vs data in MathJax */
 .reveal .unk,
@@ -305,6 +334,64 @@
   width: 100%;
   height: auto;
   display: block;
+}
+
+.reveal .smc-diagram {
+  position: relative;
+}
+
+.reveal .smc-lab {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.reveal .smc-lab p {
+  margin: 0;
+  line-height: 1;
+}
+
+.reveal .smc-lab mjx-container {
+  margin: 0 !important;
+  font-size: 0.95em !important;
+}
+
+.reveal .smc-lab.k1 { left: 22.9%; top: 16%; }
+.reveal .smc-lab.k2 { left: 47.6%; top: 16%; }
+.reveal .smc-lab.kdots { left: 66.2%; top: 28%; }
+.reveal .smc-lab.kL { left: 79%; top: 16%; }
+.reveal .smc-lab.g0 { left: 11.4%; top: 67%; }
+.reveal .smc-lab.g1 { left: 36.2%; top: 67%; }
+.reveal .smc-lab.g2 { left: 61%; top: 67%; }
+.reveal .smc-lab.gdots { left: 72.4%; top: 52%; }
+.reveal .smc-lab.gL { left: 88.6%; top: 67%; }
+.reveal .smc-lab.l0 { left: 24.8%; top: 90%; }
+.reveal .smc-lab.l1 { left: 49.5%; top: 90%; }
+.reveal .smc-lab.ldots { left: 66.2%; top: 80%; }
+.reveal .smc-lab.lLm1 { left: 77.1%; top: 90%; }
+
+.reveal .slides section.chmc-proposal .smc-lab.k1,
+.reveal .slides section.chmc-proposal .smc-lab.k2,
+.reveal .slides section.chmc-proposal .smc-lab.kL {
+  top: 14%;
+}
+
+.reveal .slides section.chmc-proposal .smc-lab.l0,
+.reveal .slides section.chmc-proposal .smc-lab.l1,
+.reveal .slides section.chmc-proposal .smc-lab.lLm1 {
+  top: 88%;
+}
+
+.reveal .slides section.chmc-proposal .smc-lab.k1 mjx-container,
+.reveal .slides section.chmc-proposal .smc-lab.k2 mjx-container,
+.reveal .slides section.chmc-proposal .smc-lab.kL mjx-container,
+.reveal .slides section.chmc-proposal .smc-lab.l0 mjx-container,
+.reveal .slides section.chmc-proposal .smc-lab.l1 mjx-container,
+.reveal .slides section.chmc-proposal .smc-lab.lLm1 mjx-container {
+  font-size: 1.05em !important;
 }
 
 .reveal .slides section.smc-slide > p {
@@ -584,6 +671,15 @@
   font-size: 1.05em !important;
 }
 
+.reveal .slides section.gauss-eq > h2 {
+  margin-bottom: 0.4em;
+}
+
+.reveal .slides section.gauss-eq .gauss-eqs {
+  margin: 0.1em 0 0.25em;
+  padding: 0.25em 0.65em 0.15em;
+}
+
 .reveal .slides section.gauss-eq .eq-hero {
   max-width: 100%;
 }
@@ -591,6 +687,100 @@
 .reveal .slides section.gauss-eq .eq-hero .MathJax,
 .reveal .slides section.gauss-eq .eq-hero mjx-container {
   font-size: 0.9em !important;
+}
+
+.reveal .slides section.gauss-eq .gauss-eqs {
+  border: 2px solid color-mix(in srgb, var(--strand-p) 45%, transparent);
+  background: color-mix(in srgb, var(--strand-p) 6%, transparent);
+  border-radius: 10px;
+  padding: 0.35em 0.7em 0.25em;
+  margin: 0.2em 0 0.45em;
+  box-sizing: border-box;
+}
+
+.reveal .slides section.gauss-eq .gauss-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7em;
+  width: 100%;
+  margin: 0;
+}
+
+.reveal .slides section.gauss-eq .gauss-piece,
+.reveal .slides section.gauss-eq .gauss-piece p {
+  margin: 0;
+}
+
+.reveal .slides section.gauss-eq .gauss-p {
+  flex: 0.85 1 0;
+  text-align: left;
+}
+
+.reveal .slides section.gauss-eq .gauss-h {
+  flex: 1.1 1 0;
+  text-align: center;
+}
+
+.reveal .slides section.gauss-eq .gauss-ode {
+  flex: 1.4 1 0;
+  text-align: right;
+}
+
+.reveal .slides section.gauss-eq .gauss-row mjx-container {
+  font-size: 0.86em !important;
+  margin: 0 !important;
+}
+
+.reveal .slides section.gauss-eq .gauss-ode mjx-container {
+  font-size: 0.74em !important;
+}
+
+.reveal .slides section.rmse-slide .eq-stack {
+  display: grid;
+  grid-template-columns: max-content max-content 1fr;
+  column-gap: 0.35em;
+  row-gap: 0.55em;
+  align-items: baseline;
+  margin: 0.05em 0 0.45em;
+  width: 100%;
+}
+
+.reveal .slides section.rmse-slide .eq-line {
+  display: contents;
+}
+
+.reveal .slides section.rmse-slide .eq-lhs,
+.reveal .slides section.rmse-slide .eq-op,
+.reveal .slides section.rmse-slide .eq-rhs {
+  margin: 0;
+}
+
+.reveal .slides section.rmse-slide .eq-lhs {
+  justify-self: start;
+}
+
+.reveal .slides section.rmse-slide .eq-op {
+  justify-self: center;
+}
+
+.reveal .slides section.rmse-slide .eq-rhs {
+  justify-self: start;
+}
+
+.reveal .slides section.rmse-slide .eq-stack p {
+  margin: 0;
+  line-height: 1.05;
+}
+
+.reveal .slides section.rmse-slide .eq-stack mjx-container {
+  margin: 0 !important;
+  font-size: 0.92em !important;
+}
+
+.reveal .slides section.rmse-slide .eq-stack .eq-lhs mjx-container,
+.reveal .slides section.rmse-slide .eq-stack .eq-op mjx-container {
+  font-size: 0.92em !important;
 }
 
 .reveal .slides section.iso-sde .eq-hero {
@@ -664,11 +854,19 @@
   color: var(--strand-p);
 }
 
+.reveal .strand-c {
+  color: var(--strand-c);
+}
+
 .reveal .strand-mark {
   font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
   font-weight: 700;
   font-size: 0.85em;
   margin-right: 0.35em;
+}
+
+.reveal .bg-date {
+  color: var(--fg);
 }
 
 .reveal .center-block {
@@ -815,56 +1013,6 @@
 .triangle .vtx-label.strand-s text { fill: var(--strand-s); }
 .triangle .vtx-label.strand-f text { fill: var(--strand-f); }
 .triangle .vtx-label.strand-p text { fill: var(--strand-p); }
-
-/* Corner motif */
-#corner-triangle {
-  position: fixed;
-  right: 72px;
-  bottom: 14px;
-  width: 92px;
-  z-index: 30;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  overflow: visible;
-}
-
-#corner-triangle.is-on {
-  opacity: 1;
-}
-
-#corner-triangle .edge {
-  stroke: var(--edge-dim);
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  fill: none;
-}
-
-#corner-triangle .edge.is-active {
-  stroke: var(--edge-hi);
-  stroke-width: 3.75;
-}
-
-#corner-triangle .vtx-dot {
-  stroke: var(--bg);
-  stroke-width: 2;
-}
-
-#corner-triangle .vtx-dot.strand-s { fill: var(--strand-s); }
-#corner-triangle .vtx-dot.strand-f { fill: var(--strand-f); }
-#corner-triangle .vtx-dot.strand-p { fill: var(--strand-p); }
-
-#corner-triangle .vtx-label {
-  font-family: "Avenir Next", Helvetica, Arial, sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-
-#corner-triangle .vtx-label.strand-s { fill: var(--strand-s); }
-#corner-triangle .vtx-label.strand-f { fill: var(--strand-f); }
-#corner-triangle .vtx-label.strand-p { fill: var(--strand-p); }
 
 /* Progress bar follows active edge / overview */
 .reveal .progress {
@@ -1259,10 +1407,28 @@ html[data-edge="off"] .reveal .progress span {
   max-height: 520px;
 }
 
+/* Defeat Reveal auto-stretch so trajectory GIFs keep native aspect ratio. */
+.reveal .slides section.gauss-eq .r-stretch,
+.reveal .slides section.gauss-eq .r-stretch > img {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
 .reveal img[src*="hmc_trajectory"],
-.reveal img[src*="isokinetic_trajectory"] {
-  max-height: 560px;
-  width: 100%;
+.reveal img[data-src*="hmc_trajectory"],
+.reveal img[src*="isokinetic_trajectory"],
+.reveal img[data-src*="isokinetic_trajectory"] {
+  /* width:auto so max-height shrinks width with aspect ratio (no crop). */
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto !important;
+  max-height: 400px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .reveal img.results-compact,
@@ -1271,16 +1437,16 @@ html[data-edge="off"] .reveal .progress span {
 }
 
 .reveal .slides section.results-slide > h2 {
-  margin-bottom: 0.25em;
+  margin-bottom: 0.18em;
 }
 
 .reveal .slides section.results-slide > p {
   margin-top: 0;
-  margin-bottom: 0.3em;
+  margin-bottom: 0.18em;
   font-size: 0.72em;
 }
 
-/* Defeat Reveal auto-stretch so the aside stays visible beside the figures. */
+/* Defeat Reveal auto-stretch on this slide. */
 .reveal .slides section.results-slide .r-stretch,
 .reveal .slides section.results-slide .r-stretch > img {
   position: static !important;
@@ -1291,94 +1457,107 @@ html[data-edge="off"] .reveal .progress span {
   margin: 0 !important;
 }
 
-/* Force a true side-by-side row; do not stack the aside under the plots. */
-.reveal .slides section.results-slide .columns {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 0.7em;
-  overflow: hidden;
+/* 2×2: ESS | methods
+          b_a | b_a definition */
+.reveal .slides section.results-slide .results-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(14em, 0.9fr);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "essa methods"
+    "ba   def";
+  column-gap: 1.1em;
+  row-gap: 0.35em;
+  align-items: center;
   width: 100%;
-  max-height: calc(720px * 0.72);
+  margin-top: 0.15em;
 }
 
-.reveal .slides section.results-slide .results-left,
-.reveal .slides section.results-slide .column.results-left {
-  /* Size to the figures; do not grow and shove the aside to the right edge. */
-  flex: 1 1 auto;
+.reveal .slides section.results-slide .results-essa {
+  grid-area: essa;
   min-width: 0;
-  max-width: 62%;
-  width: auto !important;
-  float: none !important;
-  overflow: hidden;
 }
 
-.reveal .slides section.results-slide .results-aside,
-.reveal .slides section.results-slide .column.results-aside {
-  flex: 0 1 15em;
-  width: auto !important;
-  max-width: 16em;
-  margin-left: 0;
-  float: none !important;
-  position: relative;
-  z-index: 2;
-  display: block;
-  align-self: flex-start;
-  overflow: hidden;
-  opacity: 1;
-  color: var(--fg);
-  padding-left: 0;
-  box-sizing: border-box;
+.reveal .slides section.results-slide .results-methods {
+  grid-area: methods;
+  align-self: start;
+  padding-top: 0.15em;
 }
 
-.reveal .results-figs {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3em;
-  align-items: flex-start;
-  width: 100%;
-  max-width: 100%;
+.reveal .slides section.results-slide .results-ba {
+  grid-area: ba;
+  min-width: 0;
 }
 
-.reveal .results-figs > p {
+.reveal .slides section.results-slide .bias-def {
+  grid-area: def;
+  align-self: center;
+}
+
+.reveal .slides section.results-slide .results-essa > p,
+.reveal .slides section.results-slide .results-ba > p {
   margin: 0;
-  width: auto;
-  max-width: 100%;
   line-height: 0;
 }
 
-.reveal .results-figs img {
+.reveal .slides section.results-slide .results-essa img,
+.reveal .slides section.results-slide .results-ba img {
   display: block;
   width: auto;
   max-width: 100%;
-  max-height: min(24vh, 185px);
   height: auto;
   object-fit: contain;
   object-position: left center;
 }
 
-.reveal .slides section.results-slide .results-aside > p,
-.reveal .slides section.results-slide .results-aside > p strong {
+.reveal .slides section.results-slide .results-essa img {
+  max-height: 275px;
+}
+
+.reveal .slides section.results-slide .results-ba img {
+  max-height: 250px;
+}
+
+.reveal .slides section.results-slide .results-methods > p,
+.reveal .slides section.results-slide .results-methods > p strong {
   margin: 0 0 0.25em;
   font-size: 0.82em;
   color: var(--fg);
   line-height: 1.25;
 }
 
-.reveal .slides section.results-slide .results-aside ul {
-  margin: 0.1em 0 0.55em;
+.reveal .slides section.results-slide .results-methods ul {
+  margin: 0.05em 0 0;
   padding-left: 1em;
   color: var(--fg);
-  font-size: 0.72em;
-  line-height: 1.25;
+  font-size: 0.7em;
+  line-height: 1.3;
   list-style-position: outside;
 }
 
-.reveal .slides section.results-slide .results-aside li {
-  margin: 0.22em 0;
+.reveal .slides section.results-slide .results-methods li {
+  margin: 0.15em 0;
   color: var(--fg);
+}
+
+.reveal .slides section.results-slide .bias-def > p,
+.reveal .slides section.results-slide .bias-def > p strong {
+  margin: 0 0 0.2em;
+  font-size: 0.8em;
+  color: var(--fg);
+}
+
+.reveal .slides section.results-slide .bias-def .eq-compact {
+  font-size: 0.78em;
+  margin: 0.15em 0 0.3em;
+}
+
+.reveal .slides section.results-slide .bias-def .muted {
+  display: block;
+  margin: 0;
+  font-size: 0.58em;
+  line-height: 1.3;
+  color: var(--muted, #6a6760);
 }
 .reveal img[src*="stationary_distribution_step_size"] {
   max-height: 480px;
@@ -1408,12 +1587,9 @@ html[data-edge="off"] .reveal .progress span {
 }
 
 /* Clockwise route: Hamiltonian → rescaled → isokinetic */
-/* Corner SVG is mounted on body, not inside .reveal. */
-body:has(section.iso-route-slide.present) #corner-triangle {
-  opacity: 0 !important;
-}
-
 .reveal .slides section.iso-route-slide {
+  /* Do NOT set position:relative here — it overrides Reveal's
+     position:absolute on sections and stacks all later slides downward. */
   padding-bottom: 0.2em;
   overflow: hidden;
 }
@@ -1421,6 +1597,25 @@ body:has(section.iso-route-slide.present) #corner-triangle {
 .reveal .slides section.iso-route-slide > h2 {
   margin-bottom: 0.2em;
   font-size: 1.15em;
+}
+
+.reveal .slides section.iso-route-slide .slide-cite-tr {
+  float: right;
+  max-width: 48%;
+  margin: -1.85em 0 0.15em 0.8em;
+  text-align: right;
+  line-height: 1.2;
+}
+
+.reveal .slides section.iso-route-slide .slide-cite-tr > p {
+  margin: 0;
+}
+
+/* Same rule as slide 12 (.mh-slide > p .muted). */
+.reveal .slides section.iso-route-slide .slide-cite-tr > p,
+.reveal .slides section.iso-route-slide .slide-cite-tr > p .muted {
+  font-size: 0.68em;
+  color: var(--muted);
 }
 
 .reveal .iso-route {
@@ -1487,8 +1682,8 @@ body:has(section.iso-route-slide.present) #corner-triangle {
 
 .reveal .iso-iso {
   flex: 0 0 auto;
-  border-color: color-mix(in srgb, var(--strand-s) 60%, transparent);
-  background: color-mix(in srgb, var(--strand-s) 9%, transparent);
+  border-color: #c4782e;
+  background: color-mix(in srgb, #c4782e 12%, transparent);
 }
 
 .reveal .iso-edge {
@@ -1507,16 +1702,18 @@ body:has(section.iso-route-slide.present) #corner-triangle {
   font-size: 0.9em;
 }
 
-/* Horizontal arrow with the orbit GIF sitting mid-shaft. */
+/* Horizontal arrow with the orbit GIF sitting mid-shaft.
+   Align to the top with the Rescaled box (not vertically
+   centered on the tall Hamiltonian column). */
 .reveal .iso-top {
   grid-area: top;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   padding: 0.1em 0.15em 0.1em;
-  align-self: center;
+  align-self: start;
   min-width: 0;
 }
 
@@ -1526,7 +1723,8 @@ body:has(section.iso-route-slide.present) #corner-triangle {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 168px;
+  /* Hug the GIF; tops align with Rescaled so shaft ≈ its mid. */
+  min-height: 0;
   margin: 0 0 0.12em;
   padding: 0 0.15em;
   box-sizing: border-box;
@@ -1561,10 +1759,10 @@ body:has(section.iso-route-slide.present) #corner-triangle {
 .reveal .iso-orbit {
   position: relative;
   z-index: 1;
-  width: 156px;
+  width: 124px;
   flex: 0 0 auto;
   background: #f7f6f3;
-  padding: 0 0.4em;
+  padding: 0 0.35em;
   box-sizing: content-box;
 }
 
@@ -1576,10 +1774,10 @@ body:has(section.iso-route-slide.present) #corner-triangle {
 .reveal .iso-top img,
 .reveal .iso-orbit img {
   display: block;
-  width: 156px;
-  max-width: 156px;
+  width: 124px;
+  max-width: 124px;
   height: auto;
-  max-height: 156px;
+  max-height: 124px;
   margin: 0 auto;
   background: transparent;
   border-radius: 0;
@@ -1652,18 +1850,71 @@ body:has(section.iso-route-slide.present) #corner-triangle {
 }
 
 .reveal .sf-map {
+  position: relative;
   width: 100%;
   margin: 0.1em auto 0;
 }
 
+.reveal .sf-map p {
+  margin: 0;
+}
+
+/* Defeat Reveal auto-stretch so L brackets aren't vertically crushed. */
+.reveal .slides section.sf-slide .r-stretch,
+.reveal .slides section.sf-slide .r-stretch > img {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
 .reveal .sf-map img,
-.reveal .sf-map svg {
+.reveal .slides section.sf-slide .sf-map img {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: min(58vh, 440px);
+  max-width: 100%;
+  height: auto !important;
+  margin: 0;
+  max-height: none !important;
+  object-fit: contain !important;
+  aspect-ratio: 1280 / 840;
+  overflow: visible !important;
   background: transparent;
   box-shadow: none;
+}
+
+.reveal .sf-map svg.sf-annot {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  pointer-events: none;
+}
+
+.reveal .sf-tag {
+  position: absolute;
+  left: 58%;
+  top: 16%;
+  transform: translate(-50%, -100%);
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  line-height: 1.15;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.reveal .sf-tag p {
+  margin: 0;
+  line-height: 1;
+}
+
+.reveal .sf-tag mjx-container {
+  margin: 0 !important;
+  font-size: 0.82em !important;
 }
 
 .reveal .slides section.bsa-split > h2 {
@@ -1792,50 +2043,155 @@ body:has(section.iso-route-slide.present) #corner-triangle {
   line-height: 1.28;
 }
 
-/* Thanks slide */
-.thanks-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.1rem 1.4rem;
-  justify-items: center;
-  align-items: start;
-  max-width: 980px;
-  margin: 0.4rem auto 0;
+/* Collaborator faces on the roadmap and the closing summary */
+.reveal .slides section.roadmap > h2,
+.reveal .slides section.summary-close > h2 {
+  margin-bottom: 0.28em;
 }
 
-.thanks-person {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  width: 100%;
-  max-width: 180px;
+.reveal .roadmap-item {
+  margin: 0 0 0.7rem;
 }
 
-.thanks-person > p {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
+.reveal .roadmap-item > p,
+.reveal .roadmap-title > p,
+.reveal .summary-head > p,
+.reveal .summary-project > p {
   margin: 0;
 }
 
-.thanks-person img {
-  width: 148px;
-  height: 148px;
+.reveal .roadmap-title,
+.reveal .summary-head {
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--fg);
+}
+
+.reveal .roadmap-title {
+  font-size: 0.64em;
+  margin-bottom: 0.28rem;
+}
+
+.reveal .summary-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2.6rem;
+  align-content: start;
+}
+
+.reveal .summary-project:first-child {
+  grid-column: 1 / -1;
+}
+
+.reveal .summary-head {
+  font-size: 0.62em;
+  margin-bottom: 0.12rem;
+}
+
+.reveal .summary-project .venue {
+  display: block;
+  margin: 0 0 0.45rem;
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.42em;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.reveal .cast-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  align-items: flex-start;
+}
+
+.reveal .cast-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+}
+
+.reveal .cast-kicker {
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.36em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.reveal .cast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+}
+
+.reveal .cast-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 132px;
+}
+
+.reveal .cast-person > p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  margin: 0;
+}
+
+.reveal .cast-person img {
+  width: 116px;
+  height: 116px;
   max-height: none;
   object-fit: cover;
   border-radius: 50%;
-  border: 4px solid var(--edge-dim);
+  border: 3px solid var(--edge-dim);
   background: #fff;
   box-shadow: none;
 }
 
-.thanks-person .name {
+.reveal .cast-person.role-p img {
+  border-color: var(--strand-p);
+}
+
+.reveal .cast-person.role-s img {
+  border-color: var(--strand-s);
+}
+
+.reveal .cast-person.role-c img {
+  border-color: var(--strand-c);
+}
+
+.reveal .cast-person .name {
   font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 0.48em;
+  font-size: 0.42em;
   font-weight: 600;
   color: var(--fg);
   text-align: center;
-  line-height: 1.2;
+  line-height: 1.15;
+}
+
+.reveal .slides section.roadmap .cast-kicker {
+  font-size: 0.42em;
+}
+
+.reveal .slides section.roadmap .cast-person {
+  width: 96px;
+}
+
+.reveal .slides section.roadmap .cast-person img {
+  width: 72px;
+  height: 72px;
+}
+
+.reveal .slides section.roadmap .cast-person .name {
+  font-size: 0.4em;
+}
+
+.reveal .slides section.roadmap .research-triangle.triangle-lg .triangle {
+  width: min(460px, 100%);
 }
