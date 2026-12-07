@@ -447,7 +447,7 @@ $$
 
 ## MH for isokinetic dynamics {.mh-slide data-edge="stats-physics"}
 
-For a deterministic reversible proposal $\dot{\boldsymbol{z}}=F(\boldsymbol{z})$, accept with $\min\!\bigl(1,\,e^{-W(\boldsymbol{z}',\boldsymbol{z})}\bigr)$.
+Accept with $\min\!\bigl(1,\,e^{-W(\boldsymbol{z}',\boldsymbol{z})}\bigr)$.
 
 [[Fang, Sanz-Serna, Skeel, J. Chem. Phys. 2014](https://arxiv.org/pdf/1402.7107); [Robnik, Cohn-Gordon, Seljak, NeurIPS 2025](https://arxiv.org/abs/2503.01707).]{.muted}
 
@@ -457,8 +457,13 @@ $$
 -\log\frac{p(\boldsymbol{z}')\,p(\boldsymbol{z}\mid\boldsymbol{z}')}{p(\boldsymbol{z})\,p(\boldsymbol{z}'\mid\boldsymbol{z})}
 }_{W(\boldsymbol{z}',\boldsymbol{z})}
 =
+-\log\!\left(
+\frac{p(\boldsymbol{z}')}{p(\boldsymbol{z})}
+\frac{\delta\bigl(\Phi_F(\boldsymbol{z}')-\boldsymbol{z}\bigr)}{\delta\bigl(\Phi_F(\boldsymbol{z})-\boldsymbol{z}'\bigr)}
+\right)
+=
 \underbrace{-\log\frac{p(\boldsymbol{z}')}{p(\boldsymbol{z})}}_{E}
-\,
+\quad
 \underbrace{-\int_{0}^{T}\nabla\cdot F(\boldsymbol{z}(s))\,ds}_{Q}
 $$
 :::
@@ -836,10 +841,10 @@ H(q,\pi;\lambda)
 =
 \tfrac12\big|\pi\big|^{2}+V(q;\lambda)
 \qquad
-p_{H}\!\big(q(t),\pi(t);\lambda(t)\big)
+p_{H}\!\big(q,\pi;\lambda\big)
 \propto
 \exp\!\Big(
-{-}H\big(q(t),\pi(t);\lambda(t)\big)
+{-}H\big(q,\pi;\lambda\big)
 \Big)
 $$
 :::
@@ -863,11 +868,13 @@ If $z\sim p_H(\,\cdot\,;\lambda(0))$, we'd like $\Phi_H^{t}(z)\sim p_H(\,\cdot\,
 :::
 :::
 ::: {.column width="38%"}
-$V(q;\lambda)=\tfrac12(q-\lambda)^{2}$, and $\lambda(t)=t$, so
-$p(q;\lambda(t))=\mathrm{N}(q;t,1)$.
+$V(q;\lambda)=\tfrac12(q-\lambda)^{2}$, and $\lambda(t)=t$
 
-$q\sim\mathrm{N}(0,1)$, but
-$\Phi_H^{t}(q)$ is not distributed as $q\sim\mathrm{N}(1,1)$
+$p(q;\lambda(t))=\mathrm{N}(q;t,1)$
+
+$q\sim\mathrm{N}(0,1)$
+
+But: $\Phi_H^{t}(q)$ is not distributed as $\mathrm{N}(1,1)$
 :::
 ::::
 :::
